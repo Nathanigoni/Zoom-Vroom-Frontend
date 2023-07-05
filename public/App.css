@@ -1,0 +1,132 @@
+/* Import fonts */
+@import url('https://fonts.cdnfonts.com/css/helvetica-255');
+@import url(//db.onlinewebfonts.com/c/755bd04c81d9eb488a897c037c6bb2d7?family=Garnett+Semibold);
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style-type: none;
+}
+
+:root {
+  --brand-color: #05444A;
+  --brand-200: #FF8F4C;
+  /* Fonts */
+  --p-fonts: 'Helvetica', sans-serif;
+  --heading-fonts: "Garnett Semibold";
+
+  /* Primary */
+  --bg-white: #ffffff;
+  --bg-brand: #9AD3DA;
+  --bg-grey: #cccccc;
+  --bg-default: #dbdbdb48;
+  --bg-input: #AAF2F21A;
+  /* Button */
+  --button-brand: #00aaa8;
+  --button-secondary: #5865f2;
+
+  /* Text */
+  --text-black: #000000;
+  --text-brand: #00aaa8;
+  --text-brand-dark: #05444a;
+  --text-grey: #B3B3B3;
+  --text-dark: #666666;
+  --text-white: #ffffff;
+}
+
+body {
+  font-family: var(--p-fonts);
+}
+
+button,
+input[type="submit"] {
+  position: relative;
+  padding: 0.7rem 1.6rem;
+  background: var(--button-brand);
+  color: var(--text-white);
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  align-self: start;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"]{
+  padding: 0.7rem 1.2rem !important;
+  border-radius: 8px !important;
+  color: var(--text-black) !important;
+  border: none !important;
+}
+
+button svg {
+  font-size: 20px;
+}
+
+p {
+  font-family: var(--p-fonts);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--text-black);
+}
+
+h3 {
+  font-family: var(--heading-fonts);
+  font-size: 20px;
+  font-family: 600;
+  line-height: 33.43px;
+}
+
+h3.big {
+  font-family: var(--heading-fonts);
+  font-size: 24px;
+  font-family: 700;
+}
+
+h2 {
+  height: 100%;
+  width: 100%;
+  font-family: var(--heading-fonts);
+  /* font-style: italic; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 56px;
+  text-align: center;
+  color: var(--text-brand-dark);
+
+}
+
+
+.fast-ease-in {
+  transition-timing-function: cubic-bezier(0.56, 0.06, 0.3, 1.06);
+}
+
+@media (max-width: 767px) {
+  button {
+    align-self: unset;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 450px) {
+  button {
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+.gradient {
+  background: url(./assets/gradientBg.png);
+  background-size: cover;
+}

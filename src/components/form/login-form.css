@@ -1,0 +1,174 @@
+.container__ {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: var(--bg-default);
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.container__ .form {
+    /* position: absolute; */
+    max-width: 600px;
+    width: 100%;
+    padding: 35px;
+    border-radius: 20px;
+    background: #FFF;
+    box-shadow: 0px 0px 30px rgba(165, 165, 165, 0.25);
+}
+
+/* .container__  .form.signup{
+    opacity: 0;
+    pointer-events: none;
+}
+.container__ .forms.show-signup .form.signup{
+    opacity: 1;
+    pointer-events: auto;
+}
+.container__ .forms.show-signup .form.login{
+    opacity: 0;
+    pointer-events: none;
+} */
+.container__ h2 {
+    font-size: 28px !important;
+    display: unset !important;
+    width: 100%;
+    text-align: left;
+}
+
+.container__ form {
+    margin-top: 30px;
+    /* display: flex;
+    flex-direction: column;
+    gap: 3rem; */
+}
+
+.container__ .label_ {
+    font-size: 14px !important;
+}
+
+.container__ .input-container {
+    margin-top: 1.3rem;
+}
+
+.container__ .form .field {
+    position: relative;
+    height: 50px;
+    width: 100%;
+    /* margin-top: 20px; */
+    border-radius: 6px;
+    /* border: 1px solid#CACACA; */
+
+}
+
+.container__ .form .field:nth-child(-n+2) {
+    border: 1px solid#CACACA;
+
+}
+
+.container__ .field input,
+.field button {
+    height: 100%;
+    width: 100%;
+    border: none;
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 6px;
+}
+
+.container__ .field input {
+    outline: none;
+    padding: 0 15px;
+    border: none;
+}
+
+.container__ .field input:focus {
+    border-bottom-width: 2px;
+}
+
+.container__ .eye-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #8b8b8b;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.container__ .field button {
+    color: #fff;
+    background-color: var(--button-brand);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+}
+
+/* .container__ .field button:hover {
+    background-color: #016dcb;
+} */
+
+.container__ .form-link {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.container__ .form-link span,
+.form-link a {
+    font-size: 14px;
+    font-weight: 400;
+    color: #232836;
+}
+
+.container__ .form a {
+    color: var(--text-dark);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* .container__ .form-content a:hover {
+    text-decoration: underline;
+} */
+
+/* .field.input-field.error input {
+    border: 1px solid red !important;
+} */
+
+
+@media screen and (max-width: 662px) {
+    .container__ {
+        padding: 0 2rem;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .container__ .form {
+        padding: 20px 25px;
+    }
+
+    .container__ {
+        padding: 0 1rem;
+    }
+
+    .container__ form {
+        margin-top: 0;
+    }
+
+    .container__ .input-container {
+        margin-top: 0.5rem;
+    }
+
+    .select-menu {
+        margin-top: 0.5rem;
+    }
+
+    .container__ h2 {
+        font-size: 20px;
+    }
+}

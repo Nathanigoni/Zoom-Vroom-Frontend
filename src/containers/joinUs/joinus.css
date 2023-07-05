@@ -1,0 +1,39 @@
+.join-us {
+    margin-top: 3rem;
+}
+
+.join-us-heading{
+    max-width: 640px;
+}
+
+/* .join-us-grid:hover{    
+    transform: scale(1.03);
+    transition: .3s ease;
+} */
+
+.join-us h2 {
+    padding-bottom: 1rem;
+    border-bottom-width: 3px;
+    border-style: solid;
+    border-image: linear-gradient(270deg, rgba(253, 210, 74, 0) 0.04%, #FDD24A 45.08%, rgba(253, 210, 74, 0) 100%);
+    border-image-slice: 1;
+}
+
+.num-img {
+    background: url(../../assets/blob.png);
+    background-size: contain;
+    font-size: 130px;
+    font-family: var(--heading-fonts);
+    width: 40%;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    text-align: center;
+    font-weight: 800;
+    color: #5F878B;
+}
+
+@media (max-width: 767px) {
+    .join-us {
+        background: white;
+    }
+}

@@ -1,0 +1,11 @@
+.billing-container{
+    margin-bottom: 5rem;
+}
+
+.billing-unClick:nth-child(1) button,
+.billing-unClick:nth-child(2) button{
+    border: 2px solid var(--text-grey) !important;
+    color: var(--text-grey) !important;
+    cursor: not-allowed !important;
+    background: var(--bg-white) !important;
+}

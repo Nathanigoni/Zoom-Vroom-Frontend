@@ -1,0 +1,115 @@
+header {
+    /* position: relative; */
+    /* background-size: cover; */
+    z-index: -10;
+    /* background-repeat: no-repeat; */
+    margin-top: 5rem;
+}
+
+.banner-text {
+    width: 100%;
+    height: 80%;
+    display: flex;
+    flex-basis: 3 1;
+    position: absolute;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 5rem;
+}
+
+.banner-text h1 {
+    width: 55%;
+    font-family: var(--heading-fonts);
+    font-weight: 600;
+    font-size: 48px;
+    color: var(--text-brand-dark);
+}
+
+.banner-text p {
+    width: 35%;
+    font-family: var(--p-fonts);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 25px;
+    margin: 0 0 25px 0;
+}
+
+@media (max-width: 1100px) {
+    .banner-text h1 {
+        font-size: 40px;
+    }
+
+    .banner-text p {
+        width: 37%;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 900px) {
+    .banner-text {
+        padding-left: 3rem;
+    }
+
+    .banner-text h1 {
+        font-size: 33px;
+    }
+
+}
+
+@media (max-width: 767px) {
+    header {
+        margin-bottom: 3rem;
+    }
+
+    .banner-image {
+        content: url(../../assets/smBanner2.png);
+        width: 70%;
+    }
+
+    .banner-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 2rem;
+        text-align: center;
+    }
+
+    .banner-text h1 {
+        width: 100%;
+        font-size: 45px;
+    }
+
+    .banner-text p {
+        width: 90%;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 524px) {
+    .banner-image {
+        content: url(../../assets/smBanner3.png);
+        width: 100%;
+    }
+
+    .banner-text br {
+        content: "";
+    }
+
+    .banner-text {
+        /* width: 100%; */
+        height: 100%;
+    }
+
+    .banner-text h1 {
+        font-size: 35px;
+    }
+
+    .banner-text br:after {
+        content: " ";
+    }
+
+
+
+}

@@ -1,38 +1,137 @@
-.App {
-  text-align: center;
+/* Import fonts */
+@import url('https://fonts.cdnfonts.com/css/helvetica-255');
+/* @import url(//db.onlinewebfonts.com/c/755bd04c81d9eb488a897c037c6bb2d7?family=Garnett+Semibold); */
+/* @import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities'; */
+
+
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style-type: none;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+:root {
+  --brand-color: #05444A;
+  --brand-200: #FF8F4C;
+  /* Fonts */
+  --p-fonts: 'Helvetica', sans-serif;
+  --heading-fonts: "Garnett Semibold";
+
+  /* Primary */
+  --bg-white: #ffffff;
+  --bg-brand: #9AD3DA;
+  --bg-grey: #cccccc;
+  --bg-default: #dbdbdb48;
+  --bg-input: #AAF2F21A;
+  /* Button */
+  --button-brand: #00aaa8;
+  --button-secondary: #5865f2;
+
+  /* Text */
+  --text-black: #000000;
+  --text-brand: #00aaa8;
+  --text-brand-dark: #05444a;
+  --text-grey: #B3B3B3;
+  --text-dark: #666666;
+  --text-white: #ffffff;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+  font-family: var(--p-fonts);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+#root button,
+#root input[type="submit"] {
+  position: relative;
+  padding: 0.7rem 1.6rem;
+  background: var(--button-brand);
+  color: var(--text-white);
+  border: none;
+  border-radius: 8px;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 5px;
+  align-self: start;
+}
+
+#root input[type="text"],
+#root input[type="number"],
+#root input[type="password"]{
+  padding: 0.7rem 1.2rem !important;
+  border-radius: 8px !important;
+  color: var(--text-black) !important;
+  border: none;
+}
+
+#root button svg {
+  font-size: 20px;
+}
+
+#root p {
+  font-family: var(--p-fonts);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--text-black);
+}
+
+#root h3 {
+  font-family: var(--heading-fonts);
+  font-size: 20px;
+  font-family: 600;
+  line-height: 33.43px;
+}
+
+#root h3.big {
+  font-family: var(--heading-fonts);
+  font-size: 24px;
+  font-family: 700;
+}
+
+#root h2 {
+  height: 100%;
+  width: 100%;
+  font-family: var(--heading-fonts);
+  /* font-style: italic; */
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 56px;
+  text-align: center;
+  color: var(--text-brand-dark);
+
 }
 
-.App-link {
-  color: #61dafb;
+
+#root .fast-ease-in {
+  transition-timing-function: cubic-bezier(0.56, 0.06, 0.3, 1.06);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@media (max-width: 767px) {
+  #root button {
+    align-self: unset;
   }
-  to {
-    transform: rotate(360deg);
+
+  #root h2 {
+    font-size: 32px;
   }
+}
+
+@media (max-width: 450px) { 
+  #root button {
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+#root .gradient {
+  background: url(./assets/gradientBg.png);
+  background-size: cover;
 }
