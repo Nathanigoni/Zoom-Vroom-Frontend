@@ -3,6 +3,7 @@ import usd from '../../assets/usd.png';
 import crypt from '../../assets/cryp.png';
 import './payOption.css';
 import PopUp from '../popUp/PopUp';
+import PaystackHook from '../paystack/paystack';
 
 const PayOption = () => {
     const [isActive, setIsActive] = useState(false);
@@ -11,7 +12,7 @@ const PayOption = () => {
     const options = [
         {
             icon: usd,
-            text: 'FIAT',
+            text: 'Naira',
         },
         {
             icon: crypt,
@@ -23,12 +24,9 @@ const PayOption = () => {
     ];
 
     const handleOptionClick = (optionText) => {
-        if (optionText === 'Finclan Affilate' || optionText === 'FIAT') {
+        if (optionText === 'Finclan Affilate' || optionText === 'Naira') {
             setTimeout(() => {
                 setShowModal(true);
-                setTimeout(() => {
-                    window.location.href = '/profile';
-                }, 5000);
             }, 1500);
         } else {
             setTimeout(() => {
