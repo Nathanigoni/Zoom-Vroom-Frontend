@@ -1,0 +1,74 @@
+.popup {
+    width: 600px;
+    padding: 1.8rem;
+    align-items: unset !important;
+    gap: 1.5rem;
+    justify-content: unset !important;
+    text-align: unset !important;
+}
+
+.popup h3 {
+    color: var(--brand-color);
+}
+
+.popup .bx-arrow-back {
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.select-menu {
+    margin-top: 0.5rem;
+}
+
+
+/* .sBtn-text {
+    color: var(--text-black);
+    font-weight: bold;
+} */
+
+
+.popup-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.popup-dropdown-control {
+    height: 60px;
+}
+
+.withdraw-button {
+    width: 100%;
+    display: flex;
+    gap: 2rem;
+    justify-content: end;
+}
+
+.withdraw-disable {
+    color: var(--text-dark) !important;
+    cursor: not-allowed !important;
+    background: var(--bg-grey) !important;
+    padding: 0.7rem 3rem !important;
+
+}
+
+@media (max-width: 420px){
+    .withdraw-button {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .withdraw-button button{
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .dashboard-popup-container{
+        padding: 0 1rem;
+    }
+
+    .withdraw-popup{
+        padding: 1.3rem;
+    }
+}
+

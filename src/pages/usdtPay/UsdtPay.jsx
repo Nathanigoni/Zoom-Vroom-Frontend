@@ -1,7 +1,7 @@
 import React from 'react'
 import UsdtPayment from '../../components/usdtPayment/UsdtPayment'
 
-const usdtPay = () => {
+const UsdtPay = () => {
     return (
         <>
             <UsdtPayment/>
@@ -9,4 +9,4 @@ const usdtPay = () => {
     )
 }
 
-export default usdtPay
+export default UsdtPay;

@@ -17,17 +17,25 @@
         src: url('./fonts/Garnett\ Semibold\ Regular.ttf') format('truetype');
     }
 
+    @font-face {
+        font-family: 'Garnett Regular';
+        src: url('./fonts/Garnett-Regular.woff') format('woff'),
+             url('./fonts/Garnett-Regular.ttf') format('truetype');
+    }
+
     * {
         padding: 0;
         margin: 0;
         box-sizing: border-box;
         text-decoration: none;
         list-style-type: none;
+
     }
 
     :root {
         --brand-color: #05444A;
         --brand-200: #FF8F4C;
+        --brand-gradient: linear-gradient(to right, #FED148, #9AD3DA);
         /* Fonts */
         --p-fonts: 'Helvetica', sans-serif;
         --heading-fonts: "Garnett Semibold";
@@ -89,6 +97,10 @@
         font-size: 16px;
         line-height: 25px;
         color: var(--text-black);
+    }
+
+    h4 {
+        font-family: 'Garnett Regular';
     }
 
     h3 {

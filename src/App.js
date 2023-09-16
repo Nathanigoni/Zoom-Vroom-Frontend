@@ -6,9 +6,11 @@ import Mentorship from './pages/mentorship/Mentorship';
 import Navbar from './components/navbar/Navbar';
 import Footer from './components/footer/Footer';
 import Login from './pages/login/Login';
-import payment from './pages/paymenet/Payment';
-import usdtPay from './pages/usdtPay/UsdtPay';
+import FinclanAffiliate from './pages/finclanAffiliate/FinclanAffiliate'
+import Payment from './pages/paymenet/Payment';
+import UsdtPay from './pages/usdtPay/UsdtPay';
 import Profile from './pages/profile/Profile';
+import Dashboard from './pages/dashboard/Dashboard'
 import './tailwind.css';
 // import React, { useEffect } from 'react';
 
@@ -25,10 +27,13 @@ function App() {
         <Route exact path="/" component={Index}/>
         <Route path="/Course" component={Course} />
         <Route path="/Mentorship" component={Mentorship} />
+        <Route path="/FinclanAffiliate" component={FinclanAffiliate} />
         <Route path="/Login" component={Login} />
-        <Route path="/Payment" component={payment} />
-        <Route path="/UsdtPay" component={usdtPay} />
+        <Route path="/Payment" component={Payment} />
+        <Route path="/UsdtPay" component={UsdtPay} />
         <Route path="/Profile" component={Profile} />
+        <Route path="/Dashboard" component={Dashboard}/>
+        <Dashboard/>
       </Switch>
       <Footer/>
     </Router>

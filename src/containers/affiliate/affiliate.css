@@ -1,0 +1,80 @@
+.affiliate-conatiner{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5rem;
+    padding: 3.5rem 0;
+    background: var(--bg-default)
+}
+
+.affiliate-box{
+    width: 100%;
+    max-width: 80%;
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    gap: 1.5rem;
+    display: grid;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0px 0px 30px rgba(165, 165, 165, 0.25);
+}
+
+.affiliate-box img{
+    justify-self: center;
+    width: 45%
+}
+
+.affiliate-box p{
+    color: var(--text-grey);
+}
+
+.affiliate-box a{
+    display: grid;
+}
+
+.affiliate-box button{
+    justify-self: center;
+}
+
+@media (max-width: 920px){
+    .affiliate-conatiner{
+        padding: 4rem 0;
+        margin-top: 3rem;
+    }
+
+    .affiliate-box img{
+        width: 50%
+    }
+
+    .affiliate-box p br{
+        content: "";
+    }
+
+}
+
+@media (max-width: 620px){
+    .affiliate-box{
+        width: 100%;
+        max-width: 90%;
+    }
+
+    .affiliate-box img{
+        width: 75%
+    }
+
+}
+
+@media (max-width: 436px){
+    .affiliate-box{
+        padding: 2rem 1.5rem;
+    }
+    .affiliate-box img{
+        margin-bottom: 1.3rem;
+    }
+
+    .affiliate-box h3{
+        font-size: 1.2rem;
+    }
+}

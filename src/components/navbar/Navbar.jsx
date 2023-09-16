@@ -9,7 +9,7 @@ const Navbar = () => {
 		{ name: 'Home', link: '/' },
 		{ name: 'Course', link: '/Course' },
 		{ name: 'Mentorship', link: '/Mentorship' },
-		{ name: 'Finclan Affilate', link: '/' },
+		{ name: 'Finclan Affilate', link: '/FinclanAffiliate' },
 	];
 
 	const [open, setOpen] = useState(false);
@@ -46,11 +46,15 @@ const Navbar = () => {
 		}
 	};
 
-	const handleLinkClick = () => {
+	const handleLinkClick = (fromButton) => { // Pass a parameter to differentiate button and link clicks
 		window.scrollTo({
 			top: 0,
 			left: 0,
 		});
+		if (fromButton) { // Check if the click is from the "Login" button
+			setIsIconClicked(false); // Close the mobile menu when the "Login" button is clicked
+			setOpen(false);
+		}
 	};
 
 	return (
@@ -64,17 +68,19 @@ const Navbar = () => {
 				<div onClick={handleIconClick} className="text-3xl right-8 top-6 cursor-pointer md:hidden">
 					<ion-icon name={open ? 'close' : 'menu'}></ion-icon>
 				</div>
-				<ul className={`nav md:flex md:items-center md:pb-0 pb-8 absolute md:static bg-white md:z-auto z-[-1] left-0 w-full md:w-auto md:pl-0 pl-9 transition-all duration-500 fast-ease-in ${open ? 'top-16 pt-8' : 'top-[-490px] '}`}>
-					{Links.map((link) => (
-						<li onClick={handleIconClick} name={open ? 'close' : 'menu'} key={link.name} className="md:ml-8 text-xl md:my-0 my-7 relative">
-							<Link to={link.link} className="text-gray-800 hover:text-gray-400 duration-500" onClick={handleLinkClick}>
-								{link.name}
-							</Link>
-							<div className="hover-circle"></div>
-						</li>
-					))}
-				</ul>
-				<Button myClass={"login-btn-link"} clickAction={handleLinkClick} link="./Login" className="login-btn" text="Login" />
+				<div className={`nav md:flex md:items-center md:pb-0 pb-8 absolute md:static bg-white md:z-auto z-[-1] left-0 w-full md:w-auto md:pl-0 pl-9 transition-all duration-500 fast-ease-in ${open ? 'top-16 pt-8' : 'top-[-490px] '}`}>
+					<ul className="nav-ul">
+						{Links.map((link) => (
+							<li onClick={() => handleLinkClick(false)} key={link.name} className="md:ml-8 text-xl md:my-0 mb-7 relative">
+								<Link to={link.link} className="text-gray-800 hover:text-gray-400 duration-500" onClick={() => handleLinkClick(true)}>
+									{link.name}
+								</Link>
+								<div className="hover-circle"></div>
+							</li>
+						))}
+					</ul>
+					<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./Login" className="login-btn" text="Login" />
+				</div>
 			</div>
 		</div>
 	);

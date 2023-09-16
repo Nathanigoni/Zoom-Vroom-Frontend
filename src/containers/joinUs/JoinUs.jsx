@@ -31,7 +31,7 @@ function JoinUs() {
                     <div key={index} className="join-us-grid flex flex-col items-center p-4">
                         {/* <div className="grid-heading">
                             <img src={blob} alt="" />
-                           
+
                         </div> */}
                         <h1 className="num-img">{info.heading}</h1>
                         <h3 className="my-3 font-semibold">{info.title}</h3>

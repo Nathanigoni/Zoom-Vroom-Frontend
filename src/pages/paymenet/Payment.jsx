@@ -1,7 +1,7 @@
 import React from 'react'
 import PayOption from '../../components/payOption/PayOption'
 
-const payment = () => {
+const Payment = () => {
     return (
         <>
             <section className="payment container__ forms">
@@ -11,4 +11,4 @@ const payment = () => {
     )
 }
 
-export default payment
+export default Payment;

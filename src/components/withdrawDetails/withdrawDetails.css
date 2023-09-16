@@ -1,0 +1,20 @@
+/* .withdraw-popup{
+    gap: unset !important;
+}
+
+.withdraw-popup h3{
+    margin-top: 1.5rem;
+} */
+.input-wrapper{
+    display: unset !important;
+    height: 100px;
+}
+
+.withdraw-popup-content{
+    gap: 2rem !important;
+}
+
+.acct-num{
+    flex-direction: column !important;
+    gap: unset !important;
+}
