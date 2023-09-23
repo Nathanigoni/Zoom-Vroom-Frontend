@@ -1,40 +1,68 @@
-import React, { useState } from 'react';
-import './referral.css'
-import Button from '../button/Button';
+import React, { useState, useEffect } from 'react';
+import './referral.css';
 import { MdOutlineContentCopy, MdCheck } from 'react-icons/md';
-
 
 const Referral = () => {
     const [copied, setCopied] = useState(false);
+    const [referralLink, setReferralLink] = useState('');
+
+    useEffect(() => {
+        fetchReferralLink();
+    }, []);
+
+    const fetchReferralLink = async () => {
+        try {
+            const authToken = localStorage.getItem('authToken');
+
+            if (!authToken) {
+                console.error('Authentication token not found.');
+                return;
+            }
+
+            const response = await fetch('https://finclan-api.onrender.com/user/referral_link', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                },
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                if (data && data.user_referral_link) {
+                    setReferralLink(data.user_referral_link);
+                } else {
+                    console.error('Referral link not found in the response data.');
+                }
+            } else {
+                console.error('Failed to fetch referral link. Status:', response.status);
+            }
+        } catch (error) {
+            console.error('Error fetching referral link:', error);
+        }
+    };
 
     const handleCopy = () => {
-        navigator.clipboard.writeText('https://www.figma.com/proto/luD2fHIRzg7Z97EInrbczL/https%3A%2F%2Fsplendouraustin.com?page-id=233%3A24077&node-id=213%3A5793&scaling=scale-down-width&starting-point-node-id=249%3A25160');
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+        if (referralLink) {
+            navigator.clipboard.writeText(referralLink);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        }
     };
-    
-
-
-    // const address = window.innerWidth < 768 ? 'bc1qxy2kgdygjrsqtzq...' : 'https://www.figma.com/proto/luD2fHIRzg7Z97EInrbczL/https%3A%2F%2Fsplendouraustin.com?page-id=233%3A24077&node-id=213%3A5793&scaling=scale-down-width&starting-point-node-id=249%3A25160';
 
     return (
-        <>
-            <div className='referral-container'>
-                <div className='referral-box'>
-                    <h3 className='big'>Links</h3>
-                    <p>Share your links to earn commision</p>
-                    <div className='link-input'>
-                        <input type="text" placeholder='https://www.figma.com/proto/luD2fHIRzg7Z97EInrbczL/https%3A%2F%2Fsplendouraustin.com?page-id=233%3A24077&node-id=213%3A5793&scaling=scale-down-width&starting-point-node-id=249%3A25160' />
-                        {/* <Button text={"Copy link"}/> */}
-                        <button className='' onClick={handleCopy}>
-                            {copied ? 'Copied!' : "Copy link"}
-                            {copied ? <MdCheck /> : <MdOutlineContentCopy />}
-                        </button>
-                    </div>
+        <div className='referral-container'>
+            <div className='referral-box'>
+                <h3 className='big'>Links</h3>
+                <p>Share your links to earn commission</p>
+                <div className='link-input'>
+                    <input type="text" value={referralLink} readOnly />
+                    <button className='' onClick={handleCopy}>
+                        {copied ? 'Copied!' : 'Copy link'}
+                        {copied ? <MdCheck /> : <MdOutlineContentCopy />}
+                    </button>
                 </div>
             </div>
-
-        </>
+        </div>
     );
 }
 

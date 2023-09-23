@@ -19,7 +19,7 @@ const Button = ({ link, text, icon, style, className, myClass, clickAction }) =>
         </Link>
     );
 }
-
+// npx update-browserslist-db@latest
 export default Button;
 
 

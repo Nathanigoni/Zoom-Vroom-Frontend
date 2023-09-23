@@ -1,0 +1,27 @@
+.acct-name {
+    border-radius: 0.625rem;
+    border: 1px solid var(--primary-400, #3BC4C3);
+    background: #EBF9F9;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: -1.2rem;
+}
+
+.acct-name hr{
+    border-top: 1.5px solid #3BC4C3 !important;
+}
+
+.acct-name p {
+    color: #00bebe !important;
+}
+
+/* .acct-name p:nth-child(1) {
+    font-weight: bold !important;
+} */
+
+.acct-name p:nth-child(3) {
+    font-size: 0.75rem !important;
+    line-height: 1.7 !important;
+}

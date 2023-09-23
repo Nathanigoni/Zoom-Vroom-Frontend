@@ -7,11 +7,11 @@
 } */
 .input-wrapper{
     display: unset !important;
-    height: 100px;
+    height: 70px;
 }
 
-.withdraw-popup-content{
-    gap: 2rem !important;
+.withdraw-popup-content {
+    gap: 1.7rem !important;
 }
 
 .acct-num{

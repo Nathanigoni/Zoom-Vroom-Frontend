@@ -3,6 +3,7 @@ import Button from '../button/Button';
 import './navbar.css';
 import logo from '../../assets/logo.png';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth/AuthContext';
 
 const Navbar = () => {
 	const Links = [
@@ -11,6 +12,10 @@ const Navbar = () => {
 		{ name: 'Mentorship', link: '/Mentorship' },
 		{ name: 'Finclan Affilate', link: '/FinclanAffiliate' },
 	];
+
+	const { isLoggedIn, logout } = useAuth(); // Access the login state and logout function
+
+	const authToken = localStorage.getItem('authToken');
 
 	const [open, setOpen] = useState(false);
 	const [showNavbar, setShowNavbar] = useState(false);
@@ -46,13 +51,13 @@ const Navbar = () => {
 		}
 	};
 
-	const handleLinkClick = (fromButton) => { // Pass a parameter to differentiate button and link clicks
+	const handleLinkClick = (fromButton) => {
 		window.scrollTo({
 			top: 0,
 			left: 0,
 		});
-		if (fromButton) { // Check if the click is from the "Login" button
-			setIsIconClicked(false); // Close the mobile menu when the "Login" button is clicked
+		if (fromButton) {
+			setIsIconClicked(false);
 			setOpen(false);
 		}
 	};
@@ -79,7 +84,21 @@ const Navbar = () => {
 							</li>
 						))}
 					</ul>
-					<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./Login" className="login-btn" text="Login" />
+
+					{isLoggedIn || authToken ? (
+						<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./Login" className="login-btn" text="Logout" />
+						// <Link>
+						// 	<button className="logout-btn" onClick={() => { logout(); handleLinkClick(true); }}>Logout</button>
+						// </Link>
+					) : (
+						<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./Login" className="login-btn" text="Login" />
+					)}
+
+					{/* {isLoggedIn ? (
+						<Button myClass={"login-btn-link"} clickAction={logout} className="login-btn" text="Logout" />
+					) : (
+						<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./Login" className="login-btn" text="Login" />
+					)} */}
 				</div>
 			</div>
 		</div>
@@ -87,6 +106,8 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+
 
 
 

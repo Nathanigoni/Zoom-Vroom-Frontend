@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import PayOption from "../payOption/PayOption";
 import "./login-form.css";
+import PaystackHook from './../paystack/paystack';
+import { useHistory } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth/AuthContext';
+
 
 function LoginForm() {
     const [showSignUp, setShowSignUp] = useState(false);
@@ -10,6 +14,9 @@ function LoginForm() {
     const [isPasswordTooShort, setIsPasswordTooShort] = useState(false);
     const [signupError, setSignupError] = useState(null); // Add a state to store signup errors
     const [loginError, setLoginError] = useState(null); // Add a state to store login errors
+
+    const history = useHistory(); // Correctly use the useHistory hook
+    const { login } = useAuth();
 
 
     useEffect(() => {
@@ -42,11 +49,11 @@ function LoginForm() {
 
     function handlePasswordChange(event) {
         setPassword(event.target.value);
-        setIsPasswordTooShort(event.target.value.length >= 1 && event.target.value.length < 8);
+        setIsPasswordTooShort(event.target.value.length >= 1 && event.target.value.length < 4);
     }
 
     const isEmailValid = email.includes("@");
-    const isPasswordValid = password.length >= 8;
+    const isPasswordValid = password.length >= 4;
     const isButtonDisabled = !isEmailValid || !isPasswordValid || (showSignUp && fullName === ""); // Include fullName validation
 
     const buttonStyle = {
@@ -70,7 +77,7 @@ function LoginForm() {
                 password,
             };
 
-            // Replace the URL with your signup API endpoint
+            // Signup API endpoint
             const signupUrl = 'https://finclan-api.onrender.com/auth/signup';
 
             const response = await fetch(signupUrl, {
@@ -116,11 +123,26 @@ function LoginForm() {
             });
 
             if (response.ok) {
-                // Login successful, you can redirect or perform other actions
+                // Login successful, fetch user's full name, email, and password
+                const userData = await response.json();
+                const authToken = userData.token;
+                // Store the token in localStorage
+                localStorage.setItem('authToken', authToken);
+
+                const { fullName, email, password } = userData.user;
+
+                // Store user details in localStorage
+                localStorage.setItem('fullName', fullName);
+                localStorage.setItem('email', email);
+                localStorage.setItem('password', password);
+
+                // Redirect to the profile page
+                history.push('/profile');
                 console.log('Login successful');
+                login(); // Call the login function to set isLoggedIn to true
                 setLoginError(null);
             } else {
-                // Handle login errors, e.g., invalid credentials
+                // Handle login errors
                 const errorData = await response.json();
                 setLoginError(errorData.message);
             }
@@ -186,7 +208,7 @@ function LoginForm() {
                             </div>
                             {isPasswordTooShort && password.length > 0 && (
                                 <div className="error-message">
-                                    <p>Password must be at least 8 characters</p>
+                                    <p>Password must be at least 4 characters</p>
                                 </div>
                             )}
                         </div>

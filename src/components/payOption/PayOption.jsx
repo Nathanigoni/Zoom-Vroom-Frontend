@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import usd from '../../assets/usd.png';
 import crypt from '../../assets/cryp.png';
 import './payOption.css';
 import PopUp from '../popUp/PopUp';
-import PaystackHook from '../paystack/paystack';
 
-const PayOption = () => {
+const PayOption = ({ email }) => {
     const [isActive, setIsActive] = useState(false);
     const [selectedOption, setSelectedOption] = useState('Select your payment method');
     const [showModal, setShowModal] = useState(false);
+    const [autoClickButton, setAutoClickButton] = useState(false); // State to trigger auto-click
     const options = [
         {
             icon: usd,
@@ -18,15 +18,16 @@ const PayOption = () => {
             icon: crypt,
             text: 'Crypto USDT',
         },
-        {
-            text: 'Finclan Affilate',
-        },
     ];
 
     const handleOptionClick = (optionText) => {
         if (optionText === 'Finclan Affilate' || optionText === 'Naira') {
             setTimeout(() => {
                 setShowModal(true);
+                // Set autoClickButton to true after a delay of 3 seconds
+                setTimeout(() => {
+                    setAutoClickButton(true);
+                }, 3000);
             }, 1500);
         } else {
             setTimeout(() => {
@@ -36,7 +37,6 @@ const PayOption = () => {
             }, 0);
         }
     };
-
 
     return (
         <>
@@ -54,7 +54,6 @@ const PayOption = () => {
                                 <li className="option" key={index} onClick={() => handleOptionClick(option.text)}>
                                     <span className="option-text">{option.text}</span>
                                     <img src={option.icon} alt="" />
-                                    {/* <i style={{ color: option.color }}></i>                                         */}
                                 </li>
                             ))}
                         </ul>
@@ -63,9 +62,8 @@ const PayOption = () => {
             </div>
 
             {showModal && (
-                <PopUp />
+                <PopUp email={email} autoClickButton={autoClickButton} />
             )}
-
         </>
     );
 };

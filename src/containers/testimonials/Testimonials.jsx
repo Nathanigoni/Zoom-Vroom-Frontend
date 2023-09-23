@@ -59,12 +59,12 @@ const Testimonials = () => {
                         className="flex flex-col gap-4 progress items-center testimonial-box group px-4 rounded-3xl bg-white border border-gray-100 "
                     >
                         <p className="text-center">With a 85% win rate our clan members do well</p>
-                        <div class="percent">
+                        <div className="percent">
                             <svg>
                                 <circle cx="70" cy="70" r="70" ></circle>
                                 <circle cx="70" cy="70" r="70" ></circle>
                             </svg>
-                            <div class="num">
+                            <div className="num">
                                 <h2>80<span>%</span></h2>
                             </div>
                         </div>

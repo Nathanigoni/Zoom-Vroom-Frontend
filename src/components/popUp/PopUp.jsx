@@ -1,21 +1,39 @@
-import React from 'react'
-import './popUp.css'
-import graph from '../../assets/payment.png'
-import PaystackHook from '../paystack/paystack'
+import React, { useEffect, useState } from 'react';
+import './popUp.css';
+import graph from '../../assets/payment.png';
+import PaystackHook from '../paystack/paystack';
 
-const PopUp = () => {
+const PopUp = ({ email, autoClickButton }) => {
+    const [isVisible, setIsVisible] = useState(true);
+
+    // This effect will automatically close the popup after 10 seconds
+    useEffect(() => {
+        if (autoClickButton) {
+            // Automatically close the popup after 10 seconds
+            const timeoutId = setTimeout(() => {
+                setIsVisible(false);
+            }, 10000); // 10 seconds in milliseconds
+
+            // Clear the timeout if the component unmounts
+            return () => clearTimeout(timeoutId);
+        }
+    }, [autoClickButton]);
+
     return (
         <>
-            <div className="modal-overlay">
+            {isVisible && (
+                <div className="modal-overlay">
                     <div className="modal">
                         <img src={graph} alt="" />
                         <p>You are being redirected to <span>Paystack</span> to make payments</p>
-                        {/* // This is the paystack hook - It accepts email address of the user,the amount to debit, and currency "NGN" or "USD" */}
-                        <PaystackHook email="test@gmail.com" amount={200} currency="NGN" />;
+                        {/* dynamic email */}
+                        {/* <PaystackHook id="paystackButton" email={email} amount={200} currency="NGN" /> */}
+                        <PaystackHook email="test@gmail.com" amount={200} currency="NGN" />
                     </div>
                 </div>
+            )}
         </>
-    )
-}
+    );
+};
 
-export default PopUp
+export default PopUp;

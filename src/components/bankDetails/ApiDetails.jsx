@@ -1,8 +1,9 @@
 // Import the necessary modules at the top
 import React, { useEffect, useState } from 'react';
+import './apiDetails.css'
 
-function ApiDetails({ accountNumber, bankCode, onAPIResponse }) {
-    const [userName, setUserName] = useState('');
+function ApiDetails({ accountNumber, bankCode }) {
+    const [accountName, setAccountName] = useState('');
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -10,57 +11,40 @@ function ApiDetails({ accountNumber, bankCode, onAPIResponse }) {
         const fetchData = async () => {
             try {
                 if (accountNumber && bankCode) {
-                    // Step 1: Perform the POST request to submit account details
-                    const postUrl = 'https://finclan-api.onrender.com/payment/submit_account_details';
+                    // Example of the POST request JSON
+                    const postRequestBody = {
+                        account_number: accountNumber,
+                        bank_code: bankCode,
+                    };
 
-                    const postResponse = await fetch(postUrl, {
+                    const response = await fetch('https://finclan-api.onrender.com/payment/get_account_name', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
                         },
-                        body: JSON.stringify({
-                            "account_number": accountNumber,
-                            "bank_code": bankCode
-                        }),
+                        body: JSON.stringify(postRequestBody),
                     });
 
-                    if (postResponse.ok) {
-                        // Assuming the server returns a unique request identifier, you can extract it here.
-                        const requestId = await postResponse.json().request_id;
-                        console.log('Request ID:', requestId);
-                        // Step 2: Now, perform the GET request to retrieve account_name using the requestId
-                        const getUrl = `https://finclan-api.onrender.com/payment/get_account_name?request_id=${requestId}`;
+                    if (response.ok) {
+                        const data = await response.json();
+                        // console.log('API Response Data:', data);
+                        const accountDetails = data.account_details.data;
+                        const resolvedAccountNumber = accountDetails.account_number;
+                        // console.log('API Response Data:', resolvedAccountNumber);
 
-                        const getResponse = await fetch(getUrl, {
-                            method: 'GET',
-                            headers: {
-                                'Content-Type': 'application/json',
-                            },
-                        });
-
-                        if (getResponse.ok) {
-                            const data = await getResponse.json();
-                            console.log('API Response Data:', data);
-                            const accountDetails = data.account_details;
-                            const resolvedAccountNumber = accountDetails.account_number;
-
-                            if (resolvedAccountNumber === accountNumber) {
-                                const name = accountDetails.account_name;
-                                setUserName(name);
-                                onAPIResponse(name);
-                            } else {
-                                setError('Resolved account number does not match input.');
-                            }
+                        if (resolvedAccountNumber === accountNumber) {
+                            const name = accountDetails.account_name;
+                            setAccountName(name);
                         } else {
-                            setError('API request failed with status ' + getResponse.status);
-                            console.error('API request failed with status ' + getResponse.status);
+                            setError('Resolved account number does not match input.');
                         }
                     } else {
-                        setError('API request failed with status ' + postResponse.status);
-                        console.error('API request failed with status ' + postResponse.status);
+                        // Handle non-200 status codes
+                        setError('API request failed with status ' + response.status);
                     }
                 }
             } catch (error) {
+                // Handle other errors
                 setError('API request error: ' + error.message);
             } finally {
                 setLoading(false);
@@ -68,15 +52,17 @@ function ApiDetails({ accountNumber, bankCode, onAPIResponse }) {
         };
 
         fetchData();
-    }, [accountNumber, bankCode, onAPIResponse]);
+    }, [accountNumber, bankCode]);
 
     return (
-        <div>
+        <div className="acct-name">
             {loading ? (
                 <p>Loading...</p>
             ) : (
-                error ? <p>Error: {error}</p> : <p>User Name: {userName}</p>
+                error ? <p>Error: {error}</p> : <p>Account Name: {accountName}</p>
             )}
+            <hr />
+            <p>I confirm and agree that this is the account i intend to withdraw to. Withdrawals are irreversible.</p>
         </div>
     );
 }

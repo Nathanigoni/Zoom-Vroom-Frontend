@@ -135,9 +135,9 @@ const WithdrawDetails = ({ clickAction, showSecondPopup }) => {
                         <p>Bank name</p>
                         <BankResult results={results} setResults={setResults} />
                     </div>
-                    <WithdrawAmount />
                     <ApiDetails accountNumber={accountNumber} bankCode={selectedBankCode} onAPIResponse={handleAPIResponse} />
-                    <AcctName userName={userName} />
+                    {/* <AcctName userName={userName} /> */}
+                    <WithdrawAmount />
                     <div className='withdraw-button'>
                         <button className='withdraw-disable' onClick={handleWithdrawClick} disabled={!isWithdrawEnabled || isWithdrawDisabled}>Withdraw</button>
                     </div>
