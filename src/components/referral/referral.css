@@ -54,6 +54,10 @@
     flex-grow: 1;
 }
 
+.referral-container input[type="text"]{
+    opacity: .5;
+}
+
 .link-input input:focus-visible {
     outline: none !important;
 }

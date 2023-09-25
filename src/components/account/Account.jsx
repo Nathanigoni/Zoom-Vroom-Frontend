@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './account.css';
-import { useLocation, useHistory } from 'react-router-dom'; // Import useLocation hook
-import { useAuth } from '../../hooks/useAuth/AuthContext'; // Import your authentication context
+import { useLocation, useHistory } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth/AuthContext';
 
 const Account = () => {
     const [showEditPopup, setShowEditPopup] = useState(false);
@@ -10,54 +10,23 @@ const Account = () => {
     const [editedIndex, setEditedIndex] = useState(-1);
     const [showDeletePopup, setShowDeletePopup] = useState(false);
     const [fullName, setFullName] = useState(localStorage.getItem('fullName') || 'John James');
+    const [oldPassword, setOldPassword] = useState(''); // New state for old password
+    const [newPassword, setNewPassword] = useState(''); // New state for new password
 
-    const { user, logout } = useAuth(); // Use your authentication context to access user data
+    const { user, logout } = useAuth();
     const history = useHistory();
 
-    // Retrieve user details from localStorage
     const email = localStorage.getItem('email') || 'John@gmail.com';
-    const password = '***********'; // Displaying password in clear text is not recommended
+    const password = '***********';
 
     useEffect(() => {
-        // Check if the user is authenticated based on the user context
         if (!user) {
-            // Check if the authentication token is present in localStorage
             const authToken = localStorage.getItem('authToken');
             if (!authToken) {
-                // If neither user context nor authToken is present, redirect to the login page
                 history.push('/login');
             }
         }
     }, [user, history]);
-
-    // const handleEditClick = (index) => {
-    //     if (Info[index].title === 'Email') {
-    //         // Disable the button if editing the Email field
-    //         const editButton = document.getElementById(`edit-button-${index}`);
-    //         editButton.disabled = true;
-    //     } else {
-    //         // Show the edit popup for other fields
-    //         setEditedIndex(index);
-    //         setEditedDetails(Info[index].details);
-    //         setEditedDetails2(Info[index].details2 || '');
-    //         setShowEditPopup(true);
-    //     }
-    // };
-
-    // const handleSaveClick = () => {
-    //     // Update the detail with the new value
-    //     const updatedInfo = [...Info];
-    //     updatedInfo[editedIndex].details = editedDetails;
-    //     if (Info[editedIndex].details2) {
-    //         updatedInfo[editedIndex].details2 = editedDetails2;
-    //     }
-
-    //     // Save the updated info and hide the popup
-    //     setShowEditPopup(false);
-
-    //     // Call the function to update Full Name
-    //     updateFullName(editedDetails);
-    // };
 
     const handleEditClickFullName = () => {
         setEditedIndex(0);
@@ -65,49 +34,59 @@ const Account = () => {
         setShowEditPopup(true);
     };
 
-    const handleEditClickEmail = () => {
-        setEditedIndex(1);
-        setEditedDetails(email);
+    const handleEditClickPassword = () => {
+        setEditedIndex(2);
         setShowEditPopup(true);
     };
 
-    const handleEditClickPassword = () => {
-        setEditedIndex(2);
-        setEditedDetails(password);
-        setShowEditPopup(true);
+    const handleDeleteCancel = () => {
+        setShowDeletePopup(false);
     };
 
     const handleSaveClick = async () => {
-        // Save the updated info and hide the popup
         setShowEditPopup(false);
 
         if (editedIndex === 0) {
             try {
-                // Call the function to update Full Name
-                const response = await updateFullNameAPI(editedDetails); // Assuming updateFullNameAPI is a function to update Full Name in your API
-                console.log("editedDetails", editedDetails)
+                const response = await updateFullNameAPI(editedDetails);
                 if (response.ok) {
-                    // Handle success, e.g., show a success message
                     console.log('Full Name updated successfully in API');
-
-                    // Update the state with the new Full Name
                     setFullName(editedDetails);
-
-                    // Update the value in localStorage as well
                     localStorage.setItem('fullName', editedDetails);
                 } else {
-                    // Handle error, e.g., show an error message
                     console.error('Failed to update Full Name in API');
                 }
             } catch (error) {
                 console.error('Error updating Full Name in API:', error);
             }
         } else if (editedIndex === 1) {
-            // Call the function to update Email (if needed)
             // Update email-related state and localStorage here
         } else if (editedIndex === 2) {
-            // Call the function to update Password (if needed)
-            // Update password-related state and localStorage here
+            try {
+                const authToken = localStorage.getItem('authToken');
+                const updatePasswordUrl = 'https://finclan-api.onrender.com/user/update/password';
+
+                const response = await fetch(updatePasswordUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        currentPassword: oldPassword, // Include the old password
+                        newPassword: newPassword, // Include the new password
+                        token: authToken,
+                    }),
+                });
+
+                if (response.ok) {
+                    console.log('Password updated successfully in API');
+                    // You can update the password-related state and localStorage here if needed
+                } else {
+                    console.error('Failed to update Password in API');
+                }
+            } catch (error) {
+                console.error('Error updating Password in API:', error);
+            }
         }
     };
 
@@ -124,30 +103,26 @@ const Account = () => {
 
     const handleDeleteConfirm = async () => {
         try {
-            const authToken = localStorage.getItem('authToken'); // Get the authentication token
-            const deleteAccountUrl = 'https://finclan-api.onrender.com/user/delete/user'; // Replace with your API endpoint for account deletion
+            const authToken = localStorage.getItem('authToken');
+            const deleteAccountUrl = 'https://finclan-api.onrender.com/user/delete/user';
 
             const response = await fetch(deleteAccountUrl, {
-                method: 'DELETE', // Change the method to DELETE
+                method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: `Bearer ${authToken}`, // Include the authentication token in the request headers
                 },
+                body: JSON.stringify({
+                    token: authToken
+                })
             });
 
             if (response.ok) {
-                // Handle successful account deletion, e.g., show a success message
                 console.log('Account deleted successfully');
-
-                // Clear user data from localStorage
                 localStorage.removeItem('authToken');
                 localStorage.removeItem('fullName');
                 localStorage.removeItem('email');
-
-                // Redirect to the login page
                 history.push('/login');
             } else {
-                // Handle error, e.g., show an error message
                 console.error('Failed to delete account');
             }
         } catch (error) {
@@ -155,38 +130,27 @@ const Account = () => {
         }
     };
 
-    const handleDeleteCancel = () => {
-        setShowDeletePopup(false);
-    };
-
     const updateFullNameAPI = async (newFullName) => {
         try {
-            const authToken = localStorage.getItem('authToken'); // Get the authentication token
-            const updateFullNameUrl = 'https://finclan-api.onrender.com/user/update/profile'; // Replace with your API endpoint
-          
+            const authToken = localStorage.getItem('authToken');
+            const updateFullNameUrl = 'https://finclan-api.onrender.com/user/update/profile';
+
             const response = await fetch(updateFullNameUrl, {
-                method: 'PUT', // Change the method to PUT
+                method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    // Authorization: `Bearer ${authToken}`, // Include the authentication token in the request headers
                 },
-                body: JSON.stringify({ fullName: newFullName,                token: authToken
-                }), // Send the new full name in the request body
-
+                body: JSON.stringify({
+                    fullName: newFullName,
+                    token: authToken,
+                }),
             });
-            console.log("newFullName", newFullName, response)
 
             if (response.ok) {
-                // Handle success, e.g., show a success message
                 console.log('Full Name updated successfully');
-
-                // Update the fullName state with the new value
                 setFullName(newFullName);
-
-                // Update the value in localStorage as well
                 localStorage.setItem('fullName', newFullName);
             } else {
-                // Handle error, e.g., show an error message
                 console.error('Failed to update Full Name');
             }
         } catch (error) {
@@ -207,7 +171,7 @@ const Account = () => {
                             </div>
                             <div className='details-info'>
                                 <p>{fullName}</p>
-                                <button id={`edit-button-0`} onClick={() => handleEditClickFullName(0)}>
+                                <button id={`edit-button-0`} onClick={handleEditClickFullName}>
                                     Edit
                                 </button>
                             </div>
@@ -218,7 +182,7 @@ const Account = () => {
                             </div>
                             <div className='details-info'>
                                 <p>{email}</p>
-                                <button id={`edit-button-1`} onClick={() => handleEditClickEmail(1)}>
+                                <button id={`edit-button-1`}>
                                     Edit
                                 </button>
                             </div>
@@ -229,19 +193,19 @@ const Account = () => {
                             </div>
                             <div className='details-info'>
                                 <p>{password}</p>
-                                <button id={`edit-button-2`} onClick={() => handleEditClickPassword(2)}>
+                                <button id={`edit-button-2`} onClick={handleEditClickPassword}>
                                     Edit
                                 </button>
                             </div>
                         </div>
                     </div>
-                    <button className='warning' onClick={() => setShowDeletePopup(true)}>Delete my account</button>
+                    <button className='warning' onClick={handleDeleteClick}>Delete my account</button>
                 </div>
             </div>
             {showDeletePopup && (
                 <div className='popup-container'>
                     <div className='popup popup-p'>
-                        <p>Are you sure you want to delete your Finclan community account? you will not have access to our resources after this.</p>
+                        <p>Are you sure you want to delete your Finclan community account? You will not have access to our resources after this.</p>
                         <div className='popup-buttons'>
                             <button onClick={handleDeleteConfirm}>Continue</button>
                             <button onClick={handleDeleteCancel}>Go Back</button>
@@ -270,27 +234,6 @@ const Account = () => {
                 </div>
             )}
 
-            {showEditPopup && editedIndex === 1 && (
-                <div className='edit-popup'>
-                    <div className='edit-popup-content'>
-                        <h4>Email</h4>
-                        <div className='edit-popup-input'>
-                            <div className='input-label'>
-                                <input
-                                    type='text'
-                                    value={editedDetails}
-                                    onChange={(e) => setEditedDetails(e.target.value)}
-                                />
-                            </div>
-                        </div>
-                        <div className='edit-popup-button'>
-                            <button className='discard' onClick={handleDiscardClick}>Discard</button>
-                            <button onClick={handleSaveClick}>Save</button>
-                        </div>
-                    </div>
-                </div>
-            )}
-
             {showEditPopup && editedIndex === 2 && (
                 <div className='edit-popup'>
                     <div className='edit-popup-content'>
@@ -298,9 +241,18 @@ const Account = () => {
                         <div className='edit-popup-input'>
                             <div className='input-label'>
                                 <input
-                                    type='text'
-                                    value={editedDetails}
-                                    onChange={(e) => setEditedDetails(e.target.value)}
+                                    type='password' // Change input type to 'password' to hide characters
+                                    placeholder='Old Password'
+                                    value={oldPassword}
+                                    onChange={(e) => setOldPassword(e.target.value)}
+                                />
+                            </div>
+                            <div className='input-label'>
+                                <input
+                                    type='password' // Change input type to 'password' to hide characters
+                                    placeholder='New Password'
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
                                 />
                             </div>
                         </div>
@@ -311,33 +263,12 @@ const Account = () => {
                     </div>
                 </div>
             )}
-
-            {/* {showEditPopup && (
-                <div className='edit-popup'>
-                    <div className='edit-popup-content'>
-                        <h4>{Info[editedIndex].title}</h4>
-                        <div className='edit-popup-input'>
-                            <div className='input-label'>
-                                <p>{Info[editedIndex].label}</p>
-                                <input
-                                    type='text'
-                                    value={editedDetails}
-                                    onChange={(e) => setEditedDetails(e.target.value)}
-                                />
-                            </div>
-                        </div>
-                        <div className='edit-popup-button'>
-                            <button className='discard' onClick={handleDiscardClick}>Discard</button>
-                            <button onClick={handleSaveClick}>Save</button>
-                        </div>
-                    </div>
-                </div>
-            )} */}
         </>
     );
 };
 
 export default Account;
+
 
 
 
