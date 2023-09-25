@@ -19,21 +19,21 @@ const Referral = () => {
                 console.error('Authentication token not found.');
                 return;
             }
-
-            const apiUrl = 'https://finclan-api.onrender.com/user/referral_link'; // Replace with your API endpoint
-
-            // Set axios.defaults.withCredentials to true
-            axios.defaults.withCredentials = true;
-
-            // Make the GET request using Axios
-            const response = await axios.get(apiUrl, {
+            console.log(authToken)
+            const data = {
+                token: authToken
+            }
+            const response = await fetch('https://finclan-api.onrender.com/user/referral_link', {
+                method: 'POST',
                 headers: {
-                    Authorization: `Bearer ${authToken}`,
+                    'Content-Type': 'application/json',
                 },
-            });
+                body: JSON.stringify(data),
 
-            if (response.status === 200) {
-                const data = response.data;
+            });
+            console.log(response)
+            if (response.ok) {
+                const data = await response.json();
                 if (data && data.user_referral_link) {
                     setReferralLink(data.user_referral_link);
                 } else {
