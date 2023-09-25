@@ -18,14 +18,19 @@ const Referral = () => {
                 console.error('Authentication token not found.');
                 return;
             }
-
+            console.log(authToken)
+            const data = {
+                token: authToken
+            }
             const response = await fetch('https://finclan-api.onrender.com/user/referral_link', {
-                method: 'GET',
+                method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${authToken}`,
+                    'Content-Type': 'application/json',
                 },
-            });
+                body: JSON.stringify(data),
 
+            });
+            console.log(response)
             if (response.ok) {
                 const data = await response.json();
                 if (data && data.user_referral_link) {

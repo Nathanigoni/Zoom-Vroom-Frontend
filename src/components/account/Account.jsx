@@ -163,14 +163,15 @@ const Account = () => {
         try {
             const authToken = localStorage.getItem('authToken'); // Get the authentication token
             const updateFullNameUrl = 'https://finclan-api.onrender.com/user/update/profile'; // Replace with your API endpoint
-
+          
             const response = await fetch(updateFullNameUrl, {
                 method: 'PUT', // Change the method to PUT
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: `Bearer ${authToken}`, // Include the authentication token in the request headers
+                    // Authorization: `Bearer ${authToken}`, // Include the authentication token in the request headers
                 },
-                body: JSON.stringify({ fullName: newFullName }), // Send the new full name in the request body
+                body: JSON.stringify({ fullName: newFullName,                token: authToken
+                }), // Send the new full name in the request body
 
             });
             console.log("newFullName", newFullName, response)
