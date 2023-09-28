@@ -28,12 +28,14 @@ export function AuthProvider({ children }) {
         localStorage.removeItem('fullName');
         localStorage.removeItem('email');
         localStorage.removeItem('password');
+        localStorage.clear();
+
 
         // Perform any additional logout tasks (e.g., resetting user state)
         // ...
 
         // Redirect the user to the login page
-        history.push('/login'); // Use the history object from useHistory
+        history.push('/signup'); // Use the history object from useHistory
         setIsLoggedIn(false);
     };
 

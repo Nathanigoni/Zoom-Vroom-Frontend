@@ -4,6 +4,8 @@ import './navbar.css';
 import logo from '../../assets/logo.png';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
+import { useHistory } from 'react-router-dom';
+
 
 const Navbar = () => {
 	const Links = [
@@ -20,7 +22,15 @@ const Navbar = () => {
 	const [open, setOpen] = useState(false);
 	const [showNavbar, setShowNavbar] = useState(false);
 	const [isIconClicked, setIsIconClicked] = useState(false);
+	const history = useHistory();
 
+	const redirectToLoginPage = () => {
+		// Redirect to the login page
+		history.push('/signup');
+
+		// Reload the page
+		window.location.reload();
+	}
 	useEffect(() => {
 		const handleScroll = () => {
 			const scrollPosition = window.pageYOffset;
@@ -86,18 +96,19 @@ const Navbar = () => {
 					</ul>
 
 					{isLoggedIn || authToken ? (
-						<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./Login" className="login-btn" text="Logout" />
+						<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./signup" className="login-btn" text="Logout" />
 						// <Link>
 						// 	<button className="logout-btn" onClick={() => { logout(); handleLinkClick(true); }}>Logout</button>
 						// </Link>
 					) : (
-						<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./Login" className="login-btn" text="Login" />
+						<Button myClass={"login-btn-link"} clickAction={() => {handleLinkClick(true); redirectToLoginPage()
+						}} link="./signup" className="login-btn" text="Login" />
 					)}
 
 					{/* {isLoggedIn ? (
 						<Button myClass={"login-btn-link"} clickAction={logout} className="login-btn" text="Logout" />
 					) : (
-						<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./Login" className="login-btn" text="Login" />
+						<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./signup" className="login-btn" text="Login" />
 					)} */}
 				</div>
 			</div>

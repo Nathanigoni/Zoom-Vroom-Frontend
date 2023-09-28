@@ -6,7 +6,7 @@ import WithdrawAmount from './../withdrawAmount/WithdrawAmount';
 import ApiDetails from './../bankDetails/ApiDetails'
 import AcctName from './../acctName/AcctName';
 
-const WithdrawDetails = ({ clickAction, showSecondPopup }) => {
+const WithdrawDetails = ({ clickAction, showSecondPopup, amount }) => {
 
     const [isActive, setIsActive] = useState(false);
     const [selectedOption, setSelectedOption] = useState('Select your withdrawal method');
@@ -18,9 +18,55 @@ const WithdrawDetails = ({ clickAction, showSecondPopup }) => {
     const [accountNumber, setAccountNumber] = useState("");
     const [userName, setUserName] = useState('');
 
-
-
     const [input, setInput] = useState("");
+
+    const [withdrawSuccess, setWithdrawSuccess] = useState(false);
+
+    const handleWithdrawClick = () => {
+        // Define the JSON data to be sent in the POST request
+        const acctNNum = localStorage.getItem("accountNumber")
+        const acctName = localStorage.getItem("accountName")
+        const bankCode = localStorage.getItem("selectedBankCode")
+        const authtoken = localStorage.getItem("authToken")
+
+        const postData = {
+            token: authtoken,
+            account_number: acctNNum,
+            account_name: acctName,
+            bank_code: bankCode,
+            currency: "NGN",
+            amount: parseFloat(amount), // Convert amount to a number
+        };
+
+        // Send the POST request to the API
+        fetch("https://finclan-api.onrender.com/payment/withdraw", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(postData),
+        })
+        .then((response) => {
+            if (response.ok) {
+                // Withdrawal was successful
+                setWithdrawSuccess(true);
+                // Handle success as needed
+                console.log("Withdrawal successful");
+            } else {
+                // Withdrawal failed
+                setWithdrawSuccess(false);
+                // Handle the error as needed
+                console.error("Withdrawal failed");
+            }
+        })
+        .catch((error) => {
+            // Handle network or other errors
+            console.error("Error:", error);
+        });
+
+        // Additional logging
+        console.log("Withdrawal request sent:", postData);
+    };
 
     const fetchData = (value) => {
         fetch("https://finclan-api.onrender.com/payment/bank_list")
@@ -46,14 +92,14 @@ const WithdrawDetails = ({ clickAction, showSecondPopup }) => {
     // Define the condition that determines whether the button should be enabled or disabled
     const isWithdrawEnabled = true; // You can set this condition based on your logic
 
-    const handleWithdrawClick = () => {
-        // Handle the click event for the "Withdraw" button
-        if (isWithdrawEnabled) {
-            // Perform the withdrawal action here
-            // If successful, you can disable the button again by calling setIsWithdrawDisabled(true)
-            setIsWithdrawDisabled(true);
-        }
-    }
+    // const handleWithdrawClick = () => {
+    //     // Handle the click event for the "Withdraw" button
+    //     if (isWithdrawEnabled) {
+    //         // Perform the withdrawal action here
+    //         // If successful, you can disable the button again by calling setIsWithdrawDisabled(true)
+    //         setIsWithdrawDisabled(true);
+    //     }
+    // }
     // const closePopup = () => {
     //     setShowWithdrawPopup(!showWithdrawPopup);
     // };
@@ -101,7 +147,9 @@ const WithdrawDetails = ({ clickAction, showSecondPopup }) => {
     const clearLocalStorage = () => {
         localStorage.removeItem('selectedWithdrawalOption');
         localStorage.removeItem('accountNumber'); // Clear the accountNumber
-        // localStorage.removeItem(bankCode);
+        localStorage.removeItem('accountName')
+        localStorage.removeItem('selectedBankCode');
+        localStorage.removeItem('bankName');
         // Add other relevant items you want to clear here
     };
 
@@ -137,9 +185,10 @@ const WithdrawDetails = ({ clickAction, showSecondPopup }) => {
                     </div>
                     <ApiDetails accountNumber={accountNumber} bankCode={selectedBankCode} onAPIResponse={handleAPIResponse} />
                     {/* <AcctName userName={userName} /> */}
-                    <WithdrawAmount />
+                    {/* <WithdrawAmount /> */}
+                    <p>Amount: ₦{amount}</p> {/* Display the amount */}
                     <div className='withdraw-button'>
-                        <button className='withdraw-disable' onClick={handleWithdrawClick} disabled={!isWithdrawEnabled || isWithdrawDisabled}>Withdraw</button>
+                        <button onClick={handleWithdrawClick}>Withdraw</button>
                     </div>
                 </div>
             </div>

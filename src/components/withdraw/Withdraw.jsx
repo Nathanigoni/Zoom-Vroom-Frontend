@@ -6,19 +6,15 @@ import crypt from '../../assets/cryp.png';
 import '../payOption/payOption.css';
 import WithdrawAmount from "../withdrawAmount/WithdrawAmount";
 
-const Withdraw = ({ clickAction, showFirstPopup, continueAction }) => {
+const Withdraw = ({ clickAction, showFirstPopup, continueAction, setWithdrawAmount, amount, error }) => {
 
     const options = [
         {
-            icon: usd,
-            text: 'FIAT',
+            text: 'Bank account',
         },
         {
             icon: crypt,
             text: 'Crypto USDT',
-        },
-        {
-            text: 'Finclan Affilate',
         },
     ];
 
@@ -27,10 +23,15 @@ const Withdraw = ({ clickAction, showFirstPopup, continueAction }) => {
     const [showModal, setShowModal] = useState(false);
     const [showWithdrawPopup, setShowWithdrawPopup] = useState(false);
 
-
-
-
     const [isWithdrawDisabled, setIsWithdrawDisabled] = useState(true); // Initially disabled
+
+    // const [amount, setAmount] = useState(""); // State to store the amount entered by the user
+
+    // Handle changes in the amount input
+    const handleAmountChange = (e) => {
+        // Update the amount state when the input changes
+        // setAmount(e.target.value);
+    };
 
     // Define the condition that determines whether the button should be enabled or disabled
     const isWithdrawEnabled = true; // You can set this condition based on your logic
@@ -43,16 +44,6 @@ const Withdraw = ({ clickAction, showFirstPopup, continueAction }) => {
             setIsWithdrawDisabled(true);
         }
     }
-    // const closePopup = () => {
-    //     setShowWithdrawPopup(!showWithdrawPopup);
-    // };
-
-    // const notClosePopup = (e) => {
-    //     e.stopPropagation();
-    // };
-
-
-
 
     // Function to handle the selection of an option
     const handleOptionClick = (optionText) => {
@@ -85,44 +76,46 @@ const Withdraw = ({ clickAction, showFirstPopup, continueAction }) => {
         console.log(storedOption)
     }, []);
 
-
+    const handleContinue = (e) => {
+        // Update the amount state here before calling continueAction
+        // setAmount(e.target.value);
+        setWithdrawAmount(amount);
+        continueAction();
+    };
 
     return (
-        <>
-
-            <div className='popup withdraw-popup'>
-                <i className="bx bx-arrow-back" onClick={clickAction}></i>
-                <h3>Withdraw</h3>
-                <div className='popup-content'>
-                    <div className='popup-dropdown-control'>
-                        <p>Withdrawal method</p>
-                        <div className={`select-menu ${isActive ? 'active' : ''}`}>
-                            <div className="select-btn" onClick={() => setIsActive(!isActive)}>
-                                <span className="sBtn-text">{selectedOption}</span>
-                                <i className="bx bx-chevron-down"></i>
-                            </div>
-
-                            <ul className="options">
-                                {options.map((option, index) => (
-                                    <li className="option" key={index} onClick={() => handleOptionClick(option.text)}>
-                                        <span className="option-text">{option.text}</span>
-                                        <img src={option.icon} alt="" />
-                                        {/* <i style={{ color: option.color }}></i>                                         */}
-                                    </li>
-                                ))}
-                            </ul>
+        <div className='popup withdraw-popup'>
+            <i className="bx bx-arrow-back" onClick={clickAction}></i>
+            <h3>Withdraw</h3>
+            <div className='popup-content'>
+                <div className='popup-dropdown-control'>
+                    <p>Withdrawal method</p>
+                    <div className={`select-menu ${isActive ? 'active' : ''}`}>
+                        <div className="select-btn" onClick={() => setIsActive(!isActive)}>
+                            <span className="sBtn-text">{selectedOption}</span>
+                            <i className="bx bx-chevron-down"></i>
                         </div>
-                    </div>
-                    <WithdrawAmount />
-                    <div className='withdraw-button'>
-                        <button onClick={continueAction}> Continue</button>
-                        <button className='withdraw-disable' onClick={handleWithdrawClick} disabled={!isWithdrawEnabled || isWithdrawDisabled}>Withdraw</button>
+                        <ul className="options">
+                            {options.map((option, index) => (
+                                <li className="option" key={index} onClick={() => handleOptionClick(option.text)}>
+                                    <span className="option-text">{option.text}</span>
+                                    <img src={option.icon} alt="" />
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
+                <WithdrawAmount
+                    setWithdrawAmount={setWithdrawAmount}
+                    amount={amount} // Pass the amount state variable
+                    error={error}
+                />
+                <div className='withdraw-button'>
+                    <button onClick={handleContinue}> Continue</button>
+                </div>
             </div>
-
-        </>
-    )
+        </div>
+    );
 }
 
 export default Withdraw;

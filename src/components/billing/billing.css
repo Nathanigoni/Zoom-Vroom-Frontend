@@ -2,6 +2,23 @@
     margin-bottom: 5rem;
 }
 
+.billing-popup{
+    flex-direction: column !important;
+    gap: 1.3rem;
+}
+
+.billing-popup .billing-label{
+    align-items: unset !important;
+}
+
+.billing-label p{
+    text-align: left;
+}
+
+.billing-label .bank-result-container{
+    height: 100px;
+}
+
 .billing-unClick:nth-child(1) button,
 .billing-unClick:nth-child(2) button{
     border: 2px solid var(--text-grey) !important;
@@ -9,3 +26,4 @@
     cursor: not-allowed !important;
     background: var(--bg-white) !important;
 }
+

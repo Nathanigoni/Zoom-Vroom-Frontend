@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './account.css';
 import { useLocation, useHistory } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
+import Alert from './../alert/Alert';
 
 const Account = () => {
     const [showEditPopup, setShowEditPopup] = useState(false);
@@ -23,7 +24,7 @@ const Account = () => {
         if (!user) {
             const authToken = localStorage.getItem('authToken');
             if (!authToken) {
-                history.push('/login');
+                history.push('/signup');
             }
         }
     }, [user, history]);
@@ -107,9 +108,10 @@ const Account = () => {
             const deleteAccountUrl = 'https://finclan-api.onrender.com/user/delete/user';
 
             const response = await fetch(deleteAccountUrl, {
-                method: 'DELETE',
+                method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    // Authorization: `Bearer ${authToken}`,
                 },
                 body: JSON.stringify({
                     token: authToken
@@ -118,10 +120,8 @@ const Account = () => {
 
             if (response.ok) {
                 console.log('Account deleted successfully');
-                localStorage.removeItem('authToken');
-                localStorage.removeItem('fullName');
-                localStorage.removeItem('email');
-                history.push('/login');
+                localStorage.clear();
+                history.push('/signup');
             } else {
                 console.error('Failed to delete account');
             }
@@ -162,6 +162,15 @@ const Account = () => {
         <>
             <div className='account-container'>
                 <h1 className='account-heading'>Profile</h1>
+
+                {/* <div role="alert" class="max-w-[300px] p-2 bg-indigo-800 rounded-full items-center text-indigo-100 leading-none lg:rounded-full flex lg:inline-flex">
+                    <span class="flex rounded-full bg-indigo-500 uppercase px-2 py-1 text-xs font-bold mr-3">New</span>
+                    <span class="font-semibold mr-2 text-left flex-auto">Get the coolest t-shirts</span>
+                    <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" class="fill-current opacity-75 h-4 w-4"><path d="M12.95 10.707l.707-.707L8 4.343 6.586 5.757 10.828 10l-4.242 4.243L8 15.657l4.95-4.95z"></path></svg>
+                </div> */}
+
+                <Alert/>
+
                 <div className='account-box'>
                     <h3 className='big'>Account</h3>
                     <div className='account-details'>
@@ -284,6 +293,7 @@ export default Account;
 // import { useLocation, useHistory } from 'react-router-dom'; // Import useLocation hook
 // import { useAuth } from '../../hooks/useAuth/AuthContext'; // Import your authentication context
 
+
 // const Account = () => {
 //     const [showEditPopup, setShowEditPopup] = useState(false);
 //     const [editedDetails, setEditedDetails] = useState('');
@@ -310,7 +320,7 @@ export default Account;
 //             const authToken = localStorage.getItem('authToken');
 //             if (!authToken) {
 //                 // If neither user context nor authToken is present, redirect to the login page
-//                 history.push('/login');
+//                 history.push('/signup');
 //             }
 //         }
 //     }, [user, history]);
@@ -357,7 +367,7 @@ export default Account;
 //     };
 
 //     // const handleDeleteConfirm = () => {
-//     //     window.location.href = '/login';
+//     //     window.location.href = '/signup';
 //     //     setShowDeletePopup(true);
 //     // };
 
@@ -384,7 +394,7 @@ export default Account;
 //                 localStorage.removeItem('email');
 
 //                 // Redirect to the login page
-//                 history.push('/login');
+//                 history.push('/signup');
 //             } else {
 //                 // Handle error, e.g., show an error message
 //                 console.error('Failed to delete account');

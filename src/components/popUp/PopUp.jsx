@@ -18,6 +18,7 @@ const PopUp = ({ email, autoClickButton }) => {
             return () => clearTimeout(timeoutId);
         }
     }, [autoClickButton]);
+    console.log(email)
 
     return (
         <>
@@ -27,8 +28,8 @@ const PopUp = ({ email, autoClickButton }) => {
                         <img src={graph} alt="" />
                         <p>You are being redirected to <span>Paystack</span> to make payments</p>
                         {/* dynamic email */}
-                        {/* <PaystackHook id="paystackButton" email={email} amount={200} currency="NGN" /> */}
-                        <PaystackHook email="test@gmail.com" amount={200} currency="NGN" />
+                        <PaystackHook id="paystackButton" email={email} amount={200} currency="NGN" />
+                        {/* <PaystackHook email="test@gmail.com" amount={200} currency="NGN" /> */}
                     </div>
                 </div>
             )}

@@ -1,9 +1,9 @@
-import React, { useState,useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import SearchOutput from './SearchOutput';
 import { FaSearch } from 'react-icons/fa';
 import './bankResult.css';
 
-const BankResult = ({ results, setResults }) => {
+const BankResult = ({ results, setResults, result }) => {
     const [input, setInput] = useState('');
     const [selectedResult, setSelectedResult] = useState('');
     const [selectedBankCode, setSelectedBankCode] = useState(''); // State to store the selected bank code
@@ -21,12 +21,15 @@ const BankResult = ({ results, setResults }) => {
                     );
                 });
                 setResults(results);
+
             });
     };
 
     const handleResultClick = (result) => {
         setInput(result); // Set the clicked result in the input field
         setSelectedResult(result);
+        localStorage.setItem('bankName', result)
+        // console.log(result)
 
         // Find the selected bank's code in the API data
         const selectedBank = results.find((bank) => bank.name === result);
@@ -64,6 +67,8 @@ const BankResult = ({ results, setResults }) => {
             window.removeEventListener('beforeunload', clearLocalStorage);
         };
     }, []);
+
+
 
     return (
         <div className='bank-result-container'>

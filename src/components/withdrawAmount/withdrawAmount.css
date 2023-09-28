@@ -1,10 +1,25 @@
 .popup-amount div {
     margin-top: 2rem;
     border-bottom: 1px solid var(--text-dark);
-    padding: 0 0 0.3rem 1rem;
+    /* padding: 0 0 0.3rem 1rem; */
 }
 
 .amount-p {
     margin-top: 0.1rem;
     font-size: 0.9rem !important;
+}
+
+.popup-amount input {
+    border: unset !important;
+    width: 100%;
+}
+
+.popup-amount input:focus-visible {
+    outline: none !important;
+    border: unset !important;
+    background: unset;
+}
+
+.error-message{
+    color: rgb(255, 116, 116) !important;
 }

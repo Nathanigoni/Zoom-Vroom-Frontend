@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import PayOption from "../payOption/PayOption";
 import "./login-form.css";
 import PaystackHook from './../paystack/paystack';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
-
+import Alert from './../alert/Alert';
 
 function LoginForm() {
     const [showSignUp, setShowSignUp] = useState(false);
@@ -12,12 +12,17 @@ function LoginForm() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [isPasswordTooShort, setIsPasswordTooShort] = useState(false);
-    const [signupError, setSignupError] = useState(null); // Add a state to store signup errors
-    const [loginError, setLoginError] = useState(null); // Add a state to store login errors
+    const [signupError, setSignupError] = useState(null);
+    const [loginError, setLoginError] = useState(null);
 
-    const history = useHistory(); // Correctly use the useHistory hook
+    const history = useHistory();
+    const location = useLocation();
     const { login } = useAuth();
+    const [referralEmail, setReferralEmail] = useState('');
 
+    const [alertType, setAlertType] = useState("");
+    const [alertMessage, setAlertMessage] = useState("");
+    const [showAlert, setShowAlert] = useState(false);
 
     useEffect(() => {
         setShowSignUp(true);
@@ -68,6 +73,16 @@ function LoginForm() {
         border: isPasswordTooShort ? "1px solid red" : " ",
     };
 
+    // Extract referral email from URL when the component mounts
+    useEffect(() => {
+        const searchParams = new URLSearchParams(location.search);
+        const referralParam = searchParams.get('ref');
+        if (referralParam) {
+            setReferralEmail(referralParam);
+        }
+    }, [location.search]);
+
+    // Function to handle signup
     // Function to handle signup
     async function handleSignup() {
         try {
@@ -77,7 +92,10 @@ function LoginForm() {
                 password,
             };
 
-            // Signup API endpoint
+            if (referralEmail) {
+                signupData.referrer_email = referralEmail;
+            }
+
             const signupUrl = 'https://finclan-api.onrender.com/auth/signup';
 
             const response = await fetch(signupUrl, {
@@ -89,20 +107,50 @@ function LoginForm() {
             });
 
             if (response.ok) {
-                // Signup successful, you can redirect or perform other actions
+                const responseData = await response.json();
                 console.log('Signup successful');
+                console.log('Response data:', responseData.token);
+                localStorage.setItem('userToken', responseData.token);
                 setSignupError(null);
+                setAlertType("success");
+                setAlertMessage("Signup successful. Now make payment");
+                setShowAlert(true);
+
+                // Reset showAlert to false after displaying the alert
+                setTimeout(() => {
+                    setShowAlert(false);
+                }, 5000);
             } else {
-                // Handle signup errors, e.g., duplicate email
                 const errorData = await response.json();
+                console.error('Signup error:', errorData);
                 setSignupError(errorData.message);
+
+                if (errorData.message === 'Email already exists') {
+                    setAlertType("error");
+                    setAlertMessage("Email already exists");
+                    setShowAlert(true);
+                } else {
+                    setAlertType("error");
+                    setAlertMessage("An error occurred while signing up.");
+                    setShowAlert(true);
+                }
             }
         } catch (error) {
             console.error('Signup error:', error);
             setSignupError('An error occurred while signing up.');
+            setAlertType("error");
+            setAlertMessage("An error occurred while signing up.");
+            setShowAlert(true);
+        } finally {
+            // Reset showAlert to false when signup process is complete
+            setTimeout(() => {
+                setShowAlert(false);
+            }, 5000);
         }
     }
 
+
+    // Function to handle login
     // Function to handle login
     async function handleLogin() {
         try {
@@ -141,16 +189,69 @@ function LoginForm() {
                 console.log('Login successful');
                 login(); // Call the login function to set isLoggedIn to true
                 setLoginError(null);
+                setAlertType("success");
+                setAlertMessage("Login successful.");
+                setShowAlert(true);
+
+                // Reset showAlert to false after displaying the alert
+                setTimeout(() => {
+                    setShowAlert(false);
+                }, 5000);
             } else {
                 // Handle login errors
                 const errorData = await response.json();
                 setLoginError(errorData.message);
+
+                if (errorData.message === 'Invalid password') {
+                    setAlertType("caution");
+                    setAlertMessage("Password incorrect.");
+                    setShowAlert(true);
+                }
+
+                else if (errorData.message === 'Email not found') {
+                    setAlertType("caution");
+                    setAlertMessage(" Email not found.");
+                    setShowAlert(true);
+                }
+
+                else if (errorData.message === 'Please make payment first') {
+                    setAlertType("caution");
+                    setAlertMessage("Please make payment.");
+                    setShowAlert(true);
+                }
+
+                else if (errorData.message === 'Payment failed') {
+                    setAlertType("error");
+                    setAlertMessage("Unable to make payment.");
+                    setShowAlert(true);
+                }
+
+                else if (errorData.message === 'Input email first') {
+                    setAlertType("caution");
+                    setAlertMessage("Input email first.");
+                    setShowAlert(true);
+                }
+
+                else {
+                    setAlertType("error");
+                    setAlertMessage("An error occurred while logging in.");
+                    setShowAlert(true);
+                }
             }
         } catch (error) {
             console.error('Login error:', error);
             setLoginError('An error occurred while logging in.');
+            setAlertType("error");
+            setAlertMessage("An error occurred while logging in.");
+            setShowAlert(true);
+        } finally {
+            // Reset showAlert to false when login process is complete
+            setTimeout(() => {
+                setShowAlert(false);
+            }, 5000);
         }
     }
+
 
     return (
         <section className="container__ forms">
@@ -215,10 +316,10 @@ function LoginForm() {
 
                         <div className="form-link field">
                             <button
-                                type="button" // Change the button type to prevent form submission
+                                type="button"
                                 style={buttonStyle}
                                 disabled={isButtonDisabled}
-                                onClick={showSignUp ? handleSignup : handleLogin} // Call appropriate function based on signup/login
+                                onClick={showSignUp ? handleSignup : handleLogin}
                             >
                                 {showSignUp ? "Signup" : "Login"}
                             </button>
@@ -246,10 +347,12 @@ function LoginForm() {
                             {showSignUp ? "" : " a finclan community plan "}
                         </span>
                     </div>
+
+                    {showAlert && <Alert type={alertType} message={alertMessage} />}
                 </div>
             </div>
 
-            {showSignUp && <PayOption />}
+            {showSignUp && <PayOption email={email} />}
         </section>
     );
 }

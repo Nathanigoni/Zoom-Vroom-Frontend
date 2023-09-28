@@ -16,6 +16,7 @@
     overflow-y: auto;
     max-height: 161px;
     width: 70%;
+    z-index: 99;
 }
 
 .results-list::-webkit-scrollbar {
@@ -41,6 +42,7 @@
     /* width: 220px; */
     cursor: pointer;
     padding: 0 16px;
+    text-align: left;
     align-items: center;
     background: #fff;
     padding: 15px 25px;
@@ -64,3 +66,4 @@
     width: 30px;
     height: 30px;
 }
+

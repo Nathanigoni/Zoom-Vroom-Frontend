@@ -33,7 +33,7 @@ function App() {
           <Route path="/Course" component={Course} />
           <Route path="/Mentorship" component={Mentorship} />
           <Route path="/FinclanAffiliate" component={FinclanAffiliate} />
-          <Route path="/login" component={Login} />
+          <Route path="/signup" component={Login} />
           <Route path="/Payment" component={Payment} />
           <Route path="/UsdtPay" component={UsdtPay} />
           <Route path="/Profile" component={Profile} />

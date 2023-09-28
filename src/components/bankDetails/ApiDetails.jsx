@@ -35,6 +35,7 @@ function ApiDetails({ accountNumber, bankCode }) {
                         if (resolvedAccountNumber === accountNumber) {
                             const name = accountDetails.account_name;
                             setAccountName(name);
+                            localStorage.setItem("accountName", name)
                         } else {
                             setError('Resolved account number does not match input.');
                         }
