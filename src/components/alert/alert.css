@@ -37,8 +37,8 @@
 
 /* Success alert */
 .alert.success {
-    background-color: #4eaf5194 !important;
-    color: #B8DFB9 !important;
+    background-color: #B8DFB9 !important;
+    color: #4EAF51 !important;
 }
 
 /* Warning alert */
@@ -84,6 +84,7 @@
 
 .alert.hide {
     animation: hide_slide 1s ease forwards;
+    opacity: 0;
 }
 
 @keyframes hide_slide {

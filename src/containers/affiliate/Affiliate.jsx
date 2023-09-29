@@ -19,7 +19,7 @@ const Affiliate = () =>{
             const authToken = localStorage.getItem('authToken');
             if (!authToken) {
                 // If neither user context nor authToken is present, redirect to the login page
-                history.push('/login');
+                history.push('/signup');
             }
         }
     }, [user, history]);

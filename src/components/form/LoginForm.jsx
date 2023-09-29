@@ -6,7 +6,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
 import Alert from './../alert/Alert';
 
-function LoginForm() {
+function LoginForm({ onLoginSuccess }) {
     const [showSignUp, setShowSignUp] = useState(false);
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
@@ -54,11 +54,11 @@ function LoginForm() {
 
     function handlePasswordChange(event) {
         setPassword(event.target.value);
-        setIsPasswordTooShort(event.target.value.length >= 1 && event.target.value.length < 4);
+        setIsPasswordTooShort(event.target.value.length >= 1 && event.target.value.length < 8);
     }
 
     const isEmailValid = email.includes("@");
-    const isPasswordValid = password.length >= 4;
+    const isPasswordValid = password.length >= 8;
     const isButtonDisabled = !isEmailValid || !isPasswordValid || (showSignUp && fullName === ""); // Include fullName validation
 
     const buttonStyle = {
@@ -82,7 +82,6 @@ function LoginForm() {
         }
     }, [location.search]);
 
-    // Function to handle signup
     // Function to handle signup
     async function handleSignup() {
         try {
@@ -109,6 +108,7 @@ function LoginForm() {
             if (response.ok) {
                 const responseData = await response.json();
                 console.log('Signup successful');
+                console.log('Sent Data', signupData)
                 console.log('Response data:', responseData.token);
                 localStorage.setItem('userToken', responseData.token);
                 setSignupError(null);
@@ -151,7 +151,6 @@ function LoginForm() {
 
 
     // Function to handle login
-    // Function to handle login
     async function handleLogin() {
         try {
             const loginData = {
@@ -189,14 +188,9 @@ function LoginForm() {
                 console.log('Login successful');
                 login(); // Call the login function to set isLoggedIn to true
                 setLoginError(null);
-                setAlertType("success");
-                setAlertMessage("Login successful.");
-                setShowAlert(true);
 
-                // Reset showAlert to false after displaying the alert
-                setTimeout(() => {
-                    setShowAlert(false);
-                }, 5000);
+                // Trigger the callback to display the success alert in the parent component
+                onLoginSuccess();
             } else {
                 // Handle login errors
                 const errorData = await response.json();
@@ -251,7 +245,6 @@ function LoginForm() {
             }, 5000);
         }
     }
-
 
     return (
         <section className="container__ forms">
@@ -309,7 +302,7 @@ function LoginForm() {
                             </div>
                             {isPasswordTooShort && password.length > 0 && (
                                 <div className="error-message">
-                                    <p>Password must be at least 4 characters</p>
+                                    <p>Password must be at least 8 characters</p>
                                 </div>
                             )}
                         </div>
