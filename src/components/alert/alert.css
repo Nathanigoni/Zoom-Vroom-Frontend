@@ -11,12 +11,17 @@
     cursor: pointer;
 } */
 
+.alert-container{
+    display: flex;
+    justify-content: center;
+}
+
 .alert {
     padding: 7px 20px;
     /* min-width: 420px; */
     position: absolute;
     /* right: 50%; */
-    top: 30%;
+    top: 19%;
     border-radius: 44px;
     /* border-left: 8px solid #ffa502; */
     overflow: hidden;
@@ -24,7 +29,7 @@
     pointer-events: none;
 }
 
-.alert span{
+.alert span {
     color: unset !important;
     text-decoration: none !important;
 
@@ -32,7 +37,7 @@
 
 /* Success alert */
 .alert.success {
-    background-color: #4EAF51 !important;
+    background-color: #4eaf5194 !important;
     color: #B8DFB9 !important;
 }
 

@@ -18,7 +18,7 @@ function Alert({ type, message }) {
     };
 
     return (
-        <div>
+        <div className='alert-container'>
             <div className={`alert ${type} ${isVisible ? 'show' : 'hide'}`}>
                 {/* <span className="fas fa-exclamation-circle"></span> */}
                 <span className="msg">{message}</span>
