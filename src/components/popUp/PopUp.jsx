@@ -3,7 +3,7 @@ import './popUp.css';
 import graph from '../../assets/payment.png';
 import PaystackHook from '../paystack/paystack';
 
-const PopUp = ({ email, autoClickButton }) => {
+const PopUp = ({ email, autoClickButton, course, price, popupType, postData }) => {
     const [isVisible, setIsVisible] = useState(true);
 
     // This effect will automatically close the popup after 10 seconds
@@ -18,7 +18,6 @@ const PopUp = ({ email, autoClickButton }) => {
             return () => clearTimeout(timeoutId);
         }
     }, [autoClickButton]);
-    console.log(email)
 
     return (
         <>
@@ -27,9 +26,26 @@ const PopUp = ({ email, autoClickButton }) => {
                     <div className="modal">
                         <img src={graph} alt="" />
                         <p>You are being redirected to <span>Paystack</span> to make payments</p>
-                        {/* dynamic email */}
-                        <PaystackHook id="paystackButton" email={email} amount={200} currency="NGN" />
-                        {/* <PaystackHook email="test@gmail.com" amount={200} currency="NGN" /> */}
+                        {popupType === "signup" && (
+                            <PaystackHook
+                                email={email}
+                                currency="NGN"
+                                amount={price}
+                                apiEndpoint="https://finclan-api.onrender.com/payment/membership"
+                                buttonText="Pay for Membership"
+                            />
+                        )}
+                        {popupType === "courselist" && (
+                            <PaystackHook
+                                email={email}
+                                currency="NGN"
+                                course={course}
+                                amount={price}
+                                apiEndpoint="https://finclan-api.onrender.com/payment/course_purchase"
+                                buttonText="Pay for Course"
+                                postData={postData} // Pass the postData to PaystackHook
+                            />
+                        )}
                     </div>
                 </div>
             )}

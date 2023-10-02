@@ -190,7 +190,7 @@ function LoginForm({ onLoginSuccess }) {
                 setLoginError(null);
 
                 // Trigger the callback to display the success alert in the parent component
-                onLoginSuccess();
+                // onLoginSuccess();
             } else {
                 // Handle login errors
                 const errorData = await response.json();
@@ -345,7 +345,7 @@ function LoginForm({ onLoginSuccess }) {
                 </div>
             </div>
 
-            {showSignUp && <PayOption email={email} />}
+            {showSignUp && <PayOption email={email} price={300}/>}
         </section>
     );
 }

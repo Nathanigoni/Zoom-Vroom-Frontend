@@ -10,7 +10,7 @@ const Account = () => {
     const [editedDetails2, setEditedDetails2] = useState('');
     const [editedIndex, setEditedIndex] = useState(-1);
     const [showDeletePopup, setShowDeletePopup] = useState(false);
-    const [fullName, setFullName] = useState(localStorage.getItem('fullName') || 'John James');
+    const [ fullName, setFullName] = useState(localStorage.getItem('fullName') || 'John James');
     const [oldPassword, setOldPassword] = useState(''); // New state for old password
     const [newPassword, setNewPassword] = useState(''); // New state for new password
 

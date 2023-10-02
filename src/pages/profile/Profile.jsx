@@ -30,7 +30,6 @@ const Profile = () => {
                 <Alert type="success" message="Login successful" />
             )}
 
-            <LoginForm onLoginSuccess={handleLoginSuccess} />
         </>
     );
 }
