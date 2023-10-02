@@ -62,7 +62,7 @@ const PayOption = ({ email, price }) => {
             </div>
 
             {showModal && (
-                <PopUp email={email} price={price} autoClickButton={autoClickButton} />
+                <PopUp email={email} price={price} popupType="signup" autoClickButton={autoClickButton} />
             )}
         </>
     );
