@@ -70,9 +70,11 @@ const Discount = () => {
                 <p>
                     Soon timer restarts, the price goes back to <br /> $500 so Hurry!
                 </p>
-                <Button link="https://google.com" text="Join our discord private group" icon={<FaDiscord />} style={{ backgroundColor: '#5865f2' }} />
+                <Button link="https://bit.ly/finclan-discord" text="Join our discord group" icon={<FaDiscord />} style={{ backgroundColor: '#5865f2' }} />
 
             </div>
+
+            
 
 
         </div>

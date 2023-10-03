@@ -19,8 +19,8 @@ const items = [
 
 function United() {
     return (
-        <section className="united-container px-4 py-16 lg:p-16 dark:text-gray-100">
-            <h2 className="text-center">United We Stand</h2>
+        <section className="united-container px-4 py-6 lg:p-16 dark:text-gray-100">
+            <h2 className="text-center mb-2">United We Stand</h2>
             <div className="mx-auto space-y-12 px-15">
                 {items.map((item) => (
                     <div
@@ -42,7 +42,7 @@ function United() {
                             </span>
                             <h3 className="course-title mt-3">{item.title}</h3>
                             <p className="course-detatils mb-6 mt-2">{item.description}</p>
-                            <Button to="/payment" text="Get Package" />
+                            <Button  to="mailto:finclancapital@gmail.com" text="Get Package" />
 
                         </div>
                     </div>

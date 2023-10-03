@@ -16,7 +16,7 @@ const faqData = [
     {
         question: "What are the benefits from joining?",
         answer:
-            "More than what we say here are what you get on being part of the clan."
+            "More than what we say here are what you get on being part of their clan."
     }
 ];
 
@@ -24,14 +24,14 @@ function Faq() {
     return (
         <section className="">
             <div className="container flex flex-col justify-center p-4 mx-auto md:p-8">
-                <h2 className="mb-12 text-4xl font-bold leading-none text-center sm:text-5xl">
+                <h2 className="mt-6 mb-2 text-4xl font-bold leading-none text-center sm:text-5xl">
                     FAQs
                 </h2>
                 <div className="faq-container flex flex-col justify-center divide-y sm:px-8 lg:px-12 xl:px-32 divide-gray-200">
                     {faqData.map((item, index) => (
                         <details open="" key={index} className="text-center">
                             <summary className="outline-none cursor-pointer">
-                                
+
                                 <h3 className="big">
                                     {item.question}
                                 </h3>

@@ -14,7 +14,7 @@ const Mentor = () => {
                 </div>
                 <div className='mentor-info text-center py-6 px-6'>
                     <h2>Personalized sessions for your financial <br /> growth in Forex</h2>
-                    <p>Leverage on the privileges from working hands-on with experts at Finclan</p>
+                    <p>Leverage on the privileges from working hands-on with experts at Finclan.</p>
                     <Button link="/signup" text={"Begin Now"} />
 
                 </div>
