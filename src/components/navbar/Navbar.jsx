@@ -10,7 +10,7 @@ import { useHistory } from 'react-router-dom';
 const Navbar = () => {
 	const Links = [
 		{ name: 'Home', link: '/' },
-		{ name: 'Course', link: '/Course' },
+		{ name: 'Courses', link: '/Course' },
 		{ name: 'Mentorship', link: '/Mentorship' },
 		{ name: 'Finclan Affilate', link: '/FinclanAffiliate' },
 	];

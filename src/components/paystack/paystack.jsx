@@ -3,13 +3,13 @@ import { usePaystackPayment } from "react-paystack";
 
 const PaystackHook = (props) => {
   const publicKey = process.env.REACT_APP_PAYSTACK_PUBLIC_KEY;
-  console.log(publicKey);
+  // console.log(publicKey);
 
   // Define the onSuccess function
   const onSuccess = (reference) => {
     // Implementation for whatever you want to do with reference and after success call.
-    console.log(reference);
-    console.log(reference.reference);
+    // console.log(reference);
+    // console.log(reference.reference);
     localStorage.setItem('courseReference', reference.reference);
 
     // Prepare the data to post to the API
@@ -39,8 +39,8 @@ const PaystackHook = (props) => {
     })
       .then(async (response) => {
         if (response.ok) {
-          const reponseData = await response.json()
-          console.log('API Response', reponseData);
+          // const reponseData = await response.json()
+          // console.log('API Response', reponseData);
           console.log('Data posted successfully to the API', postData);
         } else {
           console.error('Failed to post data to the API');

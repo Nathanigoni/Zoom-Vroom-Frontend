@@ -36,7 +36,7 @@ function Footer() {
                     </div>
                     <div className="footer-text flex gap-72 md:text-left items-end">
                         <div>
-                            <p>Get product updates, launch info, and special deals by signing up for my newsletter.</p>
+                            <p>Get product updates, launch info, and special deals by signing up for our newsletter.</p>
                             <form action="" className="footer-input flex items-center space-x-4 mt-3">
                                 <input
                                     className="border-0 rounded py-2 px-4 focus:outline-none"

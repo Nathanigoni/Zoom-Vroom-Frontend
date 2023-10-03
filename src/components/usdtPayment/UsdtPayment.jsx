@@ -18,14 +18,14 @@ const UsdtPayment = () => {
             window.location.href = '/profile';
         }, 3000);} },
     ];
-    
+
     const handleCopy = () => {
         navigator.clipboard.writeText('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh');
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
 
-    
+
     const address = window.innerWidth < 768 ? 'bc1qxy2kgdygjrsqtzq...' : 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh';
 
     return (
@@ -56,8 +56,8 @@ const UsdtPayment = () => {
                             <div className='popup'>
                                 <p>Are you sure you want to cancel your transaction? you will not have access to all our member features if you cancel.</p>
                                 <div className='popup-buttons'>
-                                    <button onClick={() => { history.push('/Login'); }}>Ok</button>
-                                    <button onClick={() => setShowCancelPopup(false)}>Go back</button>                                
+                                    <button onClick={() => { history.push('/signup'); }}>Ok</button>
+                                    <button onClick={() => setShowCancelPopup(false)}>Go back</button>
                                 </div>
                             </div>
                             <div className='page-overlay'></div>

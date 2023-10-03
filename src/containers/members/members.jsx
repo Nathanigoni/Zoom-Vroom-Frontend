@@ -40,7 +40,7 @@ const Members = () => {
                         ))}
                     </ul>
 
-                    <Button link="/login" text={"Join Our Clan"} style={{ margin: '20px 0 10px 0' }} />
+                    <Button link="/signup" text={"Join Our Clan"} style={{ margin: '20px 0 10px 0' }} />
                 </div>
 
             </div>

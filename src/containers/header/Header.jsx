@@ -18,7 +18,7 @@ const Header = () => {
                 <div className='banner-text'>
                     <h1>Simplifying finance. <br /> Grow with the clan.</h1>
                     <p>Join our ever-growing finance community. Get simplified forex trading, build your finance with the clan and more.</p>
-                    <Button link="/login" text="Join our discord private group" icon={<FaDiscord />} style={{ backgroundColor: '#5865f2' }} />
+                    <Button link="https://bit.ly/finclan-discord" text="Join our discord group" icon={<FaDiscord />} style={{ backgroundColor: '#5865f2' }} />
                 </div>
                 <img className='banner-image' src={bannerImage} alt="" onLoad={handleImageLoad} />
             </header>

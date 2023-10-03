@@ -1,14 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-// import PropTypes from 'prop-types';
-
 
 const Button = ({ link, text, icon, style, className, myClass, clickAction }) => {
-    const handleLinkClick = () => {
-        window.scrollTo({
-            top: 0,
-            left: 0,
-        });
+    const handleLinkClick = (e) => {
+        if (link.startsWith('http')) {
+            // If the link is an external URL (starts with http), open it in a new tab
+            window.open(link, '_blank');
+            e.preventDefault(); // Prevent the default link behavior
+        } else {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+            });
+        }
     };
 
     return (
@@ -19,7 +23,5 @@ const Button = ({ link, text, icon, style, className, myClass, clickAction }) =>
         </Link>
     );
 }
-// npx update-browserslist-db@latest
+
 export default Button;
-
-

@@ -7,7 +7,7 @@ import PageBanner from '../../components/pageBanner/PageBanner'
 const Course = () => {
     return (
         <>
-            <PageBanner heading={"Course"}/>
+            <PageBanner heading={"Courses"}/>
             <CourseList />
 
         </>
