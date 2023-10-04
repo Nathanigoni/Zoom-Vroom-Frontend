@@ -21,7 +21,7 @@ const NewsLetter = () => {
                     <Button type="submit" text="Sign Up" />
 
                 </div>
-                <p className='text-center mt-2'>You're signing up to receive emails from Finclan</p>
+                <p className='text-center mt-2'>You're signing up to receive emails from Finclan.</p>
             </div>
 
             {/* <img src={newsletter} alt="" /> */}
