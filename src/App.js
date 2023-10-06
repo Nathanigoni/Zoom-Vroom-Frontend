@@ -16,6 +16,7 @@ import './tailwind.css';
 import PaystackHook from './components/paystack/paystack';
 import LoginForm from './components/form/LoginForm';
 import { AuthProvider } from '../src/hooks/useAuth/AuthContext'; // Import the AuthProvider
+import { LocalStorageProvider } from '../src/hooks/storageProvider/storageProvider';
 
 
 function App() {
@@ -27,20 +28,22 @@ function App() {
     <Router>
       {/* Wrap your application with AuthProvider */}
       <AuthProvider>
-        <Navbar />
-        <Switch>
-          <Route exact path="/" component={Index} />
-          <Route path="/Course" component={Course} />
-          <Route path="/Mentorship" component={Mentorship} />
-          <Route path="/FinclanAffiliate" component={FinclanAffiliate} />
-          <Route path="/signup" component={Login} />
-          <Route path="/Payment" component={Payment} />
-          <Route path="/UsdtPay" component={UsdtPay} />
-          <Route path="/Profile" component={Profile} />
-          <Route path="/Dashboard" component={Dashboard} />
-          {/* <Route path="/PaystackHook" component={PaystackHook}/> */}
-        </Switch>
-        <Footer />
+        <LocalStorageProvider>
+          <Navbar />
+          <Switch>
+            <Route exact path="/" component={Index} />
+            <Route path="/Course" component={Course} />
+            <Route path="/Mentorship" component={Mentorship} />
+            <Route path="/FinclanAffiliate" component={FinclanAffiliate} />
+            <Route path="/signup" component={Login} />
+            <Route path="/Payment" component={Payment} />
+            <Route path="/UsdtPay" component={UsdtPay} />
+            <Route path="/Profile" component={Profile} />
+            <Route path="/Dashboard" component={Dashboard} />
+            {/* <Route path="/PaystackHook" component={PaystackHook}/> */}
+          </Switch>
+          <Footer />
+        </LocalStorageProvider>
       </AuthProvider>
     </Router>
   );

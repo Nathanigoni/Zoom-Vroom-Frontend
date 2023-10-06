@@ -4,7 +4,7 @@ import crypt from '../../assets/cryp.png';
 import './payOption.css';
 import PopUp from '../popUp/PopUp';
 
-const PayOption = ({ email, price }) => {
+const PayOption = ({ email, price, updatePaymentStatus }) => {
     const [isActive, setIsActive] = useState(false);
     const [selectedOption, setSelectedOption] = useState('Select your payment method');
     const [showModal, setShowModal] = useState(false);
@@ -62,7 +62,7 @@ const PayOption = ({ email, price }) => {
             </div>
 
             {showModal && (
-                <PopUp email={email} price={price} popupType="signup" autoClickButton={autoClickButton} />
+                <PopUp updatePaymentStatus={updatePaymentStatus} email={email} price={price} popupType="signup" autoClickButton={autoClickButton} />
             )}
         </>
     );

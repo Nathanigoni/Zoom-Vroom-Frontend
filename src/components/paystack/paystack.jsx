@@ -10,23 +10,29 @@ const PaystackHook = (props) => {
     // Implementation for whatever you want to do with reference and after success call.
     // console.log(reference);
     // console.log(reference.reference);
+    // Call the callback to update payment status in LoginForm
+    props.updatePaymentStatus(reference.reference);
     localStorage.setItem('courseReference', reference.reference);
-
+    const apiUserToken = localStorage.getItem('userToken')
     // Prepare the data to post to the API
     const postData = {
       reference: reference.reference,
-      token: props.token, // Pass the token prop
+      // token: , // Pass the token prop
     };
 
     if (props.apiEndpoint === "https://finclan-api.onrender.com/payment/membership") {
       // For the membership API, include only the token and reference
+      postData.token = apiUserToken
       delete postData.course;
       delete postData.email;
     } else if (props.apiEndpoint === "https://finclan-api.onrender.com/payment/course_purchase") {
       // For the course purchase API, include course and email
       postData.course = props.course; // Pass the course prop
       postData.email = props.email; // Pass the email prop
+      delete postData.token;
     }
+  console.log('post data1',postData);
+
 
     // Make a POST request to the API using the provided endpoint
     fetch(props.apiEndpoint, {
@@ -51,7 +57,9 @@ const PaystackHook = (props) => {
       });
 
     localStorage.setItem('Payment Successful', reference.reference);
+    console.log('post data2',postData);
   };
+
 
   // You can call this function anything
   const onClose = () => {

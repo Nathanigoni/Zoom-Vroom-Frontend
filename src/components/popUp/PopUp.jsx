@@ -3,7 +3,7 @@ import './popUp.css';
 import graph from '../../assets/payment.png';
 import PaystackHook from '../paystack/paystack';
 
-const PopUp = ({ email, autoClickButton, course, price, popupType, postData }) => {
+const PopUp = ({ updatePaymentStatus, email, autoClickButton, course, price, popupType, postData }) => {
     const [isVisible, setIsVisible] = useState(true);
 
     // This effect will automatically close the popup after 10 seconds
@@ -28,6 +28,7 @@ const PopUp = ({ email, autoClickButton, course, price, popupType, postData }) =
                         <p>You are being redirected to <span>Paystack</span> to make payments</p>
                         {popupType === "signup" && (
                             <PaystackHook
+                                updatePaymentStatus={updatePaymentStatus}
                                 email={email}
                                 currency="NGN"
                                 amount={price}
@@ -43,7 +44,7 @@ const PopUp = ({ email, autoClickButton, course, price, popupType, postData }) =
                                 amount={price}
                                 apiEndpoint="https://finclan-api.onrender.com/payment/course_purchase"
                                 buttonText="Pay for Course"
-                                postData={postData} // Pass the postData to PaystackHook
+                                // postData={postData} // Pass the postData to PaystackHook
                             />
                         )}
                     </div>
