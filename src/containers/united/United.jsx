@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import './united.css'
 import { AiFillYoutube } from "react-icons/ai";
 import ytImg from "../../assets/img2.jpeg";
+import video from "../../assets/finVid.mp4";
 
 
 const items = [
@@ -28,21 +29,29 @@ function United() {
                         className="united-card flex-row overflow-hidden rounded-2xl"
                     >
                         <div className="p-2 united-img-container">
-                            <Link to='https://www.youtube.com/watch?v=z7538iNe2Pw'>
+                            {/* <Link to='https://www.youtube.com/watch?v=z7538iNe2Pw'>
                                 <div className="united-img" style={{ background: `url(${item.imgSrc})`, backgroundSize: "cover", backgroundPosition: "center" }}>
                                     <h2>
                                         <AiFillYoutube />
                                     </h2>
                                 </div>
-                            </Link>
+                            </Link> */}
+                            <video className="united-img" autoPlay loop muted playsInline>
+                                <source src={video} type="video/mp4" />
+                                Your browser does not support the video tag.
+                            </video>
                         </div>
+
                         <div className="united-text flex flex-col justify-center flex-1 p-8">
                             <span className="text-xs uppercase">
                                 {item.id}
                             </span>
                             <h3 className="course-title mt-3">{item.title}</h3>
                             <p className="course-detatils mb-6 mt-2">{item.description}</p>
-                            <Button  to="mailto:finclancapital@gmail.com" text="Get Package" />
+                            <a href="mailto:finclancapital@gmail.com" target="_blank" rel="noreferrer noopener">
+                                <button>Get Package</button>
+                            </a>
+                            {/* <Button to="mailto:finclancapital@gmail.com" text="Get Package" /> */}
 
                         </div>
                     </div>

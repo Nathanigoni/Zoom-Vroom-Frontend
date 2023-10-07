@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link } from 'react-router-dom';
 import logo2 from '../../assets/logo2.png';
@@ -36,24 +37,23 @@ function Footer() {
                     <div className="footer-text flex gap-72 md:text-left items-end">
                         <div>
                             <p>Get product updates, launch info, and special deals by signing up for our newsletter.</p>
-                            <form action="https://finclancapital.us14.list-manage.com/subscribe/post?u=230c9156bebe1d2c8046ee705&amp;id=8de6f78bd8&amp;f_id=00d5a7e0f0" className="footer-input flex items-center space-x-4 mt-3" method="post"
-                                target="_blank">
+                            <form action="https://finclancapital.us14.list-manage.com/subscribe/post?u=230c9156bebe1d2c8046ee705&amp;id=8de6f78bd8&amp;f_id=00d5a7e0f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" className="footer-input flex items-center space-x-4 mt-3" target="_blank">
+
                                 <input
                                     className="border-0 rounded py-2 px-4 focus:outline-none"
-                                    placeholder="Enter your email"
                                     type="email"
                                     name="EMAIL"
-                                    // class="required email"
-                                    id="mce-EMAIL" required=""
-                                    value=""
+                                    placeholder="Enter your email"
+                                    required=""
                                 />
                                 <input
                                     className="bg-indigo-500 text-white rounded py-2 px-4 focus:outline-none"
                                     type="submit"
-                                    value="Subscribe" name="subscribe" id="mc-embedded-subscribe"
-                                >
+                                    name="subscribe"
+                                    value="SignUp"
+                                />
 
-                                </input>
+
                             </form>
                         </div>
                         <div>
@@ -95,6 +95,27 @@ function Footer() {
                     </div>
                 </div>
             </div>
+
+            <script type="text/javascript" src="//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
+            <script type="text/javascript">
+                {` (function($) {
+            window.fnames = new Array();
+            window.ftypes = new Array();
+            fnames[0]='EMAIL';
+            ftypes[0]='email';
+            fnames[1]='FNAME';
+            ftypes[1]='text';
+            fnames[2]='LNAME';
+            ftypes[2]='text';
+            fnames[3]='ADDRESS';
+            ftypes[3]='address';
+            fnames[4]='PHONE';
+            ftypes[4]='phone';
+            fnames[5]='BIRTHDAY';
+            ftypes[5]='birthday';
+          }(jQuery));
+          var $mcj = jQuery.noConflict(true);`}
+            </script>
 
         </footer>
 
