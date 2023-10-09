@@ -36,7 +36,7 @@ function United() {
                                     </h2>
                                 </div>
                             </Link> */}
-                            <video className="united-img" autoPlay loop muted playsInline>
+                            <video className="united-img" controls muted>
                                 <source src={video} type="video/mp4" />
                                 Your browser does not support the video tag.
                             </video>
