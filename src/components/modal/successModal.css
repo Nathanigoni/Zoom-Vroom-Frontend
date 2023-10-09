@@ -1,0 +1,15 @@
+.modal{
+    gap: unset !important;
+}
+
+.approved-modal span{
+    font-size: 2rem !important;
+    width: 100%;
+    text-align: right !important;
+    margin-top: -1rem !important;
+    cursor: pointer;
+}
+
+.approved-modal h3{
+    color: var(--brand-color);
+}

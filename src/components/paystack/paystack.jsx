@@ -11,7 +11,11 @@ const PaystackHook = (props) => {
     // console.log(reference);
     // console.log(reference.reference);
     // Call the callback to update payment status in LoginForm
-    props.updatePaymentStatus(reference.reference);
+    if (!props.disablePaymentStatusUpdate) {
+      props.updatePaymentStatus(reference.reference);
+    }
+    // // props.updatePaymentStatus(reference.reference);
+    console.log('run next code')
     localStorage.setItem('courseReference', reference.reference);
     const apiUserToken = localStorage.getItem('userToken')
     // Prepare the data to post to the API
@@ -31,7 +35,7 @@ const PaystackHook = (props) => {
       postData.email = props.email; // Pass the email prop
       delete postData.token;
     }
-  console.log('post data1',postData);
+    console.log('post data1', postData);
 
 
     // Make a POST request to the API using the provided endpoint
@@ -57,7 +61,7 @@ const PaystackHook = (props) => {
       });
 
     localStorage.setItem('Payment Successful', reference.reference);
-    console.log('post data2',postData);
+    console.log('post data2', postData);
   };
 
 

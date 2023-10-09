@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import './courseList.css';
 import PopUp from './../../components/popUp/PopUp';
+import SuccessModal from './../../components/modal/SuccesModal';
 
 function CourseList() {
     const [showEmailPopup, setShowEmailPopup] = useState(false);
@@ -69,6 +70,7 @@ function CourseList() {
 
                         // Set the payment data in state
                         setPostData(paymentData);
+                        setShowModal(true)
                     }
                 }
             }, 3000);
@@ -111,6 +113,11 @@ function CourseList() {
                     </div>
                 </div>
             )}
+
+            {showModal && (
+                <SuccessModal email={email} onClose={() => setShowModal(false)} />
+            )}
+
             {showModal && selectedItem && (
                 <PopUp email={email} price={selectedItem.price} popupType="courselist" autoClickButton={autoClickButton} course={selectedItem.course}  />
             )}

@@ -5,6 +5,8 @@ import PaystackHook from './../paystack/paystack';
 import { useHistory, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
 import Alert from './../alert/Alert';
+import Loader from './../loader/Loader';
+
 
 function LoginForm({ onLoginSuccess }) {
     const [showSignUp, setShowSignUp] = useState(false);
@@ -27,8 +29,8 @@ function LoginForm({ onLoginSuccess }) {
     const [showPayOtion, setShowPayOtion] = useState(false)
     const [showForm, setShowForm] = useState(true)
 
-    // Add a state variable to track payment status
     const [paymentStatus, setPaymentStatus] = useState(localStorage.getItem('Payment Successful'));
+    const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
         setShowSignUp(true);
@@ -77,6 +79,12 @@ function LoginForm({ onLoginSuccess }) {
 
     const passwordFieldStyle = {
         border: isPasswordTooShort ? "1px solid red" : " ",
+    };
+
+    const actionButtonStyle = {
+        marginTop: "1.5rem",
+        backgroundColor:  "var(--bg-grey)",
+        cursor: "not-allowed"
     };
 
     // Extract referral email from URL when the component mounts
@@ -158,7 +166,11 @@ function LoginForm({ onLoginSuccess }) {
 
     // Function to handle signup
     async function handleSignup() {
+
+
+
         try {
+            setIsLoading(true);
             const signupData = {
                 fullName,
                 email,
@@ -219,6 +231,7 @@ function LoginForm({ onLoginSuccess }) {
             setAlertMessage("An error occurred while signing up.");
             setShowAlert(true);
         } finally {
+            setIsLoading(false);
             // Reset showAlert to false when signup process is complete
             setTimeout(() => {
                 setShowAlert(false);
@@ -230,6 +243,7 @@ function LoginForm({ onLoginSuccess }) {
     // Function to handle login
     async function handleLogin() {
         try {
+            setIsLoading(true);
             const loginData = {
                 email,
                 password,
@@ -316,6 +330,7 @@ function LoginForm({ onLoginSuccess }) {
             setAlertMessage("An error occurred while logging in.");
             setShowAlert(true);
         } finally {
+            setIsLoading(false);
             // Reset showAlert to false when login process is complete
             setTimeout(() => {
                 setShowAlert(false);
@@ -385,15 +400,25 @@ function LoginForm({ onLoginSuccess }) {
                                 )}
                             </div>
 
+
                             <div className="form-link field">
-                                <button
-                                    type="button"
-                                    style={buttonStyle}
-                                    disabled={isButtonDisabled}
-                                    onClick={showSignUp ? handleSignup : handleLogin}
-                                >
-                                    {showSignUp ? "Proceed" : "Login"}
-                                </button>
+                                {isLoading ? (
+                                    <button
+                                        type="button"
+                                        style={actionButtonStyle}
+                                    >
+                                        <Loader />
+                                    </button>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        style={buttonStyle}
+                                        disabled={isButtonDisabled}
+                                        onClick={showSignUp ? handleSignup : handleLogin}
+                                    >
+                                        {showSignUp ? "Proceed" : "Login"}
+                                    </button>
+                                )}
                             </div>
                         </form>
 
