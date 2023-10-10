@@ -26,7 +26,7 @@
 }
 .modal img{
     width: 150px;
-} 
+}
 
 .modal p{
     color: var(--text-grey);
@@ -35,7 +35,7 @@
 .modal p span{
     font-weight: 600;
     color: var(--text-dark);
-} 
+}
 
 @media (max-width: 400px) {
     .modal {
@@ -46,5 +46,5 @@
     }
     .modal img{
         width: 120px;
-    } 
+    }
 }

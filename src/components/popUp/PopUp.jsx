@@ -44,7 +44,8 @@ const PopUp = ({ updatePaymentStatus, email, autoClickButton, course, price, pop
                                 amount={price}
                                 apiEndpoint="https://finclan-api.onrender.com/payment/course_purchase"
                                 buttonText="Pay for Course"
-                                disablePaymentStatusUpdate={true}
+                                updatePaymentStatus={updatePaymentStatus}
+                                // disablePaymentStatusUpdate={true}
                                 postData={postData} // Pass the postData to PaystackHook
                             />
                         )}

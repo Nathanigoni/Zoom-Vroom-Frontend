@@ -1,4 +1,4 @@
-.affiliate-conatiner{
+.affiliate-conatiner {
     width: 100%;
     display: flex;
     justify-content: center;
@@ -8,7 +8,7 @@
     background: var(--bg-default)
 }
 
-.affiliate-box{
+.affiliate-box {
     width: 100%;
     max-width: 80%;
     background: var(--bg-white);
@@ -21,60 +21,72 @@
     box-shadow: 0px 0px 30px rgba(165, 165, 165, 0.25);
 }
 
-.affiliate-box img{
+.affiliate-box img {
     justify-self: center;
     width: 45%
 }
 
-.affiliate-box p{
+.affiliate-box p {
     color: var(--text-grey);
 }
 
-.affiliate-box a{
+.affiliate-box a {
     display: grid;
 }
 
-.affiliate-box button{
+.affiliate-box button {
     justify-self: center;
 }
 
-@media (max-width: 920px){
-    .affiliate-conatiner{
+@media (max-width: 920px) {
+    .affiliate-conatiner {
         padding: 4rem 0;
         margin-top: 3rem;
     }
 
-    .affiliate-box img{
+    .affiliate-box img {
         width: 50%
     }
 
-    .affiliate-box p br{
+    .affiliate-box p br {
+        display: none;
+    }
+
+    /* .affiliate-box p br{
+        content: "";
+    } */
+
+    /* .affiliate-box p br::after {
         content: "";
     }
 
+    .affiliate-box p br::before {
+        content: "";
+    } */
 }
 
-@media (max-width: 620px){
-    .affiliate-box{
+@media (max-width: 620px) {
+    .affiliate-box {
         width: 100%;
         max-width: 90%;
     }
 
-    .affiliate-box img{
+    .affiliate-box img {
         width: 75%
     }
 
 }
 
-@media (max-width: 436px){
-    .affiliate-box{
+@media (max-width: 436px) {
+    .affiliate-box {
         padding: 2rem 1.5rem;
     }
-    .affiliate-box img{
+
+    .affiliate-box img {
         margin-bottom: 1.3rem;
     }
 
-    .affiliate-box h3{
+    .affiliate-box h3 {
         font-size: 1.2rem;
     }
 }

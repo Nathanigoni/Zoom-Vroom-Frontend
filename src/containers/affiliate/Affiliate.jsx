@@ -12,17 +12,17 @@ const Affiliate = () =>{
     // const location = useLocation(); // Get the current location
     const history = useHistory();
 
-    useEffect(() => {
-        // Check if the user is authenticated based on the user context
-        if (!user) {
-            // Check if the authentication token is present in localStorage
-            const authToken = localStorage.getItem('authToken');
-            if (!authToken) {
-                // If neither user context nor authToken is present, redirect to the login page
-                history.push('/signup');
-            }
-        }
-    }, [user, history]);
+    // useEffect(() => {
+    //     // Check if the user is authenticated based on the user context
+    //     if (!user) {
+    //         // Check if the authentication token is present in localStorage
+    //         const authToken = localStorage.getItem('authToken');
+    //         if (!authToken) {
+    //             // If neither user context nor authToken is present, redirect to the login page
+    //             history.push('/signup');
+    //         }
+    //     }
+    // }, [user, history]);
 
     return(
         <div className="affiliate-conatiner">

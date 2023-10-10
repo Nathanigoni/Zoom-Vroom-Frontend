@@ -13,3 +13,8 @@
 .approved-modal h3{
     color: var(--brand-color);
 }
+
+.approved-modal .modal-error{
+    color: rgba(255, 61, 61, 0.712);
+
+}

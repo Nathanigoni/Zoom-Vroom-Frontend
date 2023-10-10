@@ -2,15 +2,20 @@ import React, { useState } from "react";
 import './courseList.css';
 import PopUp from './../../components/popUp/PopUp';
 import SuccessModal from './../../components/modal/SuccesModal';
+import FailedModal from "../../components/modal/FailedModal";
 
 function CourseList() {
     const [showEmailPopup, setShowEmailPopup] = useState(false);
     const [email, setEmail] = useState(""); // State for email input
     const [showModal, setShowModal] = useState(false);
+    const [showFailedModal, setFailedShowModal] = useState(false);
+    const [showSuccessModal, setShowSuccessModal] = useState(false);
     const [autoClickButton, setAutoClickButton] = useState(false); // State to trigger auto-click
     const [price, setPrice] = useState(""); // State for course price input
     const [selectedItem, setSelectedItem] = useState(null); // State to store the selected item
     const [postData, setPostData] = useState(null); // State to store the payment data
+
+    const [paymentStatus, setPaymentStatus] = useState(localStorage.getItem('Payment Successful'));
 
     const items = [
         {
@@ -45,6 +50,28 @@ function CourseList() {
         setShowEmailPopup(false);
     };
 
+    // Define a function to update payment status and set it in localStorage
+    function updatePaymentStatus(status) {
+        setPaymentStatus(status);
+        // console.log('status', status);
+        localStorage.setItem('courseReference', status);
+
+        // Call a function to handle the change immediately
+        handleStorageChange({ key: 'courseReference', newValue: status });
+    }
+
+    // Function to handle changes in localStorage
+    function handleStorageChange(event) {
+        // console.log('handleStorageChange()1');
+
+        if (event.key === 'courseReference' && event.newValue >= 10) {
+            // console.log('handleStorageChange()2');
+            setShowSuccessModal(true)
+
+        }
+
+    }
+
     const handlePurchase = () => {
         console.log(email);
         console.log(price);
@@ -70,7 +97,7 @@ function CourseList() {
 
                         // Set the payment data in state
                         setPostData(paymentData);
-                        setShowModal(true)
+
                     }
                 }
             }, 3000);
@@ -114,12 +141,16 @@ function CourseList() {
                 </div>
             )}
 
-            {showModal && (
-                <SuccessModal email={email} onClose={() => setShowModal(false)} />
+            {showSuccessModal && (
+                <SuccessModal email={email} onClose={() => setShowSuccessModal(false)} />
+            )}
+
+            {showFailedModal && (
+                <FailedModal onClose={() => setFailedShowModal(false)} />
             )}
 
             {showModal && selectedItem && (
-                <PopUp email={email} price={selectedItem.price} popupType="courselist" autoClickButton={autoClickButton} course={selectedItem.course}  />
+                <PopUp email={email} price={selectedItem.price} popupType="courselist" autoClickButton={autoClickButton} course={selectedItem.course} updatePaymentStatus={updatePaymentStatus} />
             )}
         </section>
     );

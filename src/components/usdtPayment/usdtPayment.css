@@ -86,7 +86,7 @@
     text-align: center;
     padding: 1rem;
     transform: translateY(-50%);
-    
+
     transition: transform 3s ease-in-out;
 }
 
@@ -162,9 +162,9 @@
     }
 
     .usdt-link {
-        gap: 1rem;    
+        gap: 1rem;
     }
-    
+
 }
 
 @media (max-width: 498px) {
