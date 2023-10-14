@@ -341,7 +341,7 @@ function LoginForm({ onLoginSuccess }) {
     return (
         <section className="container__ forms">
             {showForm && (
-                <div className={`form ${showSignUp ? "signup mt-20" : "login mt-0"}`}>
+                <div className={`form ${showSignUp ? "signup" : "login"}`}>
                     <div className="form-content">
                         <h2>{showSignUp ? "Signup to Finclan." : "Login to Finclan."}</h2>
                         <form action="/profile">

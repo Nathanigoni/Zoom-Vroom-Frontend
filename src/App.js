@@ -17,6 +17,7 @@ import PaystackHook from './components/paystack/paystack';
 import LoginForm from './components/form/LoginForm';
 import { AuthProvider } from '../src/hooks/useAuth/AuthContext'; // Import the AuthProvider
 import { LocalStorageProvider } from '../src/hooks/storageProvider/storageProvider';
+import Subscribe from './pages/subscribe/Subscribe';
 
 
 function App() {
@@ -40,6 +41,7 @@ function App() {
             <Route path="/UsdtPay" component={UsdtPay} />
             <Route path="/Profile" component={Profile} />
             <Route path="/Dashboard" component={Dashboard} />
+            <Route path="/Email-Confirm" component={Subscribe}/>
             {/* <Route path="/PaystackHook" component={PaystackHook}/> */}
           </Switch>
           <Footer />

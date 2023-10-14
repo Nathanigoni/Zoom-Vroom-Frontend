@@ -40,6 +40,10 @@ function United() {
                                 <source src={video} type="video/mp4" />
                                 Your browser does not support the video tag.
                             </video>
+
+                            {/* <video controls>
+                                <source src="./assets/images/-e6c9-493a-a5d2-548bbfe08ed3.mp4" type="video/mp4">
+                            </video> */}
                         </div>
 
                         <div className="united-text flex flex-col justify-center flex-1 p-8">
