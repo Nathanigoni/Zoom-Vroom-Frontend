@@ -39,7 +39,7 @@ const Profile = () => {
     if (isRedirecting) {
         history.push('/signup');
         // Return null to prevent rendering the rest of the component
-        return null;
+        // return null;
     }
 
 
