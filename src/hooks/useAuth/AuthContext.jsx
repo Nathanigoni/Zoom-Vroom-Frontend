@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 
 // Create a context
@@ -38,6 +38,15 @@ export function AuthProvider({ children }) {
         history.push('/signup'); // Use the history object from useHistory
         setIsLoggedIn(false);
     };
+
+     // Check for an authentication token in local storage when the component mounts
+     useEffect(() => {
+        const authToken = localStorage.getItem('authToken');
+        if (authToken) {
+            // Token found, consider the user authenticated
+            setIsLoggedIn(true);
+        }
+    }, []);
 
     return (
         <AuthContext.Provider value={{ isLoggedIn, login, logout }}>

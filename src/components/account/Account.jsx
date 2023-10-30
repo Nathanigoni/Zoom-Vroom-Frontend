@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './account.css';
 import { useLocation, useHistory } from 'react-router-dom';
-import { useAuth } from '../../hooks/useAuth/AuthContext';
 import Alert from './../alert/Alert';
 
 const Account = () => {
@@ -14,20 +13,11 @@ const Account = () => {
     const [oldPassword, setOldPassword] = useState(''); // New state for old password
     const [newPassword, setNewPassword] = useState(''); // New state for new password
 
-    const { user, logout } = useAuth();
     const history = useHistory();
 
     const email = localStorage.getItem('email') || 'John@gmail.com';
     const password = '***********';
 
-    useEffect(() => {
-        if (!user) {
-            const authToken = localStorage.getItem('authToken');
-            if (!authToken) {
-                history.push('/signup');
-            }
-        }
-    }, [user, history]);
 
     const handleEditClickFullName = () => {
         setEditedIndex(0);
@@ -157,6 +147,7 @@ const Account = () => {
             console.error('Error updating Full Name:', error);
         }
     };
+
 
     return (
         <>

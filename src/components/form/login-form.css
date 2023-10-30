@@ -13,6 +13,7 @@
 
 .container__ .form {
     /* position: absolute; */
+
     margin: 6rem 0;
     max-width: 600px;
     width: 100%;
@@ -42,7 +43,9 @@
 }
 
 .container__ form {
-    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
     /* display: flex;
     flex-direction: column;
     gap: 3rem; */
@@ -54,6 +57,21 @@
 
 .container__ .input-container {
     margin-top: 1.3rem;
+}
+
+.container__ .input-row {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.container__ .input-row .input-container-col {
+    width: 100%;
+}
+
+.input-container .options{
+    z-index: 999;
 }
 
 .container__ .form .field {
@@ -102,7 +120,8 @@
     padding: 5px;
 }
 
-.container__ .field button {
+.container__ .form-link button {
+    /* padding: 0.9rem 1.2rem !important; */
     color: #fff;
     background-color: var(--button-brand);
     transition: all 0.3s ease;
