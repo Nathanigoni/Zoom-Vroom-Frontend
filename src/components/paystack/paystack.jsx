@@ -24,12 +24,12 @@ const PaystackHook = (props) => {
       // token: , // Pass the token prop
     };
 
-    if (props.apiEndpoint === "https://finclan-api.onrender.com/payment/membership") {
+    if (props.apiEndpoint === "https://finclan-api-wunt.onrender.com/payment/membership") {
       // For the membership API, include only the token and reference
       postData.token = apiUserToken
       delete postData.course;
       delete postData.email;
-    } else if (props.apiEndpoint === "https://finclan-api.onrender.com/payment/course_purchase") {
+    } else if (props.apiEndpoint === "https://finclan-api-wunt.onrender.com/payment/course_purchase") {
       // For the course purchase API, include course and email
       postData.course = props.course; // Pass the course prop
       postData.email = props.email; // Pass the email prop

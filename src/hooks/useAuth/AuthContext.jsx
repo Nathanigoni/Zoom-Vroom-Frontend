@@ -12,6 +12,7 @@ export function useAuth() {
 // Create a provider component
 export function AuthProvider({ children }) {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [userRole, setUserRole] = useState(null);
     const history = useHistory();
 
     const login = () => {
@@ -30,7 +31,6 @@ export function AuthProvider({ children }) {
         localStorage.removeItem('password');
         localStorage.clear();
 
-
         // Perform any additional logout tasks (e.g., resetting user state)
         // ...
 
@@ -39,8 +39,13 @@ export function AuthProvider({ children }) {
         setIsLoggedIn(false);
     };
 
-     // Check for an authentication token in local storage when the component mounts
-     useEffect(() => {
+    // Check for an authentication token in local storage when the component mounts
+    useEffect(() => {
+        // Check the user's role based on your data (e.g., 'member', 'affiliate')
+        const userRole = localStorage.getItem('userRole');
+        setUserRole(userRole);
+        console.log('Auth', userRole);
+
         const authToken = localStorage.getItem('authToken');
         if (authToken) {
             // Token found, consider the user authenticated
@@ -48,10 +53,24 @@ export function AuthProvider({ children }) {
         }
     }, []);
 
+    // Listen for changes in userRole in localStorage
+    useEffect(() => {
+        const handleUserRoleChange = (e) => {
+            if (e.key === 'userRole') {
+                setUserRole(e.newValue);
+            }
+        };
+
+        window.addEventListener('storage', handleUserRoleChange);
+
+        return () => {
+            window.removeEventListener('storage', handleUserRoleChange);
+        };
+    }, []);
+
     return (
-        <AuthContext.Provider value={{ isLoggedIn, login, logout }}>
+        <AuthContext.Provider value={{ isLoggedIn, login, logout, userRole }}>
             {children}
         </AuthContext.Provider>
     );
 }
-

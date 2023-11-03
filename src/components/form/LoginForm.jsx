@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import PayOption from "../payOption/PayOption";
+import SubPlans from "../subPlans/SubPlans";
 import "./login-form.css";
 import PaystackHook from './../paystack/paystack';
 import { useHistory, useLocation } from 'react-router-dom';
@@ -212,7 +213,7 @@ function LoginForm({ onLoginSuccess }) {
 
             console.log('data', signupData)
 
-            const signupUrl = 'https://finclan-api.onrender.com/auth/signup';
+            const signupUrl = 'https://finclan-api-wunt.onrender.com/auth/signup';
 
             const response = await fetch(signupUrl, {
                 method: 'POST',
@@ -306,7 +307,7 @@ function LoginForm({ onLoginSuccess }) {
             };
 
             // Replace the URL with your login API endpoint
-            const loginUrl = 'https://finclan-api.onrender.com/auth/login';
+            const loginUrl = 'https://finclan-api-wunt.onrender.com/auth/login';
 
             const response = await fetch(loginUrl, {
                 method: 'POST',
@@ -332,11 +333,16 @@ function LoginForm({ onLoginSuccess }) {
 
                 // Redirect to the profile page
                 if (userData.user.membership_type === "non_member") {
+                    // localStorage.setItem('userRole', JSON.stringify([userData.user.membership_type]));
+                    localStorage.setItem('userRole', "non_member");
+                    login();
                     history.push('/Dashboard');
-                    localStorage.setItem('eliforP<-access', userData.user.membership_type);
                 }
-                else {
-                    history.push('/profile');
+                else if (userData.user.membership_type === "member") {
+                    // localStorage.setItem('userRole', JSON.stringify([userData.user.membership_type]));
+                    localStorage.setItem('userRole', "member");
+                    login();
+                    history.push('/Profile');
                 }
                 console.log('Login successful');
                 login(); // Call the login function to set isLoggedIn to true
@@ -465,7 +471,7 @@ function LoginForm({ onLoginSuccess }) {
                                     </div>
 
                                     <div className="input-container" style={{ "height": "75px" }}>
-                                        <p className="label_ pl-2">Membership Type</p>
+                                        <p className="label_ pl-2" style={{ "marginBottom": "-0.5rem" }}>Membership Type</p>
                                         <div className={`select-menu ${isActive ? 'active' : ''}`}>
                                             <div className="select-btn" onClick={() => setIsActive(!isActive)}>
                                                 <span className="sBtn-text">{selectedMembership}</span>
@@ -579,7 +585,14 @@ function LoginForm({ onLoginSuccess }) {
                 </div>
             )}
 
-            {showSignUp && showPayOtion && <PayOption updatePaymentStatus={updatePaymentStatus} email={email} price={100} />}
+            {showSignUp && showPayOtion &&
+                <>
+                    <SubPlans />
+                    {/* <PayOption updatePaymentStatus={updatePaymentStatus} email={email} price={100} /> */}
+                                        <PayOption updatePaymentStatus={updatePaymentStatus} email={email} />
+
+                </>
+            }
         </section>
     );
 }

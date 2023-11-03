@@ -69,7 +69,7 @@ const WithdrawDetails = ({ clickAction, showSecondPopup, amount }) => {
     };
 
     const fetchData = (value) => {
-        fetch("https://finclan-api.onrender.com/payment/bank_list")
+        fetch("https://finclan-api-wunt.onrender.com/payment/bank_list")
             .then((response) => response.json())
             .then((json) => {
                 const results = json.banks.data.filter((bank) => {

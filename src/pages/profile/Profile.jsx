@@ -29,29 +29,36 @@ const Profile = () => {
     useEffect(() => {
         if (!user) {
             const authToken = localStorage.getItem('authToken');
-            const profileAccess = localStorage.getItem('eliforP<-access');
-            if (!authToken || profileAccess) {
+            const profileAccess = localStorage.getItem('userRole');
+            if (!authToken || profileAccess === 'non_member') {
                 setIsRedirecting(true);
+                console.log('not a user')
+                history.push('/signup');
             }
         }
-    }, [user]);
+    }, [user, history]);
+    // useEffect(() => {
+    //     if (!user) {
+    //         const authToken = localStorage.getItem('authToken');
+    //         if (!authToken) {
+    //             history.push('/signup');
+    //         }
+    //     }
+    // }, [user, history]);
 
     if (isRedirecting) {
         history.push('/signup');
-        // Return null to prevent rendering the rest of the component
-        // return null;
+        //  Return null to prevent rendering the rest of the component
+        return null;
     }
 
 
     return (
         <>
             <div className='profile-container'>
-                {user && (
-                    <>
-                        <Account />
-                        <Billing />
-                    </>
-                )}
+                <Account />
+                <Billing />
+
             </div>
 
             {showLoginSuccessAlert && (

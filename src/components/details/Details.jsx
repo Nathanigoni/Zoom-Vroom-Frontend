@@ -44,7 +44,7 @@ const Details = () => {
         async function fetchData() {
             try {
                 const authToken = localStorage.getItem('authToken');
-                const apiUrl = 'https://finclan-api.onrender.com/user/profile'; // Replace with your API URL
+                const apiUrl = 'https://finclan-api-wunt.onrender.com/user/profile'; // Replace with your API URL
 
                 const response = await fetch(apiUrl, {
                     method: 'POST',

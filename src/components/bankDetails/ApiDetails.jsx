@@ -17,7 +17,7 @@ function ApiDetails({ accountNumber, bankCode }) {
                         bank_code: bankCode,
                     };
 
-                    const response = await fetch('https://finclan-api.onrender.com/payment/get_account_name', {
+                    const response = await fetch('https://finclan-api-wunt.onrender.com/payment/get_account_name', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',

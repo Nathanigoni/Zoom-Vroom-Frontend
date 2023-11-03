@@ -4,7 +4,7 @@ import crypt from '../../assets/cryp.png';
 import './payOption.css';
 import PopUp from '../popUp/PopUp';
 
-const PayOption = ({ email, price, updatePaymentStatus }) => {
+const PayOption = ({ email, updatePaymentStatus }) => {
     const [isActive, setIsActive] = useState(false);
     const [selectedOption, setSelectedOption] = useState('Select your payment method');
     const [showModal, setShowModal] = useState(false);
@@ -19,6 +19,8 @@ const PayOption = ({ email, price, updatePaymentStatus }) => {
             text: 'Crypto USDT',
         },
     ];
+
+    const price = localStorage.getItem('selectedPrice'); // Read the selected price from localStorage
 
     const handleOptionClick = (optionText) => {
         if (optionText === 'Finclan Affilate' || optionText === 'Naira') {
@@ -43,6 +45,7 @@ const PayOption = ({ email, price, updatePaymentStatus }) => {
             <div className="form mb-10">
                 <div className="form-content">
                     <h2>Payment</h2>
+                    <p>Selected Price: ${price}</p> {/* Display the selected price from localStorage */}
                     <div className={`select-menu ${isActive ? 'active' : ''}`}>
                         <div className="select-btn" onClick={() => setIsActive(!isActive)}>
                             <span className="sBtn-text">{selectedOption}</span>

@@ -32,7 +32,7 @@ const PopUp = ({ updatePaymentStatus, email, autoClickButton, course, price, pop
                                 email={email}
                                 currency="NGN"
                                 amount={price}
-                                apiEndpoint="https://finclan-api.onrender.com/payment/membership"
+                                apiEndpoint="https://finclan-api-wunt.onrender.com/payment/membership"
                                 buttonText="Pay for Membership"
                             />
                         )}
@@ -42,7 +42,7 @@ const PopUp = ({ updatePaymentStatus, email, autoClickButton, course, price, pop
                                 currency="NGN"
                                 course={course}
                                 amount={price}
-                                apiEndpoint="https://finclan-api.onrender.com/payment/course_purchase"
+                                apiEndpoint="https://finclan-api-wunt.onrender.com/payment/course_purchase"
                                 buttonText="Pay for Course"
                                 updatePaymentStatus={updatePaymentStatus}
                                 // disablePaymentStatusUpdate={true}

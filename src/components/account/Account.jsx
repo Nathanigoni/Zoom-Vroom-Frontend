@@ -55,7 +55,7 @@ const Account = () => {
         } else if (editedIndex === 2) {
             try {
                 const authToken = localStorage.getItem('authToken');
-                const updatePasswordUrl = 'https://finclan-api.onrender.com/user/update/password';
+                const updatePasswordUrl = 'https://finclan-api-wunt.onrender.com/user/update/password';
 
                 const response = await fetch(updatePasswordUrl, {
                     method: 'PUT',
@@ -95,7 +95,7 @@ const Account = () => {
     const handleDeleteConfirm = async () => {
         try {
             const authToken = localStorage.getItem('authToken');
-            const deleteAccountUrl = 'https://finclan-api.onrender.com/user/delete/user';
+            const deleteAccountUrl = 'https://finclan-api-wunt.onrender.com/user/delete/user';
 
             const response = await fetch(deleteAccountUrl, {
                 method: 'POST',
@@ -123,7 +123,7 @@ const Account = () => {
     const updateFullNameAPI = async (newFullName) => {
         try {
             const authToken = localStorage.getItem('authToken');
-            const updateFullNameUrl = 'https://finclan-api.onrender.com/user/update/profile';
+            const updateFullNameUrl = 'https://finclan-api-wunt.onrender.com/user/update/profile';
 
             const response = await fetch(updateFullNameUrl, {
                 method: 'PUT',
@@ -365,7 +365,7 @@ export default Account;
 //     const handleDeleteConfirm = async () => {
 //         try {
 //             const authToken = localStorage.getItem('authToken'); // Get the authentication token
-//             const deleteAccountUrl = 'https://finclan-api.onrender.com/user/delete/user'; // Replace with your API endpoint for account deletion
+//             const deleteAccountUrl = 'https://finclan-api-wunt.onrender.com/user/delete/user'; // Replace with your API endpoint for account deletion
 
 //             const response = await fetch(deleteAccountUrl, {
 //                 method: 'DELETE', // Change the method to DELETE
@@ -403,7 +403,7 @@ export default Account;
 //     const updateFullName = async (newFullName) => {
 //         try {
 //             const authToken = localStorage.getItem('authToken'); // Get the authentication token
-//             const updateFullNameUrl = 'https://finclan-api.onrender.com/user/update/profile'; // Replace with your API endpoint
+//             const updateFullNameUrl = 'https://finclan-api-wunt.onrender.com/user/update/profile'; // Replace with your API endpoint
 
 //             const response = await fetch(updateFullNameUrl, {
 //                 method: 'PUT', // Change the method to PUT
