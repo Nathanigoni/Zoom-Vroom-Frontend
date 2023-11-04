@@ -21,7 +21,7 @@ function CourseList() {
         {
             course: "course_1",
             id: "$200",
-            price: 200,
+            price: 200000,
             imgSrc: "https://images.unsplash.com/photo-1661956602868-6ae368943878?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80",
             title: "Many begin but only selected few reign",
             description:
@@ -31,7 +31,7 @@ function CourseList() {
         {
             id: "$400",
             course: "course_2",
-            price: 400,
+            price: 400000,
             imgSrc: "https://images.unsplash.com/photo-1579621970795-87facc2f976d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80",
             title: "Value your financial growth exclusively",
             description:

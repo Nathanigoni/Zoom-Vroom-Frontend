@@ -43,6 +43,9 @@ function LoginForm({ onLoginSuccess }) {
     const [paymentStatus, setPaymentStatus] = useState(localStorage.getItem('Payment Successful'));
     const [isLoading, setIsLoading] = useState(false);
 
+    const [selectedOption, setSelectedOption] = useState('Select subscription');
+    const [selectedPrice, setSelectedPrice] = useState(null); // Initialize selectedPrice
+
     useEffect(() => {
         setShowSignUp(true);
     }, []);
@@ -77,7 +80,7 @@ function LoginForm({ onLoginSuccess }) {
     }
 
     const isEmailValid = email.includes("@");
-    const isPasswordValid = password.length >= 100000;
+    const isPasswordValid = password.length >= 8;
     const isButtonDisabled = !isEmailValid || !isPasswordValid || (showSignUp && fullName === ""); // Include fullName validation
 
     const buttonStyle = {
@@ -184,6 +187,12 @@ function LoginForm({ onLoginSuccess }) {
         console.log(storedMembershipOption)
     }, []);
 
+    // // Function to handle the selection of a membership option
+    // const handleOptionClick = (optionText) => {
+    //     setSelectedMembership(optionText); // Update the selected membership option
+    //     localStorage.setItem('selectedMembershipOption', optionText);
+    //     setIsActive(false); // Close the options menu
+    // };
 
 
     // Function to handle signup
@@ -585,13 +594,19 @@ function LoginForm({ onLoginSuccess }) {
                 </div>
             )}
 
-            {showSignUp &&
-            //showPayOtion &&
+            {showSignUp && showPayOtion &&
                 <>
-                    <SubPlans />
-                    {/* <PayOption updatePaymentStatus={updatePaymentStatus} email={email} price={100} /> */}
-                                        <PayOption updatePaymentStatus={updatePaymentStatus} email={email} />
-
+                    <SubPlans
+                        selectedOption={selectedOption}
+                        setSelectedOption={setSelectedOption}
+                        setSelectedPrice={setSelectedPrice}
+                    />
+                    <PayOption
+                        email={email}
+                        updatePaymentStatus={updatePaymentStatus}
+                        selectedOption={selectedOption}
+                        selectedPrice={selectedPrice}
+                    />
                 </>
             }
         </section>

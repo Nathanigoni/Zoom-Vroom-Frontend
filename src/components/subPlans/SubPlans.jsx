@@ -1,31 +1,35 @@
 import React, { useState } from 'react';
 import '../payOption/payOption.css';
 
-const SubPlans = ({ email, updatePaymentStatus }) => {
+const SubPlans = ({ email, updatePaymentStatus, selectedOption, setSelectedOption, setSelectedPrice }) => {
     const [isActive, setIsActive] = useState(false);
-    const [selectedOption, setSelectedOption] = useState({ text: 'Select subscription' }); // Set selectedOption as an object
     const [showModal, setShowModal] = useState(false);
     const [autoClickButton, setAutoClickButton] = useState(false);
+
     const options = [
         {
             text: 'Community - $300',
             price: 300000,
         },
         {
-            text: 'Private Plan (1-on-1) - $2,000',
+            text: 'Premium Plan - $2,000',
             price: 2000000,
         },
         {
-            text: 'For Live subscription - $10,000',
+            text: 'For Life - $10,000',
             price: 10000000,
         },
     ];
 
     const handleOptionClick = (option) => {
-        setSelectedOption(option); // Update the 'text' property of the selectedOption object
+        setSelectedOption(option.text); // Update the selected option
+        setSelectedPrice(option.price); // Update the selected price
 
         // Store the selected price in localStorage
-        localStorage.setItem('price', option.price);
+        localStorage.setItem('selectedPrice', option.price);
+
+        // Close the dropdown by setting isActive to false
+        setIsActive(false);
 
         // Implement the rest of your logic, e.g., showing a modal or redirecting to the payment page
     };
@@ -37,7 +41,7 @@ const SubPlans = ({ email, updatePaymentStatus }) => {
                     <h2>Subscription Plan</h2>
                     <div className={`select-menu ${isActive ? 'active' : ''}`}>
                         <div className="select-btn" onClick={() => setIsActive(!isActive)}>
-                            <span className="sBtn-text">{selectedOption.text}</span> {/* Render 'text' property of selectedOption */}
+                            <span className="sBtn-text">{selectedOption}</span>
                             <i className="bx bx-chevron-down"></i>
                         </div>
                         <ul className="options">
