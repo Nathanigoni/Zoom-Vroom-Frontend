@@ -16,7 +16,7 @@ function LoginForm({ onLoginSuccess }) {
         },
         {
             // icon: crypt,
-            text: 'Finclan Community',
+            text: 'Finclan M',
         },
     ];
 

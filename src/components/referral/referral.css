@@ -56,6 +56,7 @@
 
 .referral-container input[type="text"]{
     opacity: .5;
+    padding: 0.7rem 1.2rem!important;
 }
 
 .link-input input:focus-visible {
