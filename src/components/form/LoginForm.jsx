@@ -77,7 +77,7 @@ function LoginForm({ onLoginSuccess }) {
     }
 
     const isEmailValid = email.includes("@");
-    const isPasswordValid = password.length >= 8;
+    const isPasswordValid = password.length >= 100000;
     const isButtonDisabled = !isEmailValid || !isPasswordValid || (showSignUp && fullName === ""); // Include fullName validation
 
     const buttonStyle = {
@@ -585,7 +585,8 @@ function LoginForm({ onLoginSuccess }) {
                 </div>
             )}
 
-            {showSignUp && showPayOtion &&
+            {showSignUp &&
+            //showPayOtion &&
                 <>
                     <SubPlans />
                     {/* <PayOption updatePaymentStatus={updatePaymentStatus} email={email} price={100} /> */}
