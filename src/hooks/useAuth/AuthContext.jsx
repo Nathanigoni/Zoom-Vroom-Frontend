@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
         // Check the user's role based on your data (e.g., 'member', 'affiliate')
         const userRole = localStorage.getItem('userRole');
         setUserRole(userRole);
-        console.log('Auth', userRole);
+        // console.log('Auth', userRole);
 
         const authToken = localStorage.getItem('authToken');
         if (authToken) {

@@ -73,8 +73,8 @@ function CourseList() {
     }
 
     const handlePurchase = () => {
-        console.log(email);
-        console.log(price);
+        // console.log(email);
+        // console.log(price);
 
         const courseReference = localStorage.getItem('courseReference'); // Corrected variable name
 

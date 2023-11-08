@@ -184,7 +184,7 @@ function LoginForm({ onLoginSuccess }) {
         if (storedMembershipOption) {
             setSelectedMembership(storedMembershipOption);
         }
-        console.log(storedMembershipOption)
+        // console.log(storedMembershipOption)
     }, []);
 
     // // Function to handle the selection of a membership option
@@ -220,7 +220,7 @@ function LoginForm({ onLoginSuccess }) {
                 signupData.referrer_email = referralEmail;
             }
 
-            console.log('data', signupData)
+            // console.log('data', signupData)
 
             const signupUrl = 'https://finclan-api-wunt.onrender.com/auth/signup';
 
@@ -265,7 +265,7 @@ function LoginForm({ onLoginSuccess }) {
                 setShowPayOtion(false)
                 setShowSignUp(false);
                 setShowForm(true);
-                console.log('Success')
+                // console.log('Success')
                 setAlertMessage("Signup successful. Now Login");
                 setShowAlert(true);
 
@@ -275,7 +275,7 @@ function LoginForm({ onLoginSuccess }) {
                 }, 5000);
             }
             else {
-                console.log('data', signupData)
+                // console.log('data', signupData)
                 const errorData = await response.json();
                 console.error('Signup error:', errorData);
                 setSignupError(errorData.message);
@@ -353,7 +353,7 @@ function LoginForm({ onLoginSuccess }) {
                     login();
                     history.push('/Profile');
                 }
-                console.log('Login successful');
+                // console.log('Login successful');
                 login(); // Call the login function to set isLoggedIn to true
                 setLoginError(null);
 
@@ -573,6 +573,8 @@ function LoginForm({ onLoginSuccess }) {
                                 </a>
                                 {showSignUp ? "" : " a finclan community plan "}
                             </span>
+                            <br />
+                            <a href="/Reset-Password">Forgot Password?</a>
                         </div>
 
                         {signupError && (

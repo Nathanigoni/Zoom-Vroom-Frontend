@@ -11,7 +11,7 @@ const Navbar = () => {
 	const Links = [
 		{ name: 'Home', link: '/' },
 		{ name: 'Courses', link: '/Course' },
-		// { name: 'Profile', link: '/Profile' },
+		{ name: 'Pricing', link: '/Pricing' },
 		{ name: 'Mentorship', link: '/Mentorship' },
 		{ name: 'Finclan Affilate', link: '/FinclanAffiliate' },
 	];

@@ -167,7 +167,12 @@
     }
 }
 
-@media screen and (max-width: 400px) {
+@media screen and (max-width: 420px) {
+    .container__ .input-row {
+        width: 100%;
+        flex-direction: column;
+    }
+
     .container__ .form {
         padding: 20px 25px;
         margin: 4rem 0;
@@ -190,7 +195,7 @@
     }
 
     .container__ h2 {
-        font-size: 20px;
+        font-size: 20px !important;
     }
 }
 

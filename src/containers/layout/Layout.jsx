@@ -4,7 +4,7 @@ import Referral from './../../components/referral/Referral';
 
 
 const Layout = () => {
-    console.log("Layout is rendering!");
+    // console.log("Layout is rendering!");
     return(
         <>
             <Details/>

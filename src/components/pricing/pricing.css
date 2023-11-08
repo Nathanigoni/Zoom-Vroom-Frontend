@@ -1,0 +1,112 @@
+.pricing-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    /* min-height: 100vh; */
+    /* height: 100vh; */
+    background: var(--bg-default);
+    margin-top: 3rem;
+    /* padding: 2rem 0; */
+}
+
+.pricing-container h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.pricing-heading{
+    width: 100%;
+    max-width: 82%;
+    font-size: 32px;
+    font-family: var(--heading-fonts);
+    padding: 5rem 0 2rem 0;
+}
+
+.pricing-box{
+    width: 100%;
+    max-width: 85%;
+    /* background: var(--bg-white); */
+    border-radius: 20px;
+    /* padding: 2.5rem; */
+    gap: 1.5rem;
+    display: flex;
+    /* flex-direction: column; */
+}
+
+.pricing-plan {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 2rem;
+    background: var(--bg-white);
+    box-shadow: 0px 0px 30px rgba(165, 165, 165, 0.25);
+    border-radius: 20px;
+}
+
+.pricing-plan h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.plan-head{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.pricing-plan p {
+    /* font-family: var(--p-fonts); */
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.pricing-plan h4{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+
+.plan-head-details{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.7rem;
+}
+
+.pricing-plan ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pricing-plan li {
+    margin-bottom: 10px;
+    list-style-type: disc !important;
+    list-style-position: inside !important;
+}
+
+.pricing-plan a{
+    display: flex;
+    justify-content: center;
+}
+
+/* .pricing-plan button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.pricing-plan button:hover {
+    background-color: #0056b3;
+} */
+
+@media (max-width: 830px){
+    .pricing-box{
+        flex-direction: column;
+    }
+}

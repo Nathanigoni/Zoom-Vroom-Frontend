@@ -88,6 +88,11 @@
         border: none;
     }
 
+    input:focus-visible{
+        outline: none;
+        
+    }
+
     button svg {
         font-size: 20px;
     }

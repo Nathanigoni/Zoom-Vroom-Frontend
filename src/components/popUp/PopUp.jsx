@@ -18,7 +18,7 @@ const PopUp = ({ updatePaymentStatus, email, autoClickButton, course, price, pop
             return () => clearTimeout(timeoutId);
         }
     }, [autoClickButton]);
-    console.log(price)
+    // console.log(price)
 
     return (
         <>
