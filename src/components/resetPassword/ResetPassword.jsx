@@ -55,7 +55,10 @@ const ResetPassword = () => {
 
     // Function to send the email and generated code to the API
     const sendCodeToAPI = () => {
-        if (userEnteredCode === generatedCode) {
+        console.log(generatedCode)
+        console.log(userEnteredCode)
+
+        if (userEnteredCode == generatedCode) {
             // Codes match, proceed with sending the data to the API
             const data = {
                 email,

@@ -7,7 +7,7 @@
     /* height: 100vh; */
     background: var(--bg-default);
     margin-top: 3rem;
-    /* padding: 2rem 0; */
+    padding: 0rem 0 4rem 0;
 }
 
 .pricing-container h1 {
@@ -15,7 +15,7 @@
     margin-bottom: 20px;
 }
 
-.pricing-heading{
+.pricing-heading {
     width: 100%;
     max-width: 82%;
     font-size: 32px;
@@ -23,7 +23,7 @@
     padding: 5rem 0 2rem 0;
 }
 
-.pricing-box{
+.pricing-box {
     width: 100%;
     max-width: 85%;
     /* background: var(--bg-white); */
@@ -50,7 +50,7 @@
     margin-bottom: 10px;
 }
 
-.plan-head{
+.plan-head {
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -63,13 +63,13 @@
     color: var(--text-dark);
 }
 
-.pricing-plan h4{
+.pricing-plan h4 {
     font-size: 1.5rem;
     font-weight: bold;
 }
 
 
-.plan-head-details{
+.plan-head-details {
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -88,7 +88,7 @@
     list-style-position: inside !important;
 }
 
-.pricing-plan a{
+.pricing-plan a {
     display: flex;
     justify-content: center;
 }
@@ -105,12 +105,16 @@
     background-color: #0056b3;
 } */
 
-.empty-list-item {
-    list-style-type: none;
+li.empty-list-item {
+    list-style-type: disc !important;
 }
 
-@media (max-width: 830px){
-    .pricing-box{
+li.empty-list-item::marker {
+    color: white;
+}
+
+@media (max-width: 830px) {
+    .pricing-box {
         flex-direction: column;
     }
 }
