@@ -70,7 +70,7 @@ class Pricing extends Component {
                             <ul>
                                 {plan.description.map((item, itemIndex) => (
                                     <li key={itemIndex} className={item.trim() === '' ? 'empty-list-item' : ''}>{item}</li>
-                                )}
+                                ))}
                             </ul>
                             <Button text="Purchase Now" link="/signup" />
                         </div>
