@@ -126,6 +126,7 @@ li.empty-list-item::marker {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
+    gap: 0.8rem;
 }
 
 .slick-dots li {
@@ -137,7 +138,7 @@ li.empty-list-item::marker {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background-color: #ccc; /* Default background color for dots */
+    background-color: var(--button-brand); /* Default background color for dots */
     color: #fff; /* Text color for dots */
     border: none;
     cursor: pointer;
