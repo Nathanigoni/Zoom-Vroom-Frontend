@@ -14,7 +14,6 @@ const ResetPassword = () => {
     const generateRandomCode = () => {
         const code = Math.floor(100000 + Math.random() * 900000);
         setGeneratedCode(code);
-        console.log(code);
 
         // Send the email and generated code to the API
         // sendCodeToAPI(email, code);
@@ -55,9 +54,6 @@ const ResetPassword = () => {
 
     // Function to send the email and generated code to the API
     const sendCodeToAPI = () => {
-        console.log(generatedCode)
-        console.log(userEnteredCode)
-
         if (userEnteredCode == generatedCode) {
             // Codes match, proceed with sending the data to the API
             const data = {

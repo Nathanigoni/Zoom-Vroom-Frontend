@@ -19,7 +19,6 @@ const Referral = () => {
                 console.error('Authentication token not found.');
                 return;
             }
-            console.log(authToken)
             const data = {
                 token: authToken
             }
@@ -31,7 +30,7 @@ const Referral = () => {
                 body: JSON.stringify(data),
 
             });
-            console.log(response)
+            // console.log(response)
             if (response.ok) {
                 const data = await response.json();
                 if (data && data.user_referral_link) {
