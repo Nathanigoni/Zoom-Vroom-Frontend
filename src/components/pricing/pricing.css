@@ -105,6 +105,10 @@
     background-color: #0056b3;
 } */
 
+.empty-list-item {
+    list-style-type: none;
+}
+
 @media (max-width: 830px){
     .pricing-box{
         flex-direction: column;

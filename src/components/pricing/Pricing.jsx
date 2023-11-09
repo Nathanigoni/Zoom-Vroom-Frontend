@@ -16,7 +16,7 @@ class Pricing extends Component {
                 'Trading News & Resources',
                 'Signals and Projections',
                 'Market Analysis',
-                '',
+                'Market Study',
                 '',
                 '',
                 '',
@@ -67,14 +67,11 @@ class Pricing extends Component {
                                 </div>
                                 <div className='layout-img' style={{ background: `url(${plan.img})`, backgroundSize: "contain", backgroundPositionX: "100%", backgroundPositionY: "0", backgroundRepeat: "no-repeat" }}></div>
                             </div>
-                            {plan.description.some(item => item.trim() !== '') && (
-                                <ul>
-                                    {plan.description.map((item, itemIndex) => (
-                                        // Conditionally render list items if the description is not an empty string
-                                        item.trim() !== '' && <li key={itemIndex}>{item}</li>
-                                    ))}
-                                </ul>
-                            )}
+                            <ul>
+                                {plan.description.map((item, itemIndex) => (
+                                    <li key={itemIndex} className={item.trim() === '' ? 'empty-list-item' : ''}>{item}</li>
+                                )}
+                            </ul>
                             <Button text="Purchase Now" link="/signup" />
                         </div>
                     ))}
