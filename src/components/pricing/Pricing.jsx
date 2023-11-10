@@ -73,10 +73,10 @@ const Pricing = () => {
             },
         ],
         customPaging: (i, currentSlide) => (
-            <li className={`custom-dot ${currentSlide === i ? 'slick-active' : ''}`}>
-            <button>{i + 1}</button>
-        </li>
-        ),
+        <div className={`custom-dot ${currentSlide === i ? 'active' : ''}`}>
+            {i + 1}
+        </div>
+    ),
     };
 
     useEffect(() => {

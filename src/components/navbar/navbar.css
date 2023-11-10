@@ -152,6 +152,17 @@ body {
     }
 }
 
+@media (max-width: 820px) {
+    .nav__ a {
+        font-size: 12px;
+    }
+
+    .login-btn-link{
+        margin-left: 1rem;
+    }
+}
+
+
 @media (min-width: 768px) {
     .shadow_::after {
         content: "";
@@ -193,5 +204,9 @@ body {
     .nav li::after {
         top: 50%;
         left: 85%;
+    }
+
+    .login-btn-link{
+        margin-left: 0;
     }
 }

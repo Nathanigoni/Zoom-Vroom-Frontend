@@ -126,7 +126,7 @@ li.empty-list-item::marker {
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
-    /* gap: 0.8rem; */
+    gap: 0.8rem;
 }
 
 .slick-dots li {
@@ -134,22 +134,24 @@ li.empty-list-item::marker {
     margin: 0;
 }
 
-.slick-dots li button {
+.slick-dots li div {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background-color: var(--button-brand); /* Default background color for dots */
+    background: var(--bg-brand); /* Default background color for dots */
     color: #fff; /* Text color for dots */
     border: none;
     cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.slick-dots li.slick-active button {
-    background-color: #007bff; /* Background color for the current slide dot */
-    color: #fff; /* Text color for the current slide dot */
+.slick-dots li.slick-active div {
+    background: var(--brand-color);
+    color: #fff;
+    font-size: 0.8rem;
 }
-
-
 
 @media (max-width: 730px){
     .pricing-container .layout-img{
@@ -190,5 +192,11 @@ li.empty-list-item::marker {
 
     .slick-slide {
         padding: 2rem !important;
+    }
+}
+
+@media (max-width: 320px){
+    .slick-dots li {
+        margin-top: -8rem !important;
     }
 }
