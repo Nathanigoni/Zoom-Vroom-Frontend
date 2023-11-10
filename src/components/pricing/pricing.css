@@ -173,6 +173,10 @@ li.empty-list-item::marker {
 }
 
 @media (max-width: 670px){
+    .pricing-container h1 {
+        margin-bottom: 0px;
+    }
+
     .pricing-container {
         /* display: unset; */
     }
