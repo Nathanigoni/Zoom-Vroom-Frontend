@@ -9,11 +9,11 @@ import video from "../../assets/finVid.mp4";
 
 const items = [
     {
-        id: "Start Fee -  $500",
+        id: "Start Fee -  $10,000",
         imgSrc: ytImg,
         title: "Lifetime coaching and mentoring in your finance journey",
         description:
-            "Building with the clan is strength and everything you need to transform your finance, Coaching and mentorship sessions are added value to leverage from the clan. As a premium package, you can develop better with focused details on your trades. There are lifelong available perks for your use as a premium clan member. You get to join other clan members on this package to enjoy the following: Trade Entry Methods, Market Formation, Psychology and Ideology in Forex Trading, Consistency Criteria Rule and much more.",
+            "Building with the clan is strength and everything you need to transform your finance. Coaching and mentorship sessions are added value to leverage from the clan. As a premium package, you can develop better with focused details on your trades. There are life-long available perks for your use as a premium clan member. You get to join other clan members on this package to enjoy the following: Trade Entry Methods, Market Formation, Psychology and Ideology in Forex Trading, Consistency Criteria Rule and much more.",
         buttonText: "Comming Soon",
     },
 ];
