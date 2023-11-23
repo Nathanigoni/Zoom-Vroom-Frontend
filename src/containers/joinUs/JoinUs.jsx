@@ -15,7 +15,7 @@ const details = [
     {
         heading: "3",
         title: "Chat with clan members",
-        description: ["Get networked with others and build valuable relationship. Learn from them while you build and inspire the clan with your own story"],
+        description: ["Get networked with others and build valuable relationships. Learn from them while you build and inspire the clan with your own story."],
     }
 ];
 
