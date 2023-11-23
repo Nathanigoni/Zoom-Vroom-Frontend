@@ -7,7 +7,7 @@ import accountImg from "../../assets/img1.jpeg";
 const Testimonials = () => {
     const blogPosts = [
         {
-            description: "The best clan I can recommend will have to be this. The clan members are welcoming. The strategies are topnotch and proven.",
+            description: "The best clan I can recommend will have to be this. The clan members are welcoming. The strategies are top-notch and proven.",
             imageUrl:
                 "https://images.unsplash.com/photo-1613442368724-5bea257f8cbd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=464&q=80",
             authorImg: "https://images.unsplash.com/photo-1519689373023-dd07c7988603?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=387&q=80",
@@ -23,7 +23,7 @@ const Testimonials = () => {
             authorLocation: "Lagos, Nigeria",
         },
         {
-            description: "I joined Finclan when I had almost nothing. I secured time to invest in strategies and signals on trades there. I am living well today. It is a clan for you",
+            description: "I joined Finclan when I had almost nothing. I secured time to invest in strategies and signals on trades there. I am living well today. It is a clan for you.",
             imageUrl:
                 "https://images.unsplash.com/photo-1583752028088-91e3e9880b46?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80",
             authorImg: accountImg,
