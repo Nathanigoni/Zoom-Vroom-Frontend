@@ -13,7 +13,7 @@ const Navbar = () => {
 		{ name: 'Courses', link: '/Course' },
 		{ name: 'Pricing', link: '/Pricing' },
 		{ name: 'Mentorship', link: '/Mentorship' },
-		{ name: 'Finclan Affilate', link: '/FinclanAffiliate' },
+		{ name: 'Finclan Affiliate', link: '/FinclanAffiliate' },
 	];
 
 	const { isLoggedIn, logout } = useAuth(); // Access the login state and logout function
@@ -97,13 +97,13 @@ const Navbar = () => {
 					</ul>
 
 					{isLoggedIn || authToken ? (
-						<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./signup" className="login-btn" text="Logout" />
+						<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./signup" className="login-btn" text="Log out" />
 						// <Link>
 						// 	<button className="logout-btn" onClick={() => { logout(); handleLinkClick(true); }}>Logout</button>
 						// </Link>
 					) : (
 						<Button myClass={"login-btn-link"} clickAction={() => {handleLinkClick(true); redirectToLoginPage()
-						}} link="./signup" className="login-btn" text="Login" />
+						}} link="./signup" className="login-btn" text="Log in" />
 					)}
 
 					{/* {isLoggedIn ? (
