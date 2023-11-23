@@ -8,7 +8,7 @@ const Members = () => {
 
     const myDetails = {
         heading: 'Clan Members',
-        details: 'Clan members get access to exclusive content, live updates, meetups & more. Want to get better at your finance, chat with us and join a finance clan. Become a member today! 👍🏼'
+        details: 'Clan members get access to exclusive content, live updates, meetups & more. Want to get better at your finance? Chat with us and join the finance clan. Become a member today! 👍🏼'
     }
 
     const myInfo = {
