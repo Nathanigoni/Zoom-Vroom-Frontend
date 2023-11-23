@@ -48,7 +48,7 @@ const Discount = () => {
             <img src={discount} alt="" />
 
             <div className='discount-info px-20'>
-                <h1>10% off <br /> if  you pay after</h1>
+                <h1>10% off <br /> if  you pay within</h1>
                 <div id="clockdiv">
                     {/* <div>
                         <span className="days">{days}</span>
@@ -68,7 +68,7 @@ const Discount = () => {
                     <br />
                 </div>
                 <p>
-                    Soon timer restarts, the price goes back to <br /> $500 so Hurry!
+                    Once timer is up, the discount is over.<br /> so Hurry Now!
                 </p>
                 <Button link="https://bit.ly/finclan-discord" text="Join our discord group" icon={<FaDiscord />} style={{ backgroundColor: '#5865f2' }} />
 
