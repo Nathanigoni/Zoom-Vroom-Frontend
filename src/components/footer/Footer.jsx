@@ -90,7 +90,7 @@ function Footer() {
                         ))}
                     </div>
                     <div className="copyright pt-4">
-                        <span>©2023 All rights reserved</span>
+                        <span>©2024 All rights reserved</span>
 
                     </div>
                 </div>
