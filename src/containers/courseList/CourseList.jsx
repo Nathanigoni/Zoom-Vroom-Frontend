@@ -25,7 +25,7 @@ function CourseList() {
             imgSrc: "https://images.unsplash.com/photo-1661956602868-6ae368943878?ixlib=rb-4.0.3&ixid=MnwxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80",
             title: "Many begin but only selected few reign",
             description:
-                "Discover the secrets of Forex trading with our comprehensive course. Join us and unlock the potential of the global financial markets. Learn the fundamentals of Forex, from understanding currency pairs to analyzing market trends. Master the art of technical analysis and develop effective trading strategies. Gain the confidence to navigate the Forex market and start trading now.",
+                "Discover the secrets of Forex trading with our comprehensive course. Join us and unlock the potential of the global financial markets. Learn the fundamentals of Forex from understanding currency pairs to analyzing market trends. Master the art of technical analysis and develop effective trading strategies. Gain the confidence to navigate the Forex market and start trading now.",
             buttonText: "Get Course",
         },
         {
