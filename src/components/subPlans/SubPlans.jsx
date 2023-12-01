@@ -1,10 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import '../payOption/payOption.css';
+import Cookies from "js-cookie";
+
 
 const SubPlans = ({ email, updatePaymentStatus, selectedOption, setSelectedOption, setSelectedPrice }) => {
     const [isActive, setIsActive] = useState(false);
     const [showModal, setShowModal] = useState(false);
     const [autoClickButton, setAutoClickButton] = useState(false);
+    const [discountActive, setDiscountActive] = useState(false);
+
+    useEffect(() => {
+        // Check if the discount is active by checking the stored deadline
+        const storedDeadline = getDiscountDeadlineFromCookies();
+        const isDiscountActive = storedDeadline > Date.now();
+        setDiscountActive(isDiscountActive);
+
+        // Log the discount status
+        console.log("Discount is", isDiscountActive ? "active" : "inactive");
+
+        // In SubPlans component
+        // console.log("SubPlans component - Before checking discount:", new Date().toISOString());
+        // console.log("Stored Deadline in SubPlans:", storedDeadline);
+    }, []);
+
+    const getDiscountDeadlineFromCookies = () => {
+        // Retrieve the discount deadline from cookies
+        return parseInt(Cookies.get("discountDeadline")) || 0;
+    };
 
     const options = [
         {
@@ -21,12 +43,33 @@ const SubPlans = ({ email, updatePaymentStatus, selectedOption, setSelectedOptio
         },
     ];
 
+    const applyDiscount = (originalPrice) => {
+        // Apply a 10% discount
+        return Math.round(originalPrice * 0.9);
+    };
+
     const handleOptionClick = (option) => {
-        setSelectedOption(option.text); // Update the selected option
-        setSelectedPrice(option.price); // Update the selected price
+        let priceToDisplay;
+
+        if (discountActive) {
+            // If the discount is active, apply the discount to the price
+            priceToDisplay = applyDiscount(option.price);
+            setSelectedPrice(priceToDisplay);
+        } else {
+            // Use the original price
+            priceToDisplay = option.price;
+            setSelectedPrice(option.price);
+        }
+
+        // Update the selected option text with discount information
+        const optionText = discountActive
+            ? `${option.text} - ₦${priceToDisplay} (-10%)`
+            : option.text;
+
+        setSelectedOption(optionText);
 
         // Store the selected price in localStorage
-        localStorage.setItem('selectedPrice', option.price);
+        localStorage.setItem('selectedPrice', priceToDisplay);
 
         // Close the dropdown by setting isActive to false
         setIsActive(false);
@@ -47,7 +90,7 @@ const SubPlans = ({ email, updatePaymentStatus, selectedOption, setSelectedOptio
                         <ul className="options">
                             {options.map((option, index) => (
                                 <li className="option" key={index} onClick={() => handleOptionClick(option)}>
-                                    <span className="option-text">{option.text}</span>
+                                    <span className="option-text">{discountActive ? `${option.text} (-10%)` : option.text}</span>
                                 </li>
                             ))}
                         </ul>

@@ -6,7 +6,6 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
 import { useHistory } from 'react-router-dom';
 
-
 const Navbar = () => {
 	const Links = [
 		{ name: 'Home', link: '/' },
@@ -16,13 +15,12 @@ const Navbar = () => {
 		{ name: 'Finclan Affiliate', link: '/FinclanAffiliate' },
 	];
 
-	const { isLoggedIn, logout } = useAuth(); // Access the login state and logout function
-
+	const { isLoggedIn, logout, user } = useAuth(); // Access the login state, logout function, and user information
 	const authToken = localStorage.getItem('authToken');
-
 	const [open, setOpen] = useState(false);
 	const [showNavbar, setShowNavbar] = useState(false);
 	const [isIconClicked, setIsIconClicked] = useState(false);
+	const [showDropdown, setShowDropdown] = useState(false);
 	const history = useHistory();
 
 	const redirectToLoginPage = () => {
@@ -31,7 +29,8 @@ const Navbar = () => {
 
 		// Reload the page
 		window.location.reload();
-	}
+	};
+
 	useEffect(() => {
 		const handleScroll = () => {
 			const scrollPosition = window.pageYOffset;
@@ -56,7 +55,7 @@ const Navbar = () => {
 	}, [isIconClicked]);
 
 	const handleIconClick = () => {
-		if (window.matchMedia("(max-width: 768px)").matches) {
+		if (window.matchMedia('(max-width: 768px)').matches) {
 			setIsIconClicked(!isIconClicked);
 			setOpen(!open);
 		}
@@ -71,6 +70,23 @@ const Navbar = () => {
 			setIsIconClicked(false);
 			setOpen(false);
 		}
+	};
+
+	const handleCircleClick = () => {
+		setShowDropdown(!showDropdown);
+	};
+
+	const renderDropdown = () => {
+		if (showDropdown) {
+			return (
+				<div className="dropdown">
+					<Link to="/profile">Profile</Link>
+					<Link to="/dashboard">Dashboard</Link>
+					<span onClick={() => { logout(); handleLinkClick(true); }}>Logout</span>
+				</div>
+			);
+		}
+		return null;
 	};
 
 	return (
@@ -97,20 +113,15 @@ const Navbar = () => {
 					</ul>
 
 					{isLoggedIn || authToken ? (
-						<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./signup" className="login-btn" text="Log out" />
-						// <Link>
-						// 	<button className="logout-btn" onClick={() => { logout(); handleLinkClick(true); }}>Logout</button>
-						// </Link>
+						<div className="user-circle" onClick={handleCircleClick}>
+							{user && user.name && user.surname ? (
+								<div className="initials-circle">{user.name.charAt(0) + user.surname.charAt(0)}</div>
+							) : null}
+							{renderDropdown()}
+						</div>
 					) : (
-						<Button myClass={"login-btn-link"} clickAction={() => {handleLinkClick(true); redirectToLoginPage()
-						}} link="./signup" className="login-btn" text="Log in" />
+						<Button myClass={"login-btn-link"} clickAction={() => { handleLinkClick(true); redirectToLoginPage(); }} link="./signup" className="login-btn" text="Log in" />
 					)}
-
-					{/* {isLoggedIn ? (
-						<Button myClass={"login-btn-link"} clickAction={logout} className="login-btn" text="Logout" />
-					) : (
-						<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./signup" className="login-btn" text="Login" />
-					)} */}
 				</div>
 			</div>
 		</div>
