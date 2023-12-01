@@ -596,7 +596,7 @@ function LoginForm({ onLoginSuccess }) {
                 </div>
             )}
 
-            { showSignUp && showPayOtion &&
+            {showSignUp && showPayOtion &&
                 <>
                     <SubPlans
                         selectedOption={selectedOption}
