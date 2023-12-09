@@ -51,10 +51,10 @@ const Discount = () => {
             // If there's a stored deadline and it's in the future, resume the countdown
             const interval = setInterval(() => {
                 const t = getTimeRemaining(deadline + remainingTime);
-                setHours(('0' + t.hours).slice(-2));
+                setHours(('00' + t.hours).slice(-2));
 
-                setMinutes(("0" + t.minutes).slice(-2));
-                setSeconds(("0" + t.seconds).slice(-2));
+                setMinutes(("00" + t.minutes).slice(-2));
+                setSeconds(("00" + t.seconds).slice(-2));
                 setMilliseconds(("00" + t.milliseconds).slice(-2));
 
                 if (t.total <= 0) {
@@ -66,7 +66,7 @@ const Discount = () => {
                     setMilliseconds("00");
 
                     // Set a new deadline for 1 hour later
-                    const newDeadline = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+                    const newDeadline = new Date(Date.now() + 20 * 60 * 1000); // 1 hour
                     setDeadlineCookie(newDeadline, 0);
 
                     console.log("Discount is now inactive. New discount will start in 1 hour.");

@@ -30,12 +30,12 @@ const SubPlans = ({ email, updatePaymentStatus, selectedOption, setSelectedOptio
 
     const options = [
         {
-            text: 'Community - $300',
-            price: 300000,
+            text: 'Community - $150',
+            price: 150000,
         },
         {
-            text: 'Premium Plan - $2,000',
-            price: 2000000,
+            text: 'Premium Plan - $1,000',
+            price: 1000000,
         },
         {
             text: 'For Life - $10,000',
@@ -63,7 +63,7 @@ const SubPlans = ({ email, updatePaymentStatus, selectedOption, setSelectedOptio
 
         // Update the selected option text with discount information
         const optionText = discountActive
-            ? `${option.text} - ₦${priceToDisplay} (-10%)`
+            ? `${option.text} (-10%)`
             : option.text;
 
         setSelectedOption(optionText);

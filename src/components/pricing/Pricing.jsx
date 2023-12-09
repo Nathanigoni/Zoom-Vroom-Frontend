@@ -14,7 +14,7 @@ const Pricing = () => {
     const pricingPlans = [
         {
             title: 'Community',
-            price: '$300/year',
+            price: '$150/year',
             img: ico1,
             description: [
                 'Network with Clan Members',
@@ -30,7 +30,7 @@ const Pricing = () => {
         },
         {
             title: 'Premium',
-            price: '$2,000/year',
+            price: '$1,000/year',
             img: ico2,
             description: [
                 'Network with Clan Members',
