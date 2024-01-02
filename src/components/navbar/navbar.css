@@ -65,12 +65,12 @@ body {
     background-color: rgba(128, 128, 128, 0);
 }
 
-.nav{
+.nav {
     flex-grow: 0.5;
     justify-content: space-between;
 }
 
-.nav-ul{
+.nav-ul {
     display: flex;
 }
 
@@ -157,7 +157,7 @@ body {
         font-size: 12px;
     }
 
-    .login-btn-link{
+    .login-btn-link {
         margin-left: 1rem;
     }
 }
@@ -186,7 +186,7 @@ body {
         box-shadow: 0px 0px 20px black;
     }
 
-    .nav-ul{
+    .nav-ul {
         display: flex;
         flex-direction: column;
         margin-top: 1.2rem;
@@ -206,7 +206,21 @@ body {
         left: 85%;
     }
 
-    .login-btn-link{
+    .login-btn-link {
         margin-left: 0;
+    }
+}
+
+/* Add this media query at the end of your navbar.css file */
+/* Add this media query at the end of your navbar.css file */
+@media screen and (min-width: 768px) and (max-width: 1012px) {
+    .nav-ul li:last-child {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .nav-ul li:last-child {
+        display: block;
     }
 }

@@ -14,6 +14,7 @@ const Navbar = () => {
 		{ name: 'Pricing', link: '/Pricing' },
 		{ name: 'Mentorship', link: '/Mentorship' },
 		{ name: 'Finclan Affiliate', link: '/FinclanAffiliate' },
+		{ name: 'Finclan Signals', link: 'https://paystack.com/pay/finclan-signals' },
 	];
 
 	const { isLoggedIn, logout } = useAuth(); // Access the login state and logout function
@@ -88,9 +89,15 @@ const Navbar = () => {
 					<ul className="nav-ul">
 						{Links.map((link) => (
 							<li onClick={() => handleLinkClick(false)} key={link.name} className="md:ml-8 text-xl md:my-0 mb-7 relative">
-								<Link to={link.link} className="text-gray-800 hover:text-gray-400 duration-500" onClick={() => handleLinkClick(true)}>
-									{link.name}
-								</Link>
+								{link.link.startsWith('http') ? (
+									<a href={link.link} className="text-gray-800 hover:text-gray-400 duration-500" target="_blank" rel="noopener noreferrer">
+										{link.name}
+									</a>
+								) : (
+									<Link to={link.link} className="text-gray-800 hover:text-gray-400 duration-500" onClick={() => handleLinkClick(true)}>
+										{link.name}
+									</Link>
+								)}
 								<div className="hover-circle"></div>
 							</li>
 						))}
@@ -102,7 +109,8 @@ const Navbar = () => {
 						// 	<button className="logout-btn" onClick={() => { logout(); handleLinkClick(true); }}>Logout</button>
 						// </Link>
 					) : (
-						<Button myClass={"login-btn-link"} clickAction={() => {handleLinkClick(true); redirectToLoginPage()
+						<Button myClass={"login-btn-link"} clickAction={() => {
+							handleLinkClick(true); redirectToLoginPage()
 						}} link="./signup" className="login-btn" text="Log in" />
 					)}
 
