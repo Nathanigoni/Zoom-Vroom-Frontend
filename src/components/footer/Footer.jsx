@@ -7,9 +7,9 @@ import { FaFacebook, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { AiFillInstagram } from "react-icons/ai";
 
 const socialIcons = [
-    { Icon: AiFillInstagram, href: "https://www.instagram.com/finclancapital" },
-    { Icon: FaLinkedin, href: "https://www.linkedin.com/company/finclancapital" },
-    { Icon: FaTwitter, href: "https://www.twitter.com/finclancapital" }
+    { Icon: AiFillInstagram, href: "https://www.instagram.com/ZoomVroomcapital" },
+    { Icon: FaLinkedin, href: "https://www.linkedin.com/company/ZoomVroomcapital" },
+    { Icon: FaTwitter, href: "https://www.twitter.com/ZoomVroomcapital" }
 ];
 
 const links = [
@@ -37,7 +37,7 @@ function Footer() {
                     <div className="footer-text flex gap-72 md:text-left items-end">
                         <div>
                             <p>Get product updates, launch info, and special deals by signing up for our newsletter.</p>
-                            <form action="https://finclancapital.us14.list-manage.com/subscribe/post?u=230c9156bebe1d2c8046ee705&amp;id=8de6f78bd8&amp;f_id=00d5a7e0f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" className="footer-input flex items-center space-x-4 mt-3" target="_blank">
+                            <form action="https://ZoomVroomcapital.us14.list-manage.com/subscribe/post?u=230c9156bebe1d2c8046ee705&amp;id=8de6f78bd8&amp;f_id=00d5a7e0f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" className="footer-input flex items-center space-x-4 mt-3" target="_blank">
 
                                 <input
                                     className="border-0 rounded py-2 px-4 focus:outline-none"

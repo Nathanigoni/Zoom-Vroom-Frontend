@@ -119,7 +119,7 @@ const Discount = () => {
                     Once the timer is up, the discount is over.<br /> so Hurry Now!
                 </p>
                 <Button
-                    link="https://bit.ly/finclan-discord"
+                    link="https://bit.ly/ZoomVroom-discord"
                     text="Join our discord group"
                     icon={<FaDiscord />}
                     style={{ backgroundColor: "#5865f2" }}

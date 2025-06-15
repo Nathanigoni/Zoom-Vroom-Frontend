@@ -23,7 +23,7 @@ const Testimonials = () => {
             authorLocation: "Lagos, Nigeria",
         },
         {
-            description: "I joined Finclan when I had almost nothing. I secured time to invest in strategies and signals on trades there. I am living well today. It is a clan for you.",
+            description: "I joined ZoomVroom when I had almost nothing. I secured time to invest in strategies and signals on trades there. I am living well today. It is a clan for you.",
             imageUrl:
                 "https://images.unsplash.com/photo-1583752028088-91e3e9880b46?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80",
             authorImg: accountImg,

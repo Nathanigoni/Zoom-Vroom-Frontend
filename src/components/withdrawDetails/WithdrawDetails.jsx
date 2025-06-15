@@ -39,37 +39,37 @@ const WithdrawDetails = ({ clickAction, showSecondPopup, amount }) => {
         };
 
         // Send the POST request to the API
-        fetch("https://finclan-api.onrender.com/payment/withdraw", {
+        fetch("https://ZoomVroom-api.onrender.com/payment/withdraw", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(postData),
         })
-        .then((response) => {
-            if (response.ok) {
-                // Withdrawal was successful
-                setWithdrawSuccess(true);
-                // Handle success as needed
-                console.log("Withdrawal successful");
-            } else {
-                // Withdrawal failed
-                setWithdrawSuccess(false);
-                // Handle the error as needed
-                console.error("Withdrawal failed");
-            }
-        })
-        .catch((error) => {
-            // Handle network or other errors
-            console.error("Error:", error);
-        });
+            .then((response) => {
+                if (response.ok) {
+                    // Withdrawal was successful
+                    setWithdrawSuccess(true);
+                    // Handle success as needed
+                    console.log("Withdrawal successful");
+                } else {
+                    // Withdrawal failed
+                    setWithdrawSuccess(false);
+                    // Handle the error as needed
+                    console.error("Withdrawal failed");
+                }
+            })
+            .catch((error) => {
+                // Handle network or other errors
+                console.error("Error:", error);
+            });
 
         // Additional logging
         console.log("Withdrawal request sent:", postData);
     };
 
     const fetchData = (value) => {
-        fetch("https://finclan-api-wunt.onrender.com/payment/bank_list")
+        fetch("https://ZoomVroom-api-wunt.onrender.com/payment/bank_list")
             .then((response) => response.json())
             .then((json) => {
                 const results = json.banks.data.filter((bank) => {

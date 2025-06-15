@@ -15,33 +15,33 @@ const NewsLetter = () => {
                     Get product updates, launch info, and special deals <br /> by signing up for my newsletter.
                 </p>
                 {/* <div className="flex flex-row"> */}
-                    {/* <input type="email"
+                {/* <input type="email"
                         placeholder="Enter your email"
                         className="px-3" />
                     <Button type="submit" text="Sign Up" /> */}
 
 
-                    <form action="https://finclancapital.us14.list-manage.com/subscribe/post?u=230c9156bebe1d2c8046ee705&amp;id=8de6f78bd8&amp;f_id=00d5a7e0f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" className="flex flex-row" target="_blank">
+                <form action="https://ZoomVroomcapital.us14.list-manage.com/subscribe/post?u=230c9156bebe1d2c8046ee705&amp;id=8de6f78bd8&amp;f_id=00d5a7e0f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" className="flex flex-row" target="_blank">
 
-                        <input
-                            className="px-3"
-                            type="email"
-                            name="EMAIL"
-                            placeholder="Enter your email"
-                            required=""
-                        />
-                        <input
-                            type="submit"
-                            name="subscribe"
-                            value="SignUp"
-                        />
+                    <input
+                        className="px-3"
+                        type="email"
+                        name="EMAIL"
+                        placeholder="Enter your email"
+                        required=""
+                    />
+                    <input
+                        type="submit"
+                        name="subscribe"
+                        value="SignUp"
+                    />
 
 
-                    </form>
+                </form>
 
 
                 {/* </div> */}
-                <p className='text-center mt-2'>You're signing up to receive emails from Finclan.</p>
+                <p className='text-center mt-2'>You're signing up to receive emails from ZoomVroom.</p>
             </div>
 
             {/* <img src={newsletter} alt="" /> */}

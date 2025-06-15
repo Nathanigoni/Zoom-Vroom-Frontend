@@ -1,4 +1,5 @@
 @import url('https://fonts.cdnfonts.com/css/helvetica-255');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -20,7 +21,7 @@
     @font-face {
         font-family: 'Garnett Regular';
         src: url('./fonts/Garnett-Regular.woff') format('woff'),
-             url('./fonts/Garnett-Regular.ttf') format('truetype');
+            url('./fonts/Garnett-Regular.ttf') format('truetype');
     }
 
     * {
@@ -33,11 +34,11 @@
     }
 
     :root {
-        --brand-color: #05444A;
+        --brand-color: #FF6F00;
         --brand-200: #FF8F4C;
         --brand-gradient: linear-gradient(to right, #FED148, #9AD3DA);
         /* Fonts */
-        --p-fonts: 'Helvetica', sans-serif;
+        --p-fonts: 'Garnett Regular', sans-serif;
         --heading-fonts: "Garnett Semibold";
 
         /* Primary */
@@ -45,14 +46,14 @@
         --bg-brand: #9AD3DA;
         --bg-grey: #cccccc;
         --bg-default: #dbdbdb48;
-        --bg-input: #AAF2F21A;
+        --bg-input: #ff6f000a;
         /* Button */
-        --button-brand: #00aaa8;
+        --button-brand: #FF6F00;
         --button-secondary: #5865f2;
 
         /* Text */
         --text-black: #000000;
-        --text-brand: #00aaa8;
+        --text-brand: #FF6F00;
         --text-brand-dark: #05444a;
         --text-grey: #B3B3B3;
         --text-dark: #666666;
@@ -70,7 +71,7 @@
         background: var(--button-brand);
         color: var(--text-white);
         border: none;
-        border-radius: 8px;
+        border-radius: 30px;
         display: flex;
         align-items: center;
         gap: 5px;
@@ -88,9 +89,9 @@
         border: none;
     }
 
-    input:focus-visible{
+    input:focus-visible {
         outline: none;
-        
+
     }
 
     button svg {

@@ -33,7 +33,7 @@ const NewPassword = () => {
         };
 
         // Replace 'your_api_endpoint' with your actual API endpoint
-        fetch('https://finclan-api-wunt.onrender.com/user/reset_password', {
+        fetch('https://ZoomVroom-api-wunt.onrender.com/user/reset_password', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

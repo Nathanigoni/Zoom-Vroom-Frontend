@@ -19,7 +19,7 @@
 }
 
 :root {
-  --brand-color: #05444A;
+  --brand-color: #FF6F00;
   --brand-200: #FF8F4C;
   /* Fonts */
   --p-fonts: 'Helvetica', sans-serif;
@@ -32,7 +32,7 @@
   --bg-default: #dbdbdb48;
   --bg-input: #AAF2F21A;
   /* Button */
-  --button-brand: #00aaa8;
+  --button-brand: #FF6F00;
   --button-secondary: #5865f2;
 
   /* Text */

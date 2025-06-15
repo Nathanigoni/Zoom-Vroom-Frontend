@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
 import './affiliate.css'
 import affiliate from '../../assets/affiliate.png'
 import Button from './../../components/button/Button';
@@ -7,7 +7,7 @@ import { useLocation, useHistory } from 'react-router-dom'; // Import useLocatio
 
 
 
-const Affiliate = () =>{
+const Affiliate = () => {
     const { user, logout } = useAuth(); // Use your authentication context to access user data
     // const location = useLocation(); // Get the current location
     const history = useHistory();
@@ -24,11 +24,11 @@ const Affiliate = () =>{
     //     }
     // }, [user, history]);
 
-    return(
+    return (
         <div className="affiliate-conatiner">
             <div className="affiliate-box">
                 <img alt="" src={affiliate} />
-                <h3 className="big">Finclan affiliate program</h3>
+                <h3 className="big">ZoomVroom affiliate program</h3>
                 <p>When you sign up, you will get a special link that you can share with your friends. If <br />someone purchases a community spot or buys a course through that link, you will get 5%.</p>
                 <Button link="/Dashboard" text="Join" />
             </div>

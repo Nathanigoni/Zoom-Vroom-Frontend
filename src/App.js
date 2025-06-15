@@ -1,12 +1,12 @@
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
 import Index from './pages/home/Index';
-import Course from './pages/course/Course';
-import Mentorship from './pages/mentorship/Mentorship';
+// import Course from './pages/course/Course';
+// import Mentorship from './pages/mentorship/Mentorship';
 // import './App.css'
 import Navbar from './components/navbar/Navbar';
 import Footer from './components/footer/Footer';
 import Login from './pages/login/Login';
-import FinclanAffiliate from './pages/finclanAffiliate/FinclanAffiliate'
+// import ZoomVroomAffiliate from './pages/ZoomVroomAffiliate/ZoomVroomAffiliate'
 import Payment from './pages/paymenet/Payment';
 import UsdtPay from './pages/usdtPay/UsdtPay';
 import Profile from './pages/profile/Profile';
@@ -36,18 +36,15 @@ function App() {
           <Navbar />
           <Switch>
             <Route exact path="/" component={Index} />
-            <Route path="/Course" component={Course} />
-            <Route path="/Mentorship" component={Mentorship} />
-            <Route path="/FinclanAffiliate" component={FinclanAffiliate} />
             <Route path="/signup" component={Login} />
             <Route path="/Payment" component={Payment} />
             <Route path="/UsdtPay" component={UsdtPay} />
             <Route path="/Profile" component={Profile} />
             <Route path="/Dashboard" component={Dashboard} />
-            <Route path="/Email-Confirm" component={Subscribe}/>
-            <Route path="/Reset-Password" component={ResetPassword}/>
-            <Route path="/Pricing" component={Pricing}/>
-            <Route path="/Change-Password" component={NewPassword}/>
+            <Route path="/Email-Confirm" component={Subscribe} />
+            <Route path="/Reset-Password" component={ResetPassword} />
+            {/* <Route path="/Pricing" component={Pricing}/> */}
+            <Route path="/Change-Password" component={NewPassword} />
             {/* <Route path="/PaystackHook" component={PaystackHook}/> */}
           </Switch>
           <Footer />
@@ -68,7 +65,7 @@ export default App;
 // import Navbar from './components/navbar/Navbar';
 // import Footer from './components/footer/Footer';
 // import Login from './pages/login/Login';
-// import FinclanAffiliate from './pages/finclanAffiliate/FinclanAffiliate';
+// import ZoomVroomAffiliate from './pages/ZoomVroomAffiliate/ZoomVroomAffiliate';
 // import Payment from './pages/paymenet/Payment';
 // import UsdtPay from './pages/usdtPay/UsdtPay';
 // import Profile from './pages/profile/Profile';
@@ -85,7 +82,7 @@ export default App;
 //           <Route exact path="/" component={Index} />
 //           <Route path="/Course" component={Course} />
 //           <Route path="/Mentorship" component={Mentorship} />
-//           <Route path="/FinclanAffiliate" component={FinclanAffiliate} />
+//           <Route path="/ZoomVroomAffiliate" component={ZoomVroomAffiliate} />
 //           <Route path="/signup" component={Login} />
 //           <Route path="/Payment" component={Payment} />
 //           <Route path="/UsdtPay" component={UsdtPay} />

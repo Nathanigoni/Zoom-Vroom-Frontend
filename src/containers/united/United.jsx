@@ -52,10 +52,10 @@ function United() {
                             </span>
                             <h3 className="course-title mt-3">{item.title}</h3>
                             <p className="course-detatils mb-6 mt-2">{item.description}</p>
-                            <a href="mailto:finclancapital@gmail.com" target="_blank" rel="noreferrer noopener">
+                            <a href="mailto:ZoomVroomcapital@gmail.com" target="_blank" rel="noreferrer noopener">
                                 <button>Get Package</button>
                             </a>
-                            {/* <Button to="mailto:finclancapital@gmail.com" text="Get Package" /> */}
+                            {/* <Button to="mailto:ZoomVroomcapital@gmail.com" text="Get Package" /> */}
 
                         </div>
                     </div>

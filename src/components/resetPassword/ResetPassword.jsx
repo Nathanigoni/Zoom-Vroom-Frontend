@@ -24,7 +24,7 @@ const ResetPassword = () => {
         };
 
         // Replace 'your_api_endpoint' with your actual API endpoint
-        fetch('https://finclan-api-wunt.onrender.com/user/reset_password_email', {
+        fetch('https://ZoomVroom-api-wunt.onrender.com/user/reset_password_email', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -62,30 +62,30 @@ const ResetPassword = () => {
             };
 
             // Replace 'your_api_endpoint' with your actual API endpoint
-            fetch('https://finclan-api-wunt.onrender.com/user/reset_password_email', {
+            fetch('https://ZoomVroom-api-wunt.onrender.com/user/reset_password_email', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify(data),
             })
-            .then((response) => {
-                if (response.ok) {
-                    return response.json();
-                } else {
-                    throw new Error('API Error');
-                }
-            })
-            .then((data) => {
-                console.log('API Response:', data);
-                localStorage.setItem('passEmail', email);
-                setCodesMatch(true);
-                openNewPage();
-            })
-            .catch((error) => {
-                console.error('API Error:', error.message);
-                // Handle errors here
-            });
+                .then((response) => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        throw new Error('API Error');
+                    }
+                })
+                .then((data) => {
+                    console.log('API Response:', data);
+                    localStorage.setItem('passEmail', email);
+                    setCodesMatch(true);
+                    openNewPage();
+                })
+                .catch((error) => {
+                    console.error('API Error:', error.message);
+                    // Handle errors here
+                });
         } else {
             // Codes do not match, show an alert
             alert('Wrong code entered. Please try again.');

@@ -10,11 +10,11 @@ import { useHistory } from 'react-router-dom';
 const Navbar = () => {
 	const Links = [
 		{ name: 'Home', link: '/' },
-		{ name: 'Courses', link: '/Course' },
-		{ name: 'Pricing', link: '/Pricing' },
-		{ name: 'Mentorship', link: '/Mentorship' },
-		{ name: 'Finclan Affiliate', link: '/FinclanAffiliate' },
-		{ name: 'Finclan Signals', link: 'https://paystack.com/pay/finclan-signals' },
+		// { name: 'Courses', link: '/Course' },
+		// { name: 'Pricing', link: '/Pricing' },
+		// { name: 'Mentorship', link: '/Mentorship' },
+		// { name: 'ZoomVroom Affiliate', link: '/ZoomVroomAffiliate' },
+		// { name: 'ZoomVroom Signals', link: 'https://paystack.com/pay/ZoomVroom-signals' },
 	];
 
 	const { isLoggedIn, logout } = useAuth(); // Access the login state and logout function
@@ -76,7 +76,7 @@ const Navbar = () => {
 
 	return (
 		<div className={`navbar__ w-full top-0 left-0 fixed ${showNavbar ? ' shadow-md ' : ''} ${open ? 'shadow_' : 'shadow-md'}`}>
-			<div className="nav__ md:flex items-center justify-between bg-white py-4 md:px-20 px-7">
+			<div className="nav__ md:flex items-center justify-between bg-white py-4 md:px-52 px-7">
 				<div className="font-bold text-2xl cursor-pointer flex items-center">
 					<Link to="/" onClick={handleLinkClick}>
 						<img src={logo} alt="logo" />
@@ -103,17 +103,24 @@ const Navbar = () => {
 						))}
 					</ul>
 
-					{isLoggedIn || authToken ? (
-						<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./signup" className="login-btn" text="Log out" />
-						// <Link>
-						// 	<button className="logout-btn" onClick={() => { logout(); handleLinkClick(true); }}>Logout</button>
-						// </Link>
-					) : (
-						<Button myClass={"login-btn-link"} clickAction={() => {
-							handleLinkClick(true); redirectToLoginPage()
-						}} link="./signup" className="login-btn" text="Log in" />
-					)}
+					<div class="flex gap-4 items-center justify-center md:justify-end">
+						{isLoggedIn || authToken ? (
+							<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./signup" className="login-btn" text="Log out" />
+							// <Link>
+							// 	<button className="logout-btn" onClick={() => { logout(); handleLinkClick(true); }}>Logout</button>
+							// </Link>
+						) : (
+							<>
+								<Button myClass={"login-btn-link"} clickAction={() => {
+									handleLinkClick(true);
+								}} link="/" className="login-btn download-btn" text="Download App" />
+								<Button myClass={"login-btn-link"} clickAction={() => {
+									handleLinkClick(true); redirectToLoginPage()
+								}} link="./signup" className="login-btn" text="Log in" />
+							</>
+						)}
 
+					</div>
 					{/* {isLoggedIn ? (
 						<Button myClass={"login-btn-link"} clickAction={logout} className="login-btn" text="Logout" />
 					) : (
@@ -178,7 +185,7 @@ export default Navbar;
 // 				<a href="/#">Home</a>
 // 				<a href="/#">Course</a>
 // 				<a href="/#">Mentorship</a>
-// 				<a href="/#">Finclan Affiliate</a>
+// 				<a href="/#">ZoomVroom Affiliate</a>
 // 			</nav>
 // 			<a href="/#" className="login-btn">
 // 				<Button text="Login"/>

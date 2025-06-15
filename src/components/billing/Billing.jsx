@@ -16,7 +16,7 @@ const Billing = () => {
         const fetchBillingDetails = async () => {
             try {
                 const authToken = localStorage.getItem('authToken');
-                const billingUrl = 'https://finclan-api-wunt.onrender.com/user/profile';
+                const billingUrl = 'https://ZoomVroom-api-wunt.onrender.com/user/profile';
 
                 const response = await fetch(billingUrl, {
                     method: 'POST',
@@ -64,7 +64,7 @@ const Billing = () => {
                 const authToken = localStorage.getItem('authToken');
                 const bankCode = localStorage.getItem('selectedBankCode');
                 const bankName = localStorage.getItem('bankName');
-                const updateBillingUrl = 'https://finclan-api-wunt.onrender.com/user/update/billing';
+                const updateBillingUrl = 'https://ZoomVroom-api-wunt.onrender.com/user/update/billing';
 
                 const response = await fetch(updateBillingUrl, {
                     method: 'PUT',

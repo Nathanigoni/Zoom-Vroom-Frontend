@@ -10,19 +10,11 @@ import Loader from './../loader/Loader';
 
 
 function LoginForm({ onLoginSuccess }) {
-    const options = [
-        {
-            text: 'Finclan Affiliate',
-        },
-        {
-            // icon: crypt,
-            text: 'Finclan Membership',
-        },
-    ];
 
     const [showSignUp, setShowSignUp] = useState(false);
     const [fullName, setFullName] = useState("");
     const [email, setEmail] = useState("");
+    const [phoneNumber, setPhoneNumber] = useState("");
     const [password, setPassword] = useState("");
     const [isPasswordTooShort, setIsPasswordTooShort] = useState(false);
     const [signupError, setSignupError] = useState(null);
@@ -72,6 +64,10 @@ function LoginForm({ onLoginSuccess }) {
 
     function handleEmailChange(event) {
         setEmail(event.target.value);
+    }
+
+    function handlePhoneNumberChange(event) {
+        setPhoneNumber(event.target.value);
     }
 
     function handlePasswordChange(event) {
@@ -203,14 +199,15 @@ function LoginForm({ onLoginSuccess }) {
             const signupData = {
                 fullName,
                 email,
+                phoneNumber,
                 password,
             };
 
-            if (storedMembershipOption === 'Finclan Community') {
+            if (storedMembershipOption === 'ZoomVroom Community') {
                 signupData.membership_type = 'member';
                 signupData.subscription = 'community_member';
             }
-            else if (storedMembershipOption === 'Finclan Affiliate') {
+            else if (storedMembershipOption === 'ZoomVroom Affiliate') {
                 signupData.membership_type = 'non_member';
                 delete signupData.fullName;
                 delete signupData.subscription;
@@ -222,7 +219,7 @@ function LoginForm({ onLoginSuccess }) {
 
             // console.log('data', signupData)
 
-            const signupUrl = 'https://finclan-api-wunt.onrender.com/auth/signup';
+            const signupUrl = 'https://zoom-vroom-backend-api-gateway.onrender.com/User/register';
 
             const response = await fetch(signupUrl, {
                 method: 'POST',
@@ -234,48 +231,22 @@ function LoginForm({ onLoginSuccess }) {
 
 
 
-            if (response.ok && storedMembershipOption === 'Finclan Community') {
+            if (response.status === 201 || response.ok) {
                 const responseData = await response.json();
                 console.log('Signup successful');
-                // console.log('Sent Data', signupData)
                 // console.log('Response data:', responseData.token);
-                localStorage.setItem('userToken', responseData.token);
+                // localStorage.setItem('userToken', responseData.token);
                 setSignupError(null);
+                setShowSignUp(false); // Switch to login form
                 setAlertType("success");
-                setShowPayOtion(true)
-                // setShowSignUp(false)
-                setShowForm(false)
                 setAlertMessage("Signup successful. Now make payment");
                 setShowAlert(true);
-                console.log('Succes')
 
-                // Reset showAlert to false after displaying the alert
-                setTimeout(() => {
-                    setShowAlert(false);
-                }, 5000);
-            }
-            else if (response.ok && storedMembershipOption === 'Finclan Affiliate') {
-                const responseData = await response.json();
-                console.log('Signup successful');
-                // console.log('Sent Data', signupData)
-                // console.log('Response data:', responseData.token);
-                localStorage.setItem('userToken', responseData.token);
-                setSignupError(null);
-                setAlertType("success");
-                setShowPayOtion(false)
-                setShowSignUp(false);
-                setShowForm(true);
-                // console.log('Success')
-                setAlertMessage("Signup successful. Now Login");
-                setShowAlert(true);
-
-                // Reset showAlert to false after displaying the alert
                 setTimeout(() => {
                     setShowAlert(false);
                 }, 5000);
             }
             else {
-                // console.log('data', signupData)
                 const errorData = await response.json();
                 console.error('Signup error:', errorData);
                 setSignupError(errorData.message);
@@ -316,7 +287,7 @@ function LoginForm({ onLoginSuccess }) {
             };
 
             // Replace the URL with your login API endpoint
-            const loginUrl = 'https://finclan-api-wunt.onrender.com/auth/login';
+            const loginUrl = 'https://zoom-vroom-backend-api-gateway.onrender.com/User/login';
 
             const response = await fetch(loginUrl, {
                 method: 'POST',
@@ -327,38 +298,17 @@ function LoginForm({ onLoginSuccess }) {
             });
 
             if (response.ok) {
-                // Login successful, fetch user's full name, email, and password
-                const userData = await response.json();
-                const authToken = userData.token;
+                // Login successful, backend returns JWT token as plain text
+                const authToken = await response.text();
+                console.log('Login successful', authToken);
                 // Store the token in localStorage
                 localStorage.setItem('authToken', authToken);
 
-                const { fullName, email, password } = userData.user;
+                // Optionally, you can fetch user details here if needed
 
-                // Store user details in localStorage
-                localStorage.setItem('fullName', fullName);
-                localStorage.setItem('email', email);
-                localStorage.setItem('password', password);
-
-                // Redirect to the profile page
-                if (userData.user.membership_type === "non_member") {
-                    // localStorage.setItem('userRole', JSON.stringify([userData.user.membership_type]));
-                    localStorage.setItem('userRole', "non_member");
-                    login();
-                    history.push('/Dashboard');
-                }
-                else if (userData.user.membership_type === "member") {
-                    // localStorage.setItem('userRole', JSON.stringify([userData.user.membership_type]));
-                    localStorage.setItem('userRole', "member");
-                    login();
-                    history.push('/Profile');
-                }
-                // console.log('Login successful');
-                login(); // Call the login function to set isLoggedIn to true
+                login();
+                history.push('/dashboard');
                 setLoginError(null);
-
-                // Trigger the callback to display the success alert in the parent component
-                // onLoginSuccess();
             } else {
                 // Handle login errors
                 const errorData = await response.json();
@@ -421,7 +371,7 @@ function LoginForm({ onLoginSuccess }) {
             {showForm && (
                 <div className={`form ${showSignUp ? "signup" : "login"}`}>
                     <div className="form-content">
-                        <h2>{showSignUp ? "Sign up to Finclan." : "Login to Finclan."}</h2>
+                        <h2>{showSignUp ? "Sign up to ZoomVroom." : "Login to ZoomVroom."}</h2>
                         <form action="/profile">
                             {showSignUp && (
                                 <>
@@ -434,7 +384,7 @@ function LoginForm({ onLoginSuccess }) {
                                                 className="input"
                                                 value={fullName}
                                                 onChange={handleFullNameChange}
-                                                autoComplete="username"
+                                                autoComplete="name"
                                             />
                                         </div>
                                     </div>
@@ -454,47 +404,52 @@ function LoginForm({ onLoginSuccess }) {
                                             </div>
                                         </div>
                                         <div className="input-container-col">
-                                            <p className="label_ pl-2">Password</p>
+                                            <p className="label_ pl-2">Phone Number</p>
                                             <div
-                                                className={`field input-field`} style={passwordFieldStyle}
+                                                className={`field input-field`}
+                                            // style={passwordFieldStyle}
                                             >
                                                 <input
-                                                    type="password"
-                                                    placeholder="*************"
+                                                    type="text"
+                                                    placeholder="Enter your phone number"
                                                     className={`password`}
-                                                    value={password}
-                                                    onChange={handlePasswordChange}
-                                                    autoComplete="current-password"
+                                                    value={phoneNumber}
+                                                    onChange={handlePhoneNumberChange}
+                                                    autoComplete="tel"
                                                 />
-                                                <i
-                                                    className="bx bx-hide eye-icon"
-                                                    onClick={togglePasswordVisibility}
-                                                ></i>
+
                                             </div>
-                                            {isPasswordTooShort && password.length > 0 && (
+                                            {/* {isPasswordTooShort && password.length > 0 && (
                                                 <div className="error-message">
                                                     <p>Password must be at least 8 characters</p>
                                                 </div>
-                                            )}
+                                            )} */}
                                         </div>
                                     </div>
 
                                     <div className="input-container" style={{ "height": "75px" }}>
-                                        <p className="label_ pl-2" style={{ "marginBottom": "-0.5rem" }}>Membership Type</p>
-                                        <div className={`select-menu ${isActive ? 'active' : ''}`}>
-                                            <div className="select-btn" onClick={() => setIsActive(!isActive)}>
-                                                <span className="sBtn-text">{selectedMembership}</span>
-                                                <i className="bx bx-chevron-down"></i>
-                                            </div>
-                                            <ul className="options">
-                                                {options.map((option, index) => (
-                                                    <li className="option" key={index} onClick={() => handleOptionClick(option.text)}>
-                                                        <span className="option-text">{option.text}</span>
-                                                        <img src={option.icon} alt="" />
-                                                    </li>
-                                                ))}
-                                            </ul>
+                                        <p className="label_ pl-2">Password</p>
+                                        <div
+                                            className={`field input-field`} style={passwordFieldStyle}
+                                        >
+                                            <input
+                                                type="password"
+                                                placeholder="*************"
+                                                className={`password`}
+                                                value={password}
+                                                onChange={handlePasswordChange}
+                                                autoComplete="current-password"
+                                            />
+                                            <i
+                                                className="bx bx-hide eye-icon"
+                                                onClick={togglePasswordVisibility}
+                                            ></i>
                                         </div>
+                                        {isPasswordTooShort && password.length > 0 && (
+                                            <div className="error-message">
+                                                <p>Password must be at least 8 characters</p>
+                                            </div>
+                                        )}
                                     </div>
                                 </>
                             )}
@@ -567,11 +522,11 @@ function LoginForm({ onLoginSuccess }) {
 
                         <div className="form-link">
                             <span>
-                                {showSignUp ? "Already have an account? " : "If you do not have an account, "}
+                                {showSignUp ? "Already have an account? " : "If you do not have an account click "}
                                 <a href="#/" className="link signup-link" onClick={toggleForm}>
-                                    {showSignUp ? "Login" : "purchase"}
+                                    {showSignUp ? "Login" : "here"}
                                 </a>
-                                {showSignUp ? "" : " a finclan community plan "}
+                                {showSignUp ? "" : " to sign up."}
                             </span>
                             <br />
                             <a href="/Reset-Password">Forgot Password?</a>

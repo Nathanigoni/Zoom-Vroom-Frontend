@@ -1,10 +1,10 @@
 import React from 'react';
 import Affiliate from '../../containers/affiliate/Affiliate'
 
-const FinclanAffiliate = () =>{
-    return(
+const ZoomVroomAffiliate = () => {
+    return (
         <Affiliate />
     );
 }
 
-export default FinclanAffiliate;
+export default ZoomVroomAffiliate;

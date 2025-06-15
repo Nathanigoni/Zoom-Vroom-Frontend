@@ -22,7 +22,7 @@ const Referral = () => {
             const data = {
                 token: authToken
             }
-            const response = await fetch('https://finclan-api-wunt.onrender.com/user/referral_link', {
+            const response = await fetch('https://ZoomVroom-api-wunt.onrender.com/user/referral_link', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

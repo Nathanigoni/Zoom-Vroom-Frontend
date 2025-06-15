@@ -9,7 +9,7 @@ const BankResult = ({ results, setResults, result }) => {
     const [selectedBankCode, setSelectedBankCode] = useState(''); // State to store the selected bank code
 
     const fetchData = (value) => {
-        fetch('https://finclan-api-wunt.onrender.com/payment/bank_list')
+        fetch('https://ZoomVroom-api-wunt.onrender.com/payment/bank_list')
             .then((response) => response.json())
             .then((json) => {
                 const results = json.banks.data.filter((bank) => {

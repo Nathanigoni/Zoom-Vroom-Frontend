@@ -29,8 +29,8 @@ const Profile = () => {
     useEffect(() => {
         if (!user) {
             const authToken = localStorage.getItem('authToken');
-            const profileAccess = localStorage.getItem('userRole');
-            if (!authToken || profileAccess === 'non_member') {
+            // const profileAccess = localStorage.getItem('userRole');
+            if (!authToken) {
                 setIsRedirecting(true);
                 console.log('not a user')
                 history.push('/signup');

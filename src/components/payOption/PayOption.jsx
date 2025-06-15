@@ -24,7 +24,7 @@ const PayOption = ({ email, updatePaymentStatus, selectedOption, selectedPrice }
     const formattedPrice = selectedPrice ? selectedPrice.toLocaleString('en-US') : null;
 
     const handleOptionClick = (optionText) => {
-        if (optionText === 'Finclan Affilate' || optionText === 'Naira') {
+        if (optionText === 'ZoomVroom Affilate' || optionText === 'Naira') {
             setTimeout(() => {
                 setShowModal(true);
                 // Set autoClickButton to true after a delay of 3 seconds

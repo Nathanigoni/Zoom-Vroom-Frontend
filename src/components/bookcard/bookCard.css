@@ -1,0 +1,124 @@
+.maipa-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem 2rem;
+}
+
+.maipa-card-box {
+    /* width: 100%; */
+    max-width: 1300px;
+    background: #efddb9;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    padding: 0 3rem;
+    border-radius: 15px;
+}
+
+.maipa-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.maipa-card-content img {
+    width: 150px;
+}
+
+.maipa-card-box-img {
+    width: 45%;
+    height: auto;
+}
+
+.maipa-card p {
+    color: black;
+    font-size: 1.2rem;
+}
+
+.maipa-card h1 {
+    font-size: 3rem;
+    color: black;
+}
+
+.maipa-card span {
+    color: var(--brand-color);
+}
+
+.maipa-card-box a {
+    display: flex;
+    align-items: center;
+    background: var(--brand-color);
+    color: white;
+    gap: 0.3rem;
+    padding: 0.8rem 2rem;
+    align-self: flex-start;
+    border-radius: 10px;
+}
+
+.maipa-card-box button {
+    background: unset !important;
+    color: black;
+    font-family: var(--subHeading-font);
+    font-weight: 400;
+    padding: unset !important;
+}
+
+.maipa-card-box-img-sm {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .maipa-card h1 {
+        font-size: 2rem;
+        color: black;
+    }
+
+    .maipa-card p {
+        font-size: 1rem;
+    }
+
+    .maipa-card-content {
+        gap: 1.4rem;
+    }
+
+}
+
+@media (max-width: 900px) {
+    .maipa-card-box-img {
+        display: none;
+    }
+
+    .maipa-card-box-img-sm {
+        display: block;
+        width: 90%;
+    }
+
+    .maipa-card-box {
+        flex-direction: column;
+    }
+
+    .maipa-card-box {
+        padding: 3rem 3rem 0 3rem;
+    }
+
+}
+
+@media (max-width: 420px) {
+    .maipa-card-box {
+        padding: 2.5rem 1.5rem 0 1.5rem;
+    }
+
+    .maipa-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .maipa-card-box-img-sm {
+        display: block;
+        width: 115%;
+    }
+
+    .maipa-card-box a {
+        padding: 0.8rem 1rem;
+    }
+}

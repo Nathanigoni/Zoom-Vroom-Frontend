@@ -53,9 +53,9 @@ hover-circle {
     display: block;
     position: relative;
     z-index: 1000;
-    background: linear-gradient(270deg, rgba(154, 211, 218, 0) 1.45%, #9AD3DA 51.45%, rgba(154, 211, 218, 0) 101.61%);
+    background: linear-gradient(270deg, rgba(154, 211, 218, 0) 1.45%, #FF6F00 51.45%, rgba(154, 211, 218, 0) 101.61%);
+    /* background: linear-gradient(270deg, rgba(154, 211, 218, 0) 1.45%, #9AD3DA 51.45%, rgba(154, 211, 218, 0) 101.61%); */
 }
-
 
 body {
     transition: background-color 0.5s ease-in-out;
@@ -96,6 +96,13 @@ body {
     transform: translateX(-50%) scale(1);
     width: 9px;
     height: 9px;
+}
+
+button.download-btn{
+    border: 1px solid var(--brand-color);
+    background-color: transparent;
+    color: var(--brand-color);
+    border-radius: 30px;
 }
 
 /* .nav li {

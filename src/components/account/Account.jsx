@@ -9,7 +9,7 @@ const Account = () => {
     const [editedDetails2, setEditedDetails2] = useState('');
     const [editedIndex, setEditedIndex] = useState(-1);
     const [showDeletePopup, setShowDeletePopup] = useState(false);
-    const [ fullName, setFullName] = useState(localStorage.getItem('fullName') || 'John James');
+    const [fullName, setFullName] = useState(localStorage.getItem('fullName') || 'John James');
     const [oldPassword, setOldPassword] = useState(''); // New state for old password
     const [newPassword, setNewPassword] = useState(''); // New state for new password
 
@@ -55,7 +55,7 @@ const Account = () => {
         } else if (editedIndex === 2) {
             try {
                 const authToken = localStorage.getItem('authToken');
-                const updatePasswordUrl = 'https://finclan-api-wunt.onrender.com/user/update/password';
+                const updatePasswordUrl = 'https://ZoomVroom-api-wunt.onrender.com/user/update/password';
 
                 const response = await fetch(updatePasswordUrl, {
                     method: 'PUT',
@@ -95,7 +95,7 @@ const Account = () => {
     const handleDeleteConfirm = async () => {
         try {
             const authToken = localStorage.getItem('authToken');
-            const deleteAccountUrl = 'https://finclan-api-wunt.onrender.com/user/delete/user';
+            const deleteAccountUrl = 'https://ZoomVroom-api-wunt.onrender.com/user/delete/user';
 
             const response = await fetch(deleteAccountUrl, {
                 method: 'POST',
@@ -123,7 +123,7 @@ const Account = () => {
     const updateFullNameAPI = async (newFullName) => {
         try {
             const authToken = localStorage.getItem('authToken');
-            const updateFullNameUrl = 'https://finclan-api-wunt.onrender.com/user/update/profile';
+            const updateFullNameUrl = 'https://ZoomVroom-api-wunt.onrender.com/user/update/profile';
 
             const response = await fetch(updateFullNameUrl, {
                 method: 'PUT',
@@ -160,7 +160,7 @@ const Account = () => {
                     <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" class="fill-current opacity-75 h-4 w-4"><path d="M12.95 10.707l.707-.707L8 4.343 6.586 5.757 10.828 10l-4.242 4.243L8 15.657l4.95-4.95z"></path></svg>
                 </div> */}
 
-                <Alert/>
+                <Alert />
 
                 <div className='account-box'>
                     <h3 className='big'>Account</h3>
@@ -205,7 +205,7 @@ const Account = () => {
             {showDeletePopup && (
                 <div className='popup-container'>
                     <div className='popup popup-p'>
-                        <p>Are you sure you want to delete your Finclan community account? You will not have access to our resources after this.</p>
+                        <p>Are you sure you want to delete your ZoomVroom community account? You will not have access to our resources after this.</p>
                         <div className='popup-buttons'>
                             <button onClick={handleDeleteConfirm}>Continue</button>
                             <button onClick={handleDeleteCancel}>Go Back</button>
@@ -365,7 +365,7 @@ export default Account;
 //     const handleDeleteConfirm = async () => {
 //         try {
 //             const authToken = localStorage.getItem('authToken'); // Get the authentication token
-//             const deleteAccountUrl = 'https://finclan-api-wunt.onrender.com/user/delete/user'; // Replace with your API endpoint for account deletion
+//             const deleteAccountUrl = 'https://ZoomVroom-api-wunt.onrender.com/user/delete/user'; // Replace with your API endpoint for account deletion
 
 //             const response = await fetch(deleteAccountUrl, {
 //                 method: 'DELETE', // Change the method to DELETE
@@ -403,7 +403,7 @@ export default Account;
 //     const updateFullName = async (newFullName) => {
 //         try {
 //             const authToken = localStorage.getItem('authToken'); // Get the authentication token
-//             const updateFullNameUrl = 'https://finclan-api-wunt.onrender.com/user/update/profile'; // Replace with your API endpoint
+//             const updateFullNameUrl = 'https://ZoomVroom-api-wunt.onrender.com/user/update/profile'; // Replace with your API endpoint
 
 //             const response = await fetch(updateFullNameUrl, {
 //                 method: 'PUT', // Change the method to PUT
@@ -484,7 +484,7 @@ export default Account;
 //             {showDeletePopup && (
 //                 <div className='popup-container'>
 //                     <div className='popup popup-p'>
-//                         <p>Are you sure you want to delete your Finclan community account? you will not have access to our resources after this.</p>
+//                         <p>Are you sure you want to delete your ZoomVroom community account? you will not have access to our resources after this.</p>
 //                         <div className='popup-buttons'>
 //                             <button onClick={handleDeleteConfirm}>Continue</button>
 //                             <button onClick={handleDeleteCancel}>Go Back</button>
