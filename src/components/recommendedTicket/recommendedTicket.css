@@ -1,0 +1,46 @@
+.tickets-container {
+    padding: 2rem;
+    background-color: #f9f9f9;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin: 2rem auto;
+    max-width: 1000px;
+}
+
+.tickets-container h2 {
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+.tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tickets-table th,
+.tickets-table td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.tickets-table th {
+    background-color: #f1f1f1;
+    color: #555;
+}
+
+.ticket-id {
+    font-size: 0.85rem;
+    font-family: monospace;
+    color: #888;
+}
+
+.loading {
+    font-size: 1.2rem;
+    color: #666;
+    text-align: center;
+}

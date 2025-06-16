@@ -286,7 +286,6 @@ function LoginForm({ onLoginSuccess }) {
                 password,
             };
 
-            // Replace the URL with your login API endpoint
             const loginUrl = 'https://zoom-vroom-backend-api-gateway.onrender.com/User/login';
 
             const response = await fetch(loginUrl, {
@@ -298,57 +297,44 @@ function LoginForm({ onLoginSuccess }) {
             });
 
             if (response.ok) {
-                // Login successful, backend returns JWT token as plain text
-                const authToken = await response.text();
-                console.log('Login successful', authToken);
-                // Store the token in localStorage
-                localStorage.setItem('authToken', authToken);
+                const data = await response.json();
+                console.log('Login successful', data);
 
-                // Optionally, you can fetch user details here if needed
+                // ✅ Save all returned user data to localStorage
+                localStorage.setItem('user', JSON.stringify(data)); // This stores the full object
+                localStorage.setItem('authToken', data.token); // Optional if you still want it separately
+                localStorage.setItem('userId', data.id);
+                localStorage.setItem('userEmail', data.email);
+                localStorage.setItem('userFullName', data.fullName);
 
                 login();
                 history.push('/dashboard');
                 setLoginError(null);
             } else {
-                // Handle login errors
                 const errorData = await response.json();
                 setLoginError(errorData.message);
 
                 if (errorData.message === 'Invalid password') {
                     setAlertType("caution");
                     setAlertMessage("Password incorrect.");
-                    setShowAlert(true);
-                }
-
-                else if (errorData.message === 'Email not found') {
+                } else if (errorData.message === 'Email not found') {
                     setAlertType("caution");
-                    setAlertMessage(" Email not found.");
-                    setShowAlert(true);
-                }
-
-                else if (errorData.message === 'Please make payment first') {
+                    setAlertMessage("Email not found.");
+                } else if (errorData.message === 'Please make payment first') {
                     setAlertType("caution");
                     setAlertMessage("Please make payment.");
-                    setShowAlert(true);
-                }
-
-                else if (errorData.message === 'Payment failed') {
+                } else if (errorData.message === 'Payment failed') {
                     setAlertType("error");
                     setAlertMessage("Unable to make payment.");
-                    setShowAlert(true);
-                }
-
-                else if (errorData.message === 'Input email first') {
+                } else if (errorData.message === 'Input email first') {
                     setAlertType("caution");
                     setAlertMessage("Input email first.");
-                    setShowAlert(true);
-                }
-
-                else {
+                } else {
                     setAlertType("error");
                     setAlertMessage("An error occurred while logging in.");
-                    setShowAlert(true);
                 }
+
+                setShowAlert(true);
             }
         } catch (error) {
             console.error('Login error:', error);
@@ -358,12 +344,10 @@ function LoginForm({ onLoginSuccess }) {
             setShowAlert(true);
         } finally {
             setIsLoading(false);
-            // Reset showAlert to false when login process is complete
-            setTimeout(() => {
-                setShowAlert(false);
-            }, 5000);
+            setTimeout(() => setShowAlert(false), 5000);
         }
     }
+
 
 
     return (

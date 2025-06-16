@@ -6,6 +6,8 @@ import ico3 from '../../assets/ico3.png';
 import page from '../../assets/ArrowNext.svg';
 import Withdraw from '../withdraw/Withdraw';
 import WithdrawDetails from './../withdrawDetails/WithdrawDetails';
+import { useHistory } from 'react-router-dom';
+
 
 const Details = () => {
     const [showWithdrawPopup, setShowWithdrawPopup] = useState(false);
@@ -24,49 +26,65 @@ const Details = () => {
         savedTicket: false
     });
 
+    const history = useHistory();
+
     useEffect(() => {
-        // Fetch myTicket count
-        setLoading(prev => ({...prev, myTicket: true}));
-        fetch('/api/my-tickets/count') // Replace with your actual API endpoint
-            .then(response => response.json())
+        const userId = localStorage.getItem("userId");
+        const token = localStorage.getItem("authToken");
+
+        // My & Saved Tickets (combined)
+        setLoading(prev => ({ ...prev, myTicket: true, savedTicket: true }));
+        fetch(`https://zoom-vroom-backend-api-gateway.onrender.com/tickets/user/${userId}`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+        })
+            .then(res => res.json())
             .then(data => {
-                setMyTicket(data.count);
-                setLoading(prev => ({...prev, myTicket: false}));
+                if (Array.isArray(data)) {
+                    const confirmedTickets = data.filter(ticket => ticket.status !== "SAVED").length;
+                    const savedTickets = data.filter(ticket => ticket.status === "SAVED").length;
+
+                    setMyTicket(confirmedTickets);
+                    setSavedTicket(savedTickets);
+                }
             })
             .catch(err => {
                 setError("Failed to load my tickets");
-                setLoading(prev => ({...prev, myTicket: false}));
                 console.error(err);
+            })
+            .finally(() => {
+                setLoading(prev => ({
+                    ...prev,
+                    myTicket: false,
+                    savedTicket: false,
+                }));
             });
 
-        // Fetch allTicket count
-        setLoading(prev => ({...prev, allTicket: true}));
-        fetch('/api/all-tickets/count') // Replace with your actual API endpoint
-            .then(response => response.json())
+        // All Tickets
+        setLoading(prev => ({ ...prev, allTicket: true }));
+        fetch('https://zoom-vroom-backend-api-gateway.onrender.com/tickets/all', {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+        })
+            .then(res => res.json())
             .then(data => {
-                setAllTicket(data.count);
-                setLoading(prev => ({...prev, allTicket: false}));
+                const count = Array.isArray(data) ? data.filter(ticket => ticket.ticketId).length : 0;
+                setAllTicket(count);
             })
             .catch(err => {
                 setError("Failed to load all tickets");
-                setLoading(prev => ({...prev, allTicket: false}));
                 console.error(err);
-            });
-
-        // Fetch savedTicket count
-        setLoading(prev => ({...prev, savedTicket: true}));
-        fetch('/api/saved-tickets/count') // Replace with your actual API endpoint
-            .then(response => response.json())
-            .then(data => {
-                setSavedTicket(data.count);
-                setLoading(prev => ({...prev, savedTicket: false}));
             })
-            .catch(err => {
-                setError("Failed to load saved tickets");
-                setLoading(prev => ({...prev, savedTicket: false}));
-                console.error(err);
+            .finally(() => {
+                setLoading(prev => ({ ...prev, allTicket: false }));
             });
     }, []);
+
+
 
     const Item = [
         {
@@ -96,7 +114,15 @@ const Details = () => {
                 {error && <div className="error-message">{error}</div>}
                 <div className='details-box'>
                     {Item.map((value, key) => (
-                        <div key={key} className="layout">
+                        <div key={key} onClick={() => {
+                            if (value.title === 'My Ticket') {
+                                history.push('/my-tickets');
+                            } else if (value.title === 'Buy Ticket') {
+                                history.push('/buy-ticket');
+                            } else if (value.button === 'Withdraw') {
+                                setShowWithdrawPopup(true);
+                            }
+                        }} className="layout">
                             <div className='layout-gradient'></div>
                             <div className="layout-details">
                                 <div className="layout-details-box">
@@ -121,7 +147,7 @@ const Details = () => {
                         </div>
                     ))}
                 </div>
-            </div>
+            </div >
 
         </>
     );

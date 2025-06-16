@@ -26,6 +26,7 @@
     /* padding: 2.5rem; */
     gap: 1.5rem;
     display: flex;
+    cursor: pointer;
     /* flex-direction: column; */
 }
 

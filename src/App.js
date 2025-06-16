@@ -21,6 +21,10 @@ import Subscribe from './pages/subscribe/Subscribe';
 import ResetPassword from './components/resetPassword/ResetPassword';
 import Pricing from './components/pricing/Pricing';
 import NewPassword from './components/newPassword/NewPassword';
+import MyTicketTable from './components/myTicket/MyTicket';
+import BuyTicket from './components/buyTicket/BuyTicket';
+import BookTicket from './components/bookTicket/BookTicket';
+// import { Toaster } from 'sonner';
 
 
 function App() {
@@ -43,8 +47,12 @@ function App() {
             <Route path="/Dashboard" component={Dashboard} />
             <Route path="/Email-Confirm" component={Subscribe} />
             <Route path="/Reset-Password" component={ResetPassword} />
+            <Route path="/my-tickets" component={MyTicketTable} />
+            <Route path="/buy-ticket" component={BuyTicket} />
             {/* <Route path="/Pricing" component={Pricing}/> */}
             <Route path="/Change-Password" component={NewPassword} />
+            <Route path="/book/:ticketId" component={BookTicket} />
+
             {/* <Route path="/PaystackHook" component={PaystackHook}/> */}
           </Switch>
           <Footer />

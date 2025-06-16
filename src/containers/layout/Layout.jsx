@@ -1,6 +1,7 @@
 import React from 'react';
 import Details from '../../components/details/Details'
 import Referral from './../../components/referral/Referral';
+import RecommendedTickets from '../../components/recommendedTicket/Recommended';
 
 
 const Layout = () => {
@@ -8,7 +9,8 @@ const Layout = () => {
     return(
         <>
             <Details/>
-            <Referral/>
+            <RecommendedTickets/>
+            {/* <Referral/> */}
         </>
     );
 }

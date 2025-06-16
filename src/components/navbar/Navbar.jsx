@@ -9,12 +9,10 @@ import { useHistory } from 'react-router-dom';
 
 const Navbar = () => {
 	const Links = [
-		{ name: 'Home', link: '/' },
-		// { name: 'Courses', link: '/Course' },
-		// { name: 'Pricing', link: '/Pricing' },
-		// { name: 'Mentorship', link: '/Mentorship' },
-		// { name: 'ZoomVroom Affiliate', link: '/ZoomVroomAffiliate' },
-		// { name: 'ZoomVroom Signals', link: 'https://paystack.com/pay/ZoomVroom-signals' },
+		{ name: 'Home', link: '#home' },
+		{ name: 'About', link: '#about' },
+		{ name: 'Testimonial', link: '#testimonial' },
+		{ name: 'Faq', link: '#faq' },
 	];
 
 	const { isLoggedIn, logout } = useAuth(); // Access the login state and logout function
@@ -105,10 +103,28 @@ const Navbar = () => {
 
 					<div class="flex gap-4 items-center justify-center md:justify-end">
 						{isLoggedIn || authToken ? (
-							<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./signup" className="login-btn" text="Log out" />
-							// <Link>
-							// 	<button className="logout-btn" onClick={() => { logout(); handleLinkClick(true); }}>Logout</button>
-							// </Link>
+							<div className="relative group">
+								<Button myClass={"login-btn-link"} clickAction={() => { logout(); handleLinkClick(true); }} link="./signup" className="login-btn" text="Log out" />
+
+								{/* Dropdown on hover */}
+								<div className="absolute right-0 mt-2 w-40 bg-white border border-gray-200 rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50">
+									<Link
+										to="/dashboard"
+										className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+										onClick={handleLinkClick}
+									>
+										Dashboard
+									</Link>
+									<Link
+										to="/profile"
+										className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+										onClick={handleLinkClick}
+									>
+										Profile
+									</Link>
+								</div>
+							</div>
+
 						) : (
 							<>
 								<Button myClass={"login-btn-link"} clickAction={() => {
@@ -121,11 +137,6 @@ const Navbar = () => {
 						)}
 
 					</div>
-					{/* {isLoggedIn ? (
-						<Button myClass={"login-btn-link"} clickAction={logout} className="login-btn" text="Logout" />
-					) : (
-						<Button myClass={"login-btn-link"} clickAction={() => handleLinkClick(true)} link="./signup" className="login-btn" text="Login" />
-					)} */}
 				</div>
 			</div>
 		</div>
@@ -133,127 +144,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
-
-
-
-
-// import { useEffect, useRef } from "react";
-// import { useState } from 'react';
-// import { RiMenu3Line, RiCloseLine } from 'react-icons/ri';
-// import "./navbar.css";
-// import logo from '../../assets/logo.png';
-// import Button from "../button/Button";
-
-// const Navbar = () => {
-// 	const navRef = useRef();
-// 	const headerRef = useRef(); // added a reference to the header element
-// 	const [isOpen, setIsOpen] = useState(false);
-
-// 	const showNavbar = () => {
-// 		navRef.current.classList.toggle(
-// 			"responsive_nav"
-// 		);
-// 		setIsOpen(!isOpen);
-// 	};
-
-// 	useEffect(() => {
-// 		document.body.style.backgroundColor = isOpen ? "#ccc" : "#fff";
-// 	}, [isOpen]);
-
-// 	useEffect(() => {
-// 		// added an event listener to the scroll event
-// 		window.addEventListener('scroll', handleScroll);
-// 		return () => {
-// 			window.removeEventListener('scroll', handleScroll);
-// 		}
-// 	}, []);
-
-// 	const handleScroll = () => {
-// 		// added a check for the window scroll position
-// 		if (window.pageYOffset > 200) {
-// 			headerRef.current.classList.add('header-scroll');
-// 		} else {
-// 			headerRef.current.classList.remove('header-scroll');
-// 		}
-// 	}
-
-// 	return (
-// 		<div className="header" ref={headerRef}>
-// 			<img src={logo} alt="" />
-// 			<nav ref={navRef}>
-// 				<a href="/#">Home</a>
-// 				<a href="/#">Course</a>
-// 				<a href="/#">Mentorship</a>
-// 				<a href="/#">ZoomVroom Affiliate</a>
-// 			</nav>
-// 			<a href="/#" className="login-btn">
-// 				<Button text="Login"/>
-// 			</a>
-// 			<button className="nav-btn" onClick={showNavbar}>
-// 				{isOpen ? <RiCloseLine color="#000" /> : <RiMenu3Line color="#000" />}
-// 			</button>
-// 		</div>
-// 	);
-// }
-
-// export default Navbar;
-
-
-
-
-// import { useState } from "react";
-// import "./navbar.css";
-// import logo from "../../assets/logo.png";
-
-// const Navbar = () => {
-//   const [isOpen, setIsOpen] = useState(false);
-
-//   const toggleMenu = () => {
-//     setIsOpen(!isOpen);
-//   };
-
-//   return (
-//     <nav className="navbar">
-//       <div className="navbar__container">
-//         <a href="/" className="navbar__logo">
-//           <img src={logo} alt="Logo" />
-//         </a>
-//         <div className="navbar__toggle" onClick={toggleMenu}>
-//           <span className="bar"></span>
-//           <span className="bar"></span>
-//           <span className="bar"></span>
-//         </div>
-//         <ul className={isOpen ? "navbar__menu active" : "navbar__menu"}>
-//           <li className="navbar__item">
-//             <a href="/" className="navbar__link">
-//               Home
-//             </a>
-//           </li>
-//           <li className="navbar__item">
-//             <a href="/" className="navbar__link">
-//               About
-//             </a>
-//           </li>
-//           <li className="navbar__item">
-//             <a href="/" className="navbar__link">
-//               Services
-//             </a>
-//           </li>
-//           <li className="navbar__item">
-//             <a href="/" className="navbar__link">
-//               Blog
-//             </a>
-//           </li>
-//           <li className="navbar__item">
-//             <a href="/" className="navbar__link">
-//               Contact
-//             </a>
-//           </li>
-//         </ul>
-//       </div>
-//     </nav>
-//   );
-// };
-
-// export default Navbar;
