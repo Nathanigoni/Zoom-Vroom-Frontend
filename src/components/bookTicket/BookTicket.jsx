@@ -124,7 +124,7 @@ export default function BookingPage() {
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`)
             }
-
+ 
             const data = await response.json()
             alert("Booking confirmed successfully!")
             toast.success("Booking confirmed successfully!")
