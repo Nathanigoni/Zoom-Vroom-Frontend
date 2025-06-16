@@ -3,7 +3,6 @@ import { ChevronDown, Plus } from "lucide-react"
 
 export default function Component() {
     const [openItem, setOpenItem] = useState(1) // Second item is open by default
-    const contentRef = useRef(null)
 
     const faqItems = [
         {

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import PayOption from "../payOption/PayOption";
 import SubPlans from "../subPlans/SubPlans";
 import "./login-form.css";
-import PaystackHook from './../paystack/paystack';
 import { useHistory, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
 import Alert from './../alert/Alert';

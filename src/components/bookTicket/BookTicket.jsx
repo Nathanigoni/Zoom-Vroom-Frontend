@@ -109,7 +109,7 @@ export default function BookingPage() {
             setIsSubmitting(true)
             const authToken = localStorage.getItem("authToken")
 
-            const response = await fetch(`${API_BASE_URL}/tickets/book${ticketId}`, {
+            const response = await fetch(`${API_BASE_URL}/tickets/book/${ticketId}`, {
                 method: "POST",
                 headers: {
                     "Authorization": `Bearer ${authToken}`,
@@ -126,6 +126,7 @@ export default function BookingPage() {
             }
 
             const data = await response.json()
+            alert("Booking confirmed successfully!")
             toast.success("Booking confirmed successfully!")
             history.push(`/booking-confirmation/${data.bookingId}`)
         } catch (err) {

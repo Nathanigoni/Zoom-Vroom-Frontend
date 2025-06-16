@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from "react";
 import './withdraw.css'
-import Button from './../button/Button';
-import usd from '../../assets/usd.png';
 import crypt from '../../assets/cryp.png';
 import '../payOption/payOption.css';
 import WithdrawAmount from "../withdrawAmount/WithdrawAmount";

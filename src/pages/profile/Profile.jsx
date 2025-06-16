@@ -3,9 +3,8 @@ import Account from '../../components/account/Account';
 import Billing from '../../components/billing/Billing';
 import './profile.css';
 import Alert from './../../components/alert/Alert';
-import LoginForm from './../../components/form/LoginForm';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
-import { useLocation, useHistory } from 'react-router-dom';
+import { useHistory } from 'react-router-dom';
 
 
 const Profile = () => {
@@ -22,7 +21,7 @@ const Profile = () => {
     // };
 
     const history = useHistory();
-    const { user, logout } = useAuth();
+    const { user } = useAuth();
 
     const [isRedirecting, setIsRedirecting] = useState(false);
 

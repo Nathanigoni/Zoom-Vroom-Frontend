@@ -4,22 +4,14 @@ import ico1 from '../../assets/ico1.png';
 import ico2 from '../../assets/ico2.png';
 import ico3 from '../../assets/ico3.png';
 import page from '../../assets/ArrowNext.svg';
-import Withdraw from '../withdraw/Withdraw';
-import WithdrawDetails from './../withdrawDetails/WithdrawDetails';
 import { useHistory } from 'react-router-dom';
 
 
 const Details = () => {
-    const [showWithdrawPopup, setShowWithdrawPopup] = useState(false);
-    const [showFirstPopup, setShowFirstPopup] = useState(true);
-    const [showSecondPopup, setShowSecondPopup] = useState(false);
-    const [showActive, setShowActive] = useState('');
-    const [balance, setBalance] = useState(0);
     const [allTicket, setAllTicket] = useState(0);
     const [savedTicket, setSavedTicket] = useState(0);
     const [myTicket, setMyTicket] = useState(0);
     const [error, setError] = useState("");
-    const [amount, setAmount] = useState("");
     const [loading, setLoading] = useState({
         myTicket: false,
         allTicket: false,
@@ -103,7 +95,7 @@ const Details = () => {
             title: 'Saved Tickets',
             description: loading.savedTicket ? 'Loading...' : savedTicket,
             img: ico1,
-            button: 'Withdraw',
+            button: 'View',
         },
     ];
 
@@ -120,7 +112,6 @@ const Details = () => {
                             } else if (value.title === 'Buy Ticket') {
                                 history.push('/buy-ticket');
                             } else if (value.button === 'Withdraw') {
-                                setShowWithdrawPopup(true);
                             }
                         }} className="layout">
                             <div className='layout-gradient'></div>
@@ -137,7 +128,6 @@ const Details = () => {
                                     <button
                                         className='layout-button'
                                         onClick={() => {
-                                            setShowWithdrawPopup(true);
                                         }}
                                     >
                                         {value.button}

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import './resetPassword.css';
-import Button from './../button/Button';
 
 const ResetPassword = () => {
     const [email, setEmail] = useState('');

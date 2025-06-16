@@ -1,8 +1,4 @@
 import React, { useState } from 'react';
-import { FaDiscord } from "react-icons/fa";
-import './header.css'
-import bannerImage from "../../assets/banner.png";
-import Button from '../../components/button/Button';
 // import { Apple, Play } from 'react-feather';
 import Mockup1 from '../../assets/Mockup1.png';
 import { Apple, GooglePlay } from 'iconsax-reactjs';

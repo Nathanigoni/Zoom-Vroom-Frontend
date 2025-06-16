@@ -3,7 +3,7 @@ import React from "react";
 import { Link } from 'react-router-dom';
 import logo2 from '../../assets/logo2.png';
 import './footer.css'
-import { FaFacebook, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaLinkedin, FaTwitter } from "react-icons/fa";
 import { AiFillInstagram } from "react-icons/ai";
 
 const socialIcons = [

@@ -2,11 +2,11 @@ import React,{useEffect} from 'react';
 import Layout from './../../containers/layout/Layout';
 import './dashboard.css'
 import { useAuth } from '../../hooks/useAuth/AuthContext'; // Import your authentication context
-import { useLocation, useHistory } from 'react-router-dom'; // Import useLocation hook
+import { useHistory } from 'react-router-dom'; // Import useLocation hook
 
 
 const Dashboard = () => {
-    const { user, logout } = useAuth(); // Use your authentication context to access user data
+    const { user } = useAuth(); // Use your authentication context to access user data
     // const location = useLocation(); // Get the current location
     const history = useHistory();
 

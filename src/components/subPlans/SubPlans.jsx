@@ -5,8 +5,6 @@ import Cookies from "js-cookie";
 
 const SubPlans = ({ email, updatePaymentStatus, selectedOption, setSelectedOption, setSelectedPrice }) => {
     const [isActive, setIsActive] = useState(false);
-    const [showModal, setShowModal] = useState(false);
-    const [autoClickButton, setAutoClickButton] = useState(false);
     const [discountActive, setDiscountActive] = useState(false);
 
     useEffect(() => {

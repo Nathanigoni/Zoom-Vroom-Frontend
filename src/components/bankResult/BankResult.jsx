@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import SearchOutput from './SearchOutput';
-import { FaSearch } from 'react-icons/fa';
 import './bankResult.css';
 
 const BankResult = ({ results, setResults, result }) => {

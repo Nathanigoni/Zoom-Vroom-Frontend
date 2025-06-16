@@ -13,13 +13,13 @@ import Profile from './pages/profile/Profile';
 import Dashboard from './pages/dashboard/Dashboard'
 import './tailwind.css';
 // import React, { useEffect } from 'react';
-import PaystackHook from './components/paystack/paystack';
-import LoginForm from './components/form/LoginForm';
+// import PaystackHook from './components/paystack/paystack';
+// import LoginForm from './components/form/LoginForm';
 import { AuthProvider } from '../src/hooks/useAuth/AuthContext'; // Import the AuthProvider
 import { LocalStorageProvider } from '../src/hooks/storageProvider/storageProvider';
 import Subscribe from './pages/subscribe/Subscribe';
 import ResetPassword from './components/resetPassword/ResetPassword';
-import Pricing from './components/pricing/Pricing';
+// import Pricing from './components/pricing/Pricing';
 import NewPassword from './components/newPassword/NewPassword';
 import MyTicketTable from './components/myTicket/MyTicket';
 import BuyTicket from './components/buyTicket/BuyTicket';

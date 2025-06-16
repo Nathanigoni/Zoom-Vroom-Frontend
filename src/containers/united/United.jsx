@@ -1,8 +1,5 @@
 import React from "react";
-import Button from "../../components/button/Button";
-import { Link } from 'react-router-dom';
 import './united.css'
-import { AiFillYoutube } from "react-icons/ai";
 import ytImg from "../../assets/img2.jpeg";
 import video from "../../assets/finVid.mp4";
 
