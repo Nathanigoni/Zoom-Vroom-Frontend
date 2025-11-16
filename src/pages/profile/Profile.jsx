@@ -1,69 +1,33 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Account from '../../components/account/Account';
 import Billing from '../../components/billing/Billing';
 import './profile.css';
-import Alert from './../../components/alert/Alert';
 import { useAuth } from '../../hooks/useAuth/AuthContext';
 import { useHistory } from 'react-router-dom';
 
-
 const Profile = () => {
-    const [showLoginSuccessAlert, setShowLoginSuccessAlert] = useState(false);
-
-    // // Use useEffect to set showLoginSuccessAlert to true when the component mounts
-    // useEffect(() => {
-    //     setShowLoginSuccessAlert(false);
-    // }, []);
-
-    // // Callback function to handle login success
-    // const handleLoginSuccess = () => {
-    //     setShowLoginSuccessAlert(true);
-    // };
-
     const history = useHistory();
     const { user } = useAuth();
-
-    const [isRedirecting, setIsRedirecting] = useState(false);
+    const [isChecking, setIsChecking] = useState(true);
 
     useEffect(() => {
-        if (!user) {
-            const authToken = localStorage.getItem('authToken');
-            // const profileAccess = localStorage.getItem('userRole');
-            if (!authToken) {
-                setIsRedirecting(true);
-                console.log('not a user')
-                history.push('/signup');
-            }
+        const authToken = localStorage.getItem('authToken');
+        if (!user && !authToken) {
+            history.push('/signup');
+        } else {
+            setIsChecking(false);
         }
     }, [user, history]);
-    // useEffect(() => {
-    //     if (!user) {
-    //         const authToken = localStorage.getItem('authToken');
-    //         if (!authToken) {
-    //             history.push('/signup');
-    //         }
-    //     }
-    // }, [user, history]);
 
-    if (isRedirecting) {
-        history.push('/signup');
-        //  Return null to prevent rendering the rest of the component
-        return null;
+    if (isChecking) {
+        return <div>Loading...</div>;
     }
 
-
     return (
-        <>
-            <div className='profile-container'>
-                <Account />
-                <Billing />
-
-            </div>
-
-            {showLoginSuccessAlert && (
-                <Alert type="success" message="Login successful" />
-            )}
-        </>
+        <div className='profile-container'>
+            <Account />
+            <Billing />
+        </div>
     );
 }
 

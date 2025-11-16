@@ -15,11 +15,14 @@ export function AuthProvider({ children }) {
     const [userRole, setUserRole] = useState(null);
     const history = useHistory();
 
-    const login = () => {
-        // You can implement your login logic here.
-        // When login is successful, set isLoggedIn to true.
-        setIsLoggedIn(true);
-    };
+// In your login function, accept user data:
+const login = (userData = null) => {
+    setIsLoggedIn(true);
+    if (userData) {
+        // Store user data if provided
+        localStorage.setItem('userRole', userData.role || 'user');
+    }
+};
 
     const logout = () => {
         // You can implement your logout logic here.

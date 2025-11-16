@@ -28,14 +28,10 @@ function LoginForm({ onLoginSuccess }) {
     const [alertMessage, setAlertMessage] = useState("");
     const [showAlert, setShowAlert] = useState(false);
 
-    const [showPayOtion, setShowPayOtion] = useState(false)
     const [showForm, setShowForm] = useState(true)
-
-    const [paymentStatus, setPaymentStatus] = useState(localStorage.getItem('Payment Successful'));
     const [isLoading, setIsLoading] = useState(false);
 
-    const [selectedOption, setSelectedOption] = useState('Select subscription');
-    const [selectedPrice, setSelectedPrice] = useState(null); // Initialize selectedPrice
+    const [selectedMembership, setSelectedMembership] = useState('Select One');
 
     useEffect(() => {
         setShowSignUp(true);
@@ -108,44 +104,7 @@ function LoginForm({ onLoginSuccess }) {
         }
     }, [location.search]);
 
-    // }
-
-    // Define a function to update payment status and set it in localStorage
-    function updatePaymentStatus(status) {
-        setPaymentStatus(status);
-        // console.log('status', status);
-        localStorage.setItem('Payment Successful', status);
-
-        // Call a function to handle the change immediately
-        handleStorageChange({ key: 'Payment Successful', newValue: status });
-    }
-
-    // Function to handle changes in localStorage
-    function handleStorageChange(event) {
-        // console.log('handleStorageChange()1');
-
-        if (event.key === 'Payment Successful' && event.newValue !== null) {
-            // console.log('handleStorageChange()2');
-            setShowPayOtion(false);
-            setShowSignUp(false);
-            setShowForm(true);
-        }
-    }
-
-    useEffect(() => {
-        setShowSignUp(true);
-
-        // Add an event listener for changes to localStorage
-        window.addEventListener('storage', handleStorageChange);
-
-        return () => {
-            // Remove the event listener when the component unmounts
-            window.removeEventListener('storage', handleStorageChange);
-        };
-    }, []);
-
     const [isActive, setIsActive] = useState(false);
-    const [selectedMembership, setSelectedMembership] = useState('Select One');
 
     // Define the condition that determines whether the button should be enabled or disabled
     const isWithdrawEnabled = true; // You can set this condition based on your logic
@@ -182,170 +141,231 @@ function LoginForm({ onLoginSuccess }) {
         // console.log(storedMembershipOption)
     }, []);
 
-    // // Function to handle the selection of a membership option
-    // const handleOptionClick = (optionText) => {
-    //     setSelectedMembership(optionText); // Update the selected membership option
-    //     localStorage.setItem('selectedMembershipOption', optionText);
-    //     setIsActive(false); // Close the options menu
-    // };
+// Function to handle signup
+async function handleSignup() {
+    try {
+        setIsLoading(true);
+        setSignupError(null);
+        setShowAlert(false);
 
+        console.log('🟡 Starting signup process...');
 
-    // Function to handle signup
-    async function handleSignup() {
-        try {
-            setIsLoading(true);
+        const signupData = {
+            fullName,
+            email: email.trim().toLowerCase(),
+            phoneNumber,
+            password,
+        };
 
-            const signupData = {
-                fullName,
-                email,
-                phoneNumber,
-                password,
-            };
-
-            if (storedMembershipOption === 'ZoomVroom Community') {
-                signupData.membership_type = 'member';
-                signupData.subscription = 'community_member';
-            }
-            else if (storedMembershipOption === 'ZoomVroom Affiliate') {
-                signupData.membership_type = 'non_member';
-                delete signupData.fullName;
-                delete signupData.subscription;
-            }
-
-            if (referralEmail) {
-                signupData.referrer_email = referralEmail;
-            }
-
-            // console.log('data', signupData)
-
-            const signupUrl = 'https://zoom-vroom-backend-api-gateway.onrender.com/User/register';
-
-            const response = await fetch(signupUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(signupData),
-            });
-
-
-
-            if (response.status === 201 || response.ok) {
-                const responseData = await response.json();
-                console.log('Signup successful');
-                // console.log('Response data:', responseData.token);
-                // localStorage.setItem('userToken', responseData.token);
-                setSignupError(null);
-                setShowSignUp(false); // Switch to login form
-                setAlertType("success");
-                setAlertMessage("Signup successful. Now make payment");
-                setShowAlert(true);
-
-                setTimeout(() => {
-                    setShowAlert(false);
-                }, 5000);
-            }
-            else {
-                const errorData = await response.json();
-                console.error('Signup error:', errorData);
-                setSignupError(errorData.message);
-
-                if (errorData.message === 'Email already exists') {
-                    setAlertType("error");
-                    setAlertMessage("Email already exists");
-                    setShowAlert(true);
-                } else {
-                    setAlertType("error");
-                    setAlertMessage("An error occurred while signing up.");
-                    setShowAlert(true);
-                }
-            }
-        } catch (error) {
-            console.error('Signup error:', error);
-            setSignupError('An error occurred while signing up.');
-            setAlertType("error");
-            setAlertMessage("An error occurred while signing up.");
-            setShowAlert(true);
-        } finally {
-            setIsLoading(false);
-            // Reset showAlert to false when signup process is complete
-            setTimeout(() => {
-                setShowAlert(false);
-            }, 5000);
+        if (storedMembershipOption === 'ZoomVroom Community') {
+            signupData.membership_type = 'member';
+            signupData.subscription = 'community_member';
         }
-    }
+        else if (storedMembershipOption === 'ZoomVroom Affiliate') {
+            signupData.membership_type = 'non_member';
+        }
 
+        if (referralEmail) {
+            signupData.referrer_email = referralEmail;
+        }
 
-    // Function to handle login
-    async function handleLogin() {
+        console.log('📦 Signup data prepared');
+
+        // Test different approaches
+        console.log('🔍 Testing backend connectivity...');
+        
+        // First, test if we can reach the backend at all
         try {
-            setIsLoading(true);
-            const loginData = {
-                email,
-                password,
-            };
-
-            const loginUrl = 'https://zoom-vroom-backend-api-gateway.onrender.com/User/login';
-
-            const response = await fetch(loginUrl, {
-                method: 'POST',
+            const healthResponse = await fetch('/api/actuator/health', {
+                method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(loginData),
             });
-
-            if (response.ok) {
-                const data = await response.json();
-                console.log('Login successful', data);
-
-                // ✅ Save all returned user data to localStorage
-                localStorage.setItem('user', JSON.stringify(data)); // This stores the full object
-                localStorage.setItem('authToken', data.token); // Optional if you still want it separately
-                localStorage.setItem('userId', data.id);
-                localStorage.setItem('userEmail', data.email);
-                localStorage.setItem('userFullName', data.fullName);
-
-                login();
-                history.push('/dashboard');
-                setLoginError(null);
+            console.log('🏥 Health check status:', healthResponse.status);
+            
+            if (healthResponse.ok) {
+                const healthData = await healthResponse.json();
+                console.log('✅ Backend is healthy:', healthData);
             } else {
-                const errorData = await response.json();
-                setLoginError(errorData.message);
-
-                if (errorData.message === 'Invalid password') {
-                    setAlertType("caution");
-                    setAlertMessage("Password incorrect.");
-                } else if (errorData.message === 'Email not found') {
-                    setAlertType("caution");
-                    setAlertMessage("Email not found.");
-                } else if (errorData.message === 'Please make payment first') {
-                    setAlertType("caution");
-                    setAlertMessage("Please make payment.");
-                } else if (errorData.message === 'Payment failed') {
-                    setAlertType("error");
-                    setAlertMessage("Unable to make payment.");
-                } else if (errorData.message === 'Input email first') {
-                    setAlertType("caution");
-                    setAlertMessage("Input email first.");
-                } else {
-                    setAlertType("error");
-                    setAlertMessage("An error occurred while logging in.");
-                }
-
-                setShowAlert(true);
+                console.log('❌ Backend health check failed:', healthResponse.status);
             }
-        } catch (error) {
-            console.error('Login error:', error);
-            setLoginError('An error occurred while logging in.');
-            setAlertType("error");
-            setAlertMessage("An error occurred while logging in.");
-            setShowAlert(true);
-        } finally {
-            setIsLoading(false);
-            setTimeout(() => setShowAlert(false), 5000);
+        } catch (healthError) {
+            console.log('💥 Health check failed completely');
         }
+
+        // Now try the actual signup
+        console.log('🌐 Attempting signup...');
+        const signupUrl = '/api/User/register';
+
+        // Shorter timeout for testing
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => {
+            console.log('⏰ Request timeout after 8 seconds');
+            controller.abort();
+        }, 8000);
+
+        const startTime = Date.now();
+        
+        const response = await fetch(signupUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(signupData),
+            signal: controller.signal
+        });
+
+        const endTime = Date.now();
+        clearTimeout(timeoutId);
+        
+        console.log(`✅ Request completed in ${endTime - startTime}ms`);
+        console.log('📨 Response status:', response.status);
+
+        if (response.ok) {
+            const responseData = await response.json();
+            console.log('🎉 Signup successful:', responseData);
+            
+            setSignupError(null);
+            setShowSignUp(false);
+            setAlertType("success");
+            setAlertMessage("Signup successful! Please login with your credentials.");
+            setShowAlert(true);
+
+            // Clear form
+            setFullName("");
+            setEmail("");
+            setPhoneNumber("");
+            setPassword("");
+
+        } else {
+            const errorText = await response.text();
+            console.error('❌ Signup failed:', errorText);
+            
+            let errorMessage = "Signup failed. Please try again.";
+            try {
+                const errorData = JSON.parse(errorText);
+                errorMessage = errorData.message || errorMessage;
+            } catch (e) {
+                errorMessage = `Server error: ${response.status} - ${response.statusText}`;
+            }
+            
+            setSignupError(errorMessage);
+            setAlertType("error");
+            setAlertMessage(errorMessage);
+            setShowAlert(true);
+        }
+    } catch (error) {
+        console.error('💥 Signup network error:', error);
+        if (error.name === 'AbortError') {
+            setSignupError('Backend is not responding. Please check if your services are running.');
+            setAlertType("error");
+            setAlertMessage("Backend server is not responding. Please check if your API Gateway and User Service are deployed and running.");
+        } else {
+            setSignupError('Network error: ' + error.message);
+            setAlertType("error");
+            setAlertMessage("Network error: " + error.message);
+        }
+        setShowAlert(true);
+    } finally {
+        console.log('🏁 Signup process finished');
+        setIsLoading(false);
     }
+}
+
+// Function to handle login
+async function handleLogin() {
+    try {
+        setIsLoading(true);
+        setLoginError(null);
+        setShowAlert(false);
+
+        console.log('🟡 Starting login process...');
+
+        const loginData = {
+            email: email.trim().toLowerCase(),
+            password,
+        };
+
+        console.log('📦 Login data:', { ...loginData, password: '***' });
+
+        // Use local proxy
+        const loginUrl = '/api/User/login';
+
+        // Add timeout
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+        const response = await fetch(loginUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(loginData),
+            signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        console.log('✅ Response status:', response.status);
+
+        if (response.ok) {
+            const data = await response.json();
+            console.log('🎉 Login successful:', data);
+
+            // Save user data
+            localStorage.setItem('user', JSON.stringify(data));
+            localStorage.setItem('authToken', data.token);
+            localStorage.setItem('userId', data.id);
+            localStorage.setItem('userEmail', data.email);
+            localStorage.setItem('userFullName', data.fullName || '');
+
+            // Update auth context
+            login();
+            
+            setAlertType("success");
+            setAlertMessage("Login successful! Redirecting...");
+            setShowAlert(true);
+
+            // Redirect
+            setTimeout(() => {
+                history.push('/dashboard');
+            }, 1000);
+
+        } else {
+            const errorText = await response.text();
+            console.error('❌ Login error:', errorText);
+            
+            let errorMessage = "Login failed. Please try again.";
+            try {
+                const errorData = JSON.parse(errorText);
+                errorMessage = errorData.message || errorMessage;
+            } catch (e) {
+                errorMessage = `Server error: ${response.status}`;
+            }
+            
+            setLoginError(errorMessage);
+            setAlertType("error");
+            setAlertMessage(errorMessage);
+            setShowAlert(true);
+        }
+    } catch (error) {
+        console.error('💥 Login network error:', error);
+        if (error.name === 'AbortError') {
+            setLoginError('Request timed out. Server might be down.');
+            setAlertType("error");
+            setAlertMessage("Request timed out. Please try again later.");
+        } else {
+            setLoginError('Network error. Please check your connection.');
+            setAlertType("error");
+            setAlertMessage("Network error. Please check your connection.");
+        }
+        setShowAlert(true);
+    } finally {
+        console.log('🏁 Login process finished');
+        setIsLoading(false);
+    }
+}
 
 
 
@@ -355,7 +375,7 @@ function LoginForm({ onLoginSuccess }) {
                 <div className={`form ${showSignUp ? "signup" : "login"}`}>
                     <div className="form-content">
                         <h2>{showSignUp ? "Sign up to ZoomVroom." : "Login to ZoomVroom."}</h2>
-                        <form action="/profile">
+                        <form onSubmit={(e) => e.preventDefault()}>
                             {showSignUp && (
                                 <>
                                     <div className="input-container">
@@ -533,22 +553,6 @@ function LoginForm({ onLoginSuccess }) {
 
                 </div>
             )}
-
-            {showSignUp && showPayOtion &&
-                <>
-                    <SubPlans
-                        selectedOption={selectedOption}
-                        setSelectedOption={setSelectedOption}
-                        setSelectedPrice={setSelectedPrice}
-                    />
-                    <PayOption
-                        email={email}
-                        updatePaymentStatus={updatePaymentStatus}
-                        selectedOption={selectedOption}
-                        selectedPrice={selectedPrice}
-                    />
-                </>
-            }
         </section>
     );
 }
